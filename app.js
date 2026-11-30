@@ -27,7 +27,8 @@
   $("modes").innerHTML = MODES.map(n => {
     const ok = BANK.length >= n;
     const mins = Math.ceil(n*0.12);
-    return `<button class="mode" data-n="${n}" ${ok?"":"disabled"}><b>${n}</b><span>questions</span><small>${ok?`~${mins} min`:`Add ${n-BANK.length} more questions`}</small></button>`;
+    const idx = String(MODES.indexOf(n)+1).padStart(2,"0");
+    return `<button class="mode" data-n="${n}" ${ok?"":"disabled"}><div class="tag">MODE ${idx}</div><b>${n}</b><span>questions</span><small>${ok?`> ~${mins} MIN`:`LOCKED · +${n-BANK.length} NEEDED`}</small></button>`;
   }).join("");
   $("modes").addEventListener("click", e => {
     const b = e.target.closest(".mode"); if (!b || b.disabled) return;
@@ -75,26 +76,34 @@
     $("bars").innerHTML = r.map(a => {
       const side = a.v<0 ? a.left : a.right;
       return `<div class="axis-row"><div class="labels"><span class="${a.v<-14?"on":""}">${a.left}</span><span>${a.name}</span><span class="${a.v>14?"on":""}">${a.right}</span></div>
-      <div class="track"><div class="dot" data-v="${a.v}"></div></div>
+      <div class="track"><div class="fill" data-v="${a.v}"></div><div class="dot" data-v="${a.v}"></div></div>
       <div class="pct">${Math.abs(a.v)<15?"Centrist":Math.abs(a.v)+"% "+side}</div></div>`;
     }).join("");
     drawRadar(r);
     $("note").textContent = quiz.length < 64 ? "Short tests are rough. Try a longer one for more accurate results." : "";
     window._last = r;
     show("result");
-    requestAnimationFrame(() => setTimeout(() => document.querySelectorAll(".dot").forEach(d => d.style.left = (50 + (+d.dataset.v)/2) + "%"), 50));
+    requestAnimationFrame(() => setTimeout(() => {
+      document.querySelectorAll(".dot").forEach(d => d.style.left = (50 + (+d.dataset.v)/2) + "%");
+      document.querySelectorAll(".fill").forEach(f => { const v=+f.dataset.v; f.style.left = (v<0 ? 50+v/2 : 50)+"%"; f.style.width = Math.abs(v)/2+"%"; });
+    }, 50));
   }
 
   function drawRadar(r){
     const cx=160, cy=160, R=100, n=r.length;
     const pt = (k,s) => { const ang = -Math.PI/2 + k*2*Math.PI/n; return [cx+Math.cos(ang)*R*s, cy+Math.sin(ang)*R*s]; };
-    let g = "";
+    let g = `<defs>
+      <linearGradient id="rs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#27f0ff"/><stop offset="1" stop-color="#ff2bd6"/></linearGradient>
+      <radialGradient id="rg"><stop offset="0" stop-color="#27f0ff" stop-opacity=".45"/><stop offset="1" stop-color="#ff2bd6" stop-opacity=".18"/></radialGradient>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>`;
     [0.25,0.5,0.75,1].forEach(s => g += `<polygon class="grid" points="${r.map((_,k)=>pt(k,s).join(",")).join(" ")}"/>`);
     r.forEach((_,k) => { const [x,y]=pt(k,1); g += `<line class="grid" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`; });
     // radar shows how far toward the RIGHT pole (0 = full left, 1 = full right)
     const shape = r.map((a,k) => pt(k,(a.v+100)/200).join(",")).join(" ");
     g += `<polygon class="shape" points="${shape}"/>`;
-    r.forEach((a,k) => { const [x,y]=pt(k,1.2); g += `<text x="${x}" y="${y+3}">${a.name}</text>`; });
+    r.forEach((a,k) => { const [x,y]=pt(k,(a.v+100)/200); g += `<circle cx="${x}" cy="${y}" r="3"/>`; });
+    r.forEach((a,k) => { const [x,y]=pt(k,1.25); g += `<text x="${x}" y="${y+3}">${a.name}</text>`; });
     $("radar").innerHTML = g;
   }
 
