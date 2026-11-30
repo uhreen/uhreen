@@ -4,12 +4,143 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>uhreen · Political Compass Test</title>
-<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070d; --panel:rgba(12,18,34,.72); --text:#e8f1ff; --muted:#7e8fb0;
+  --line:rgba(120,170,255,.18); --cyan:#27f0ff; --magenta:#ff2bd6; --violet:#7a5cff;
+  --glow-c:0 0 18px rgba(39,240,255,.55); --glow-m:0 0 18px rgba(255,43,214,.5);
+  --cut:16px;
+  --display:"Orbitron","Rajdhani","Segoe UI",system-ui,sans-serif;
+  --body:"Rajdhani","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:500 18px/1.55 var(--body);min-height:100vh;overflow-x:hidden}
+
+/* ---------- background layers ---------- */
+#bg{position:fixed;inset:0;z-index:-3;width:100%;height:100%}
+.grid-floor{position:fixed;left:-50%;right:-50%;bottom:-10%;height:65vh;z-index:-2;
+  background:
+    linear-gradient(transparent 0,rgba(39,240,255,.35) 100%) ,
+    repeating-linear-gradient(90deg,rgba(39,240,255,.35) 0 1px,transparent 1px 60px),
+    repeating-linear-gradient(0deg,rgba(39,240,255,.35) 0 1px,transparent 1px 60px);
+  background-blend-mode:overlay;opacity:.28;
+  transform:perspective(500px) rotateX(62deg);transform-origin:50% 100%;
+  animation:floor 6s linear infinite;
+  -webkit-mask-image:linear-gradient(to top,#000 20%,transparent 95%);mask-image:linear-gradient(to top,#000 20%,transparent 95%)}
+@keyframes floor{to{background-position:0 0,0 0,0 60px}}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:-2;opacity:.35;animation:float 14s ease-in-out infinite alternate}
+.orb.a{width:420px;height:420px;background:var(--violet);top:-120px;left:-120px}
+.orb.b{width:380px;height:380px;background:var(--magenta);bottom:-140px;right:-100px;animation-delay:-6s}
+@keyframes float{to{transform:translate(60px,40px) scale(1.15)}}
+.scan{position:fixed;inset:0;z-index:5;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+
+/* ---------- layout ---------- */
+.wrap{max-width:820px;margin:0 auto;padding:40px 20px 90px}
+.hud{display:flex;justify-content:space-between;font:600 .72rem var(--mono);letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:38px}
+.hud i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:var(--glow-c);margin-right:8px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.screen{display:none}
+.screen.active{display:block;animation:boot .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes boot{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+.eyebrow{font:600 .75rem var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin:0 0 14px;text-shadow:var(--glow-c)}
+h1{font:900 clamp(2rem,6.4vw,3.6rem)/1.05 var(--display);letter-spacing:.01em;margin:0 0 18px;
+  background:linear-gradient(100deg,#fff 10%,var(--cyan) 50%,var(--magenta) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(39,240,255,.25))}
+h2{font:700 clamp(1.25rem,3.4vw,1.75rem)/1.35 var(--body);margin:16px 0 30px;letter-spacing:.01em}
+.lead{color:var(--muted);font-size:1.15rem;margin:0 0 36px;max-width:60ch}
+
+/* ---------- glass panels with cut corners ---------- */
+.panel,.mode,.answer{
+  background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));
+  position:relative;
+}
+.panel::before,.mode::before,.answer::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(135deg,var(--cyan),transparent 40%,transparent 60%,var(--magenta));opacity:.45;transition:opacity .25s}
+.panel::after,.mode::after,.answer::after{content:"";position:absolute;inset:1px;z-index:-1;
+  background:#080d1b;
+  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+
+/* ---------- mode cards ---------- */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.mode{padding:22px 20px;text-align:left;cursor:pointer;color:inherit;font:inherit;border:0;isolation:isolate;transition:transform .25s}
+.mode:hover:not([disabled]){transform:translateY(-6px)}
+.mode:hover:not([disabled])::before{opacity:1}
+.mode .tag{font:600 .65rem var(--mono);letter-spacing:.25em;color:var(--muted)}
+.mode b{display:block;font:900 2.5rem/1.1 var(--display);margin:8px 0 2px;color:var(--cyan);text-shadow:var(--glow-c)}
+.mode:nth-child(even) b{color:var(--magenta);text-shadow:var(--glow-m)}
+.mode span{color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-size:.8rem}
+.mode small{display:block;margin-top:14px;font:600 .72rem var(--mono);color:var(--text);letter-spacing:.08em}
+.mode[disabled]{cursor:not-allowed;filter:grayscale(1);opacity:.45}
+
+/* ---------- quiz ---------- */
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font:600 .8rem var(--mono);letter-spacing:.15em;color:var(--muted)}
+#counter{color:var(--cyan);text-shadow:var(--glow-c)}
+.progress{height:4px;background:rgba(120,170,255,.12);margin-bottom:34px;position:relative;overflow:hidden}
+#bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--magenta));box-shadow:0 0 14px var(--cyan);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.progress::after{content:"";position:absolute;top:0;bottom:0;width:80px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:sweep 2.2s linear infinite}
+@keyframes sweep{from{left:-80px}to{left:100%}}
+.axis-tag{display:inline-block;margin:0;font:600 .72rem var(--mono);letter-spacing:.25em;text-transform:uppercase;color:var(--magenta);text-shadow:var(--glow-m);border:1px solid rgba(255,43,214,.4);padding:4px 12px}
+#question{min-height:4.2em}
+.answers{display:grid;gap:12px}
+.answer{display:flex;gap:16px;align-items:center;padding:16px 20px;cursor:pointer;color:inherit;font:600 1.05rem var(--body);text-align:left;border:0;isolation:isolate;transition:transform .2s,letter-spacing .2s}
+.answer:hover{transform:translateX(8px);letter-spacing:.02em}
+.answer:hover::before{opacity:1}
+.answer kbd{font:600 .78rem var(--mono);color:var(--cyan);border:1px solid var(--line);padding:2px 9px;background:rgba(39,240,255,.06)}
+.answer:hover kbd{background:var(--cyan);color:#001018;box-shadow:var(--glow-c)}
+.hint{color:var(--muted);font:500 .72rem var(--mono);letter-spacing:.12em;margin-top:24px;text-transform:uppercase}
+
+/* ---------- buttons ---------- */
+button{font:inherit}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.actions button,.topbar .ghost{cursor:pointer;font:700 .85rem var(--display);letter-spacing:.14em;text-transform:uppercase;padding:14px 24px;border:0;color:#001018;background:linear-gradient(100deg,var(--cyan),#7affd9);
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:filter .2s,transform .2s;box-shadow:var(--glow-c)}
+.actions button:hover{filter:brightness(1.15);transform:translateY(-2px)}
+button.ghost{background:transparent!important;color:var(--text)!important;box-shadow:none!important;outline:1px solid var(--line);outline-offset:-1px}
+.topbar .ghost{padding:8px 16px;font-size:.72rem}
+button:focus-visible{outline:2px solid var(--magenta);outline-offset:3px}
+
+/* ---------- results ---------- */
+.result-grid{display:grid;grid-template-columns:1fr;gap:26px;align-items:center}
+@media(min-width:760px){.result-grid{grid-template-columns:320px 1fr}}
+.panel{padding:22px;isolation:isolate}
+#radar{width:100%;max-width:340px;margin:auto;display:block;overflow:visible}
+#radar .grid{fill:none;stroke:rgba(120,170,255,.2)}
+#radar .shape{fill:url(#rg);stroke:url(#rs);stroke-width:2.2;filter:url(#glow);animation:pop .9s cubic-bezier(.2,.8,.2,1);transform-origin:160px 160px}
+@keyframes pop{from{transform:scale(.1);opacity:0}}
+#radar text{fill:var(--muted);font:600 9px var(--mono);letter-spacing:.1em;text-anchor:middle;text-transform:uppercase}
+#radar circle{fill:var(--cyan);filter:url(#glow)}
+
+.axis-row{margin-bottom:22px}
+.axis-row .labels{display:flex;justify-content:space-between;font:600 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.axis-row .labels span:nth-child(2){color:var(--text)}
+.axis-row .labels .on{color:var(--cyan);text-shadow:var(--glow-c)}
+.track{position:relative;height:6px;background:rgba(120,170,255,.14)}
+.track::before{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:1px;background:var(--muted)}
+.fill{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,var(--cyan),var(--magenta));box-shadow:0 0 12px var(--cyan);width:0;transition:width .9s cubic-bezier(.2,.8,.2,1),left .9s cubic-bezier(.2,.8,.2,1)}
+.dot{position:absolute;top:50%;width:16px;height:16px;background:#fff;box-shadow:0 0 16px var(--cyan),0 0 4px #fff;transform:translate(-50%,-50%) rotate(45deg);left:50%;transition:left .9s cubic-bezier(.2,.8,.2,1)}
+.axis-row .pct{font:600 .75rem var(--mono);letter-spacing:.12em;color:var(--cyan);margin-top:9px;text-align:center;text-transform:uppercase}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
 </head>
 <body>
+<canvas id="bg"></canvas>
+<div class="orb a"></div><div class="orb b"></div>
+<div class="grid-floor"></div>
+<div class="scan"></div>
 <main class="wrap">
+  <div class="hud"><span><i></i>UHREEN // SYSTEM ONLINE</span><span>IDEOLOGY SCANNER v2.0</span></div>
   <section id="screen-start" class="screen active">
-    <p class="eyebrow">uhreen</p>
+    <p class="eyebrow">// initialize scan</p>
     <h1>Where do you actually stand?</h1>
     <p class="lead">Eight axes: economy, authority, technology, morality, nation, ecology, justice and change. Pick how deep you want to go.</p>
     <div class="modes" id="modes"></div>
@@ -32,8 +163,8 @@
     <h1 id="headline"></h1>
     <p class="lead" id="summary"></p>
     <div class="result-grid">
-      <svg id="radar" viewBox="0 0 320 320" role="img" aria-label="Radar chart of your results"></svg>
-      <div id="bars"></div>
+      <div class="panel"><svg id="radar" viewBox="0 0 320 320" role="img" aria-label="Radar chart of your results"></svg></div>
+      <div id="bars" class="panel"></div>
     </div>
     <div class="actions">
       <button id="copy">Copy result</button>
@@ -42,12 +173,197 @@
     <p class="hint" id="note"></p>
   </section>
 </main>
-<script src="data/axes.js"></script>
-<script src="data/questions-24.js"></script>
-<!-- Add more banks below as you write them, same format, e.g.:
-<script src="data/questions-64.js"></script>
-<script src="data/questions-240.js"></script>
-<script src="data/questions-1000.js"></script> -->
-<script src="js/app.js"></script>
+
+<script>
+// Each axis runs from -100 (left) to +100 (right).
+window.AXES = [
+  { id:"economy",    name:"Economy",    left:"Free market",      right:"Planned / gift economy" },
+  { id:"authority",  name:"Authority",  left:"Libertarian",      right:"Authoritarian" },
+  { id:"technology", name:"Technology", left:"Tech-skeptic",     right:"Accelerationist" },
+  { id:"morality",   name:"Morality",   left:"Progressive",      right:"Traditionalist" },
+  { id:"nation",     name:"Nation",     left:"Globalist",        right:"Nationalist" },
+  { id:"ecology",    name:"Ecology",    left:"Growth first",     right:"Ecology first" },
+  { id:"justice",    name:"Justice",    left:"Punitive",         right:"Restorative" },
+  { id:"change",     name:"Change",     left:"Gradual reform",   right:"Radical overhaul" }
+];
+
+// Format: { a: axisId, d: +1 | -1, t: text }
+// d = +1: agreeing pushes toward the RIGHT pole of the axis. d = -1: toward the LEFT pole.
+window.QUESTIONS = (window.QUESTIONS || []).concat([
+  {a:"economy",d:1,t:"Most large industries should be owned by the public or by workers rather than private firms."},
+  {a:"economy",d:-1,t:"Competition between businesses usually produces better outcomes than central planning."},
+  {a:"economy",d:1,t:"In an ideal society, people would share goods freely without money or prices."},
+  {a:"authority",d:1,t:"A strong state is needed to keep order, even if it limits some personal freedoms."},
+  {a:"authority",d:-1,t:"Adults should be free to do anything that harms no one else, even if most people disapprove."},
+  {a:"authority",d:1,t:"Mass surveillance is acceptable if it prevents serious crime."},
+  {a:"technology",d:1,t:"Technological progress, including AI, will mostly improve human life."},
+  {a:"technology",d:-1,t:"Society would be happier if it used much less technology."},
+  {a:"technology",d:1,t:"Powerful new technologies should be developed quickly, even with some risks."},
+  {a:"morality",d:1,t:"Traditional family structures should be encouraged over alternatives."},
+  {a:"morality",d:-1,t:"Moral standards should keep changing as society learns and grows."},
+  {a:"morality",d:1,t:"Religion and tradition give society moral guidance that cannot easily be replaced."},
+  {a:"nation",d:1,t:"Our country's interests should come before those of other countries."},
+  {a:"nation",d:-1,t:"Global problems need global institutions with real power."},
+  {a:"nation",d:1,t:"Immigration should be reduced to protect national identity."},
+  {a:"ecology",d:1,t:"Economic growth should be limited when it harms the environment."},
+  {a:"ecology",d:-1,t:"Environmental regulations often cost more than they are worth."},
+  {a:"ecology",d:1,t:"Nature has value beyond its usefulness to humans."},
+  {a:"justice",d:-1,t:"Harsh punishment is the best deterrent to crime."},
+  {a:"justice",d:1,t:"Prisons should focus on rehabilitation and repairing harm, not punishment."},
+  {a:"justice",d:-1,t:"Some crimes deserve the death penalty."},
+  {a:"change",d:1,t:"The current system is so flawed it should be replaced rather than reformed."},
+  {a:"change",d:-1,t:"Slow, careful change is better than sudden transformation."},
+  {a:"change",d:1,t:"Sometimes breaking the rules is necessary to achieve real change."}
+]);
+
+</script>
+<!-- MORE QUESTION BANKS: add lines like <script src="data/questions-64.js"></script> here -->
+<script>
+// Drifting particle network behind the UI
+(() => {
+  const c = document.getElementById("bg"), x = c.getContext("2d");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let w, h, pts;
+  const init = () => {
+    w = c.width = innerWidth; h = c.height = innerHeight;
+    const n = Math.min(90, Math.floor(w*h/16000));
+    pts = Array.from({length:n}, () => ({x:Math.random()*w, y:Math.random()*h, vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35}));
+  };
+  const D = 130;
+  const tick = () => {
+    x.clearRect(0,0,w,h);
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x<0||p.x>w) p.vx*=-1; if (p.y<0||p.y>h) p.vy*=-1;
+      x.fillStyle = "rgba(39,240,255,.7)"; x.fillRect(p.x, p.y, 2, 2);
+    }
+    for (let i=0;i<pts.length;i++) for (let j=i+1;j<pts.length;j++) {
+      const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d=Math.hypot(dx,dy);
+      if (d<D) { x.strokeStyle = `rgba(122,92,255,${(1-d/D)*.35})`; x.beginPath(); x.moveTo(pts[i].x,pts[i].y); x.lineTo(pts[j].x,pts[j].y); x.stroke(); }
+    }
+    requestAnimationFrame(tick);
+  };
+  addEventListener("resize", init); init(); tick();
+})();
+
+</script>
+<script>
+(() => {
+  const MODES = [24, 64, 240, 1000];
+  const CHOICES = [["Strongly agree",2],["Agree",1],["Neutral",0],["Disagree",-1],["Strongly disagree",-2]];
+  const $ = id => document.getElementById(id);
+  const screens = { start:$("screen-start"), quiz:$("screen-quiz"), result:$("screen-result") };
+  const show = n => Object.entries(screens).forEach(([k,el]) => el.classList.toggle("active", k===n));
+  const AXES = window.AXES, BANK = window.QUESTIONS;
+  const axisName = id => AXES.find(a => a.id===id).name;
+
+  let quiz = [], answers = [], i = 0;
+
+  const shuffle = arr => { const a = arr.slice(); for (let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];} return a; };
+
+  // Balanced pick: round-robin across axes so every axis gets equal questions.
+  function pick(n){
+    const pools = AXES.map(ax => shuffle(BANK.filter(q => q.a===ax.id)));
+    const out = [];
+    let k = 0;
+    while (out.length < n && pools.some(p => p.length)) {
+      const p = pools[k++ % pools.length];
+      if (p.length) out.push(p.pop());
+    }
+    return shuffle(out);
+  }
+
+  // Start screen
+  $("modes").innerHTML = MODES.map(n => {
+    const ok = BANK.length >= n;
+    const mins = Math.ceil(n*0.12);
+    const idx = String(MODES.indexOf(n)+1).padStart(2,"0");
+    return `<button class="mode" data-n="${n}" ${ok?"":"disabled"}><div class="tag">MODE ${idx}</div><b>${n}</b><span>questions</span><small>${ok?`> ~${mins} MIN`:`LOCKED · +${n-BANK.length} NEEDED`}</small></button>`;
+  }).join("");
+  $("modes").addEventListener("click", e => {
+    const b = e.target.closest(".mode"); if (!b || b.disabled) return;
+    quiz = pick(+b.dataset.n); answers = []; i = 0; render(); show("quiz");
+  });
+
+  // Quiz screen
+  $("answers").innerHTML = CHOICES.map((c,k) => `<button class="answer" data-v="${c[1]}"><kbd>${k+1}</kbd>${c[0]}</button>`).join("");
+  function render(){
+    const q = quiz[i];
+    $("question").textContent = q.t;
+    $("axis-tag").textContent = axisName(q.a);
+    $("counter").textContent = `${i+1} / ${quiz.length}`;
+    $("bar").style.width = (i/quiz.length*100) + "%";
+  }
+  function answer(v){
+    answers[i] = v; i++;
+    if (i >= quiz.length) return finish();
+    render();
+  }
+  $("answers").addEventListener("click", e => { const b = e.target.closest(".answer"); if (b) answer(+b.dataset.v); });
+  $("back").addEventListener("click", () => { if (i>0){ i--; answers.pop(); render(); } else show("start"); });
+  document.addEventListener("keydown", e => {
+    if (!screens.quiz.classList.contains("active")) return;
+    const k = parseInt(e.key,10);
+    if (k>=1 && k<=5) answer(CHOICES[k-1][1]);
+    if (e.key==="Backspace") $("back").click();
+  });
+
+  // Scoring: -100 .. +100 per axis
+  function score(){
+    const sum = {}, max = {};
+    AXES.forEach(a => { sum[a.id]=0; max[a.id]=0; });
+    quiz.forEach((q,k) => { sum[q.a] += q.d * answers[k]; max[q.a] += 2; });
+    return AXES.map(a => ({ ...a, v: max[a.id] ? Math.round(sum[a.id]/max[a.id]*100) : 0 }));
+  }
+  const lean = v => Math.abs(v)<15 ? "Centrist" : (Math.abs(v)<50?"Leaning ":"Strongly ");
+
+  function finish(){
+    $("bar").style.width = "100%";
+    const r = score();
+    const strongest = r.slice().sort((a,b) => Math.abs(b.v)-Math.abs(a.v)).slice(0,2);
+    $("headline").textContent = strongest.map(s => (Math.abs(s.v)<15?"Balanced on ":"")+(s.v<0?s.left:s.right)).join(" · ");
+    $("summary").textContent = `Based on ${quiz.length} questions. Your strongest positions are on ${strongest.map(s=>s.name.toLowerCase()).join(" and ")}.`;
+    $("bars").innerHTML = r.map(a => {
+      const side = a.v<0 ? a.left : a.right;
+      return `<div class="axis-row"><div class="labels"><span class="${a.v<-14?"on":""}">${a.left}</span><span>${a.name}</span><span class="${a.v>14?"on":""}">${a.right}</span></div>
+      <div class="track"><div class="fill" data-v="${a.v}"></div><div class="dot" data-v="${a.v}"></div></div>
+      <div class="pct">${Math.abs(a.v)<15?"Centrist":Math.abs(a.v)+"% "+side}</div></div>`;
+    }).join("");
+    drawRadar(r);
+    $("note").textContent = quiz.length < 64 ? "Short tests are rough. Try a longer one for more accurate results." : "";
+    window._last = r;
+    show("result");
+    requestAnimationFrame(() => setTimeout(() => {
+      document.querySelectorAll(".dot").forEach(d => d.style.left = (50 + (+d.dataset.v)/2) + "%");
+      document.querySelectorAll(".fill").forEach(f => { const v=+f.dataset.v; f.style.left = (v<0 ? 50+v/2 : 50)+"%"; f.style.width = Math.abs(v)/2+"%"; });
+    }, 50));
+  }
+
+  function drawRadar(r){
+    const cx=160, cy=160, R=100, n=r.length;
+    const pt = (k,s) => { const ang = -Math.PI/2 + k*2*Math.PI/n; return [cx+Math.cos(ang)*R*s, cy+Math.sin(ang)*R*s]; };
+    let g = `<defs>
+      <linearGradient id="rs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#27f0ff"/><stop offset="1" stop-color="#ff2bd6"/></linearGradient>
+      <radialGradient id="rg"><stop offset="0" stop-color="#27f0ff" stop-opacity=".45"/><stop offset="1" stop-color="#ff2bd6" stop-opacity=".18"/></radialGradient>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>`;
+    [0.25,0.5,0.75,1].forEach(s => g += `<polygon class="grid" points="${r.map((_,k)=>pt(k,s).join(",")).join(" ")}"/>`);
+    r.forEach((_,k) => { const [x,y]=pt(k,1); g += `<line class="grid" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`; });
+    // radar shows how far toward the RIGHT pole (0 = full left, 1 = full right)
+    const shape = r.map((a,k) => pt(k,(a.v+100)/200).join(",")).join(" ");
+    g += `<polygon class="shape" points="${shape}"/>`;
+    r.forEach((a,k) => { const [x,y]=pt(k,(a.v+100)/200); g += `<circle cx="${x}" cy="${y}" r="3"/>`; });
+    r.forEach((a,k) => { const [x,y]=pt(k,1.25); g += `<text x="${x}" y="${y+3}">${a.name}</text>`; });
+    $("radar").innerHTML = g;
+  }
+
+  $("copy").addEventListener("click", async e => {
+    const text = "My uhreen results:\n" + window._last.map(a => `${a.name}: ${a.v<0?a.left:a.right} (${Math.abs(a.v)}%)`).join("\n");
+    try { await navigator.clipboard.writeText(text); e.target.textContent = "Copied ✓"; setTimeout(()=>e.target.textContent="Copy result",1500); } catch {}
+  });
+  $("restart").addEventListener("click", () => show("start"));
+})();
+
+</script>
 </body>
 </html>
