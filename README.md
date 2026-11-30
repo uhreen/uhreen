@@ -1,16 +1,15 @@
-## Hi there 👋
+# The Leftist Test
 
-<!--
-**uhreen/uhreen** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+An independent political ideology test exploring the diversity of left-wing political thought, ideologies, and historical thinkers.
 
-Here are some ideas to get you started:
+### Disclaimer
+- This project does not endorse, promote, or support any particular ideology.
+- The results are not intended to define your actual political identity or beliefs.
+- The test is designed for educational and informational purposes.
+- The project aims to remain neutral and unbiased when presenting different political tendencies.
+- Inclusion of an ideology or historical figure does not imply approval or endorsement.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+### Credits
+Created by **Uhreen**.
+
+© 2026 Uhreen. All rights reserved.
