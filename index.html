@@ -226,34 +226,75 @@ Autonomist Marxism|Marxism centered on autonomous working-class activity and res
 Freudo-Marxism|Marxist critique combined with psychoanalytic theories of repression.|Marxist|H|-1,1,0,-1,-2,0,-2,0,0,-1|Wilhelm Reich;Herbert Marcuse
 National Bolshevism|Fuses communist economics with intense nationalism; marginal historic current.|Third position, Nationalist|T|2,2,2,2,2,1,1,-1,-1,2|Ernst Niekisch;Karl Otto Paetel
 Strasserism|Anti-capitalist, nationalist faction within early German National Socialism.|Third position, Nationalist|T|2,1,1,1,2,0,2,-1,-1,2|Gregor Strasser;Otto Strasser;Joseph Goebbels
-Nazi-Maoism|Third-position fusion of radical nationalism and Maoist ideas.|Third position, Syncretic|T|2,2,2,2,2,0,2,-1,-1,2|Franco Freda; Adolf Hitler; Joseph Goebbels
+Nazi-Maoism|Third-position fusion of radical nationalism and Maoist ideas.|Third position, Syncretic|T|2,2,2,2,2,0,2,-1,-1,2|Franco Freda;Adolf Hitler;Joseph Goebbels
 National-Syndicalism|Spanish fusion of nationalism, syndicalism and one-party state.|Third position, Nationalist|T|2,2,1,1,2,1,2,-1,-1,2|Ramiro Ledesma Ramos
 Khmer Rouge Maoism|Radical agrarian Maoist variant that governed Cambodia, 1975 to 1979.|Revolutionary, Authoritarian|T|2,2,2,2,1,-1,1,-2,0,2|Pol Pot;Nuon Chea
 Ego-Communism|Communism grounded in fullest individual desire, rejecting sacrifice and self-denial.|Libertarian, Egoist, Revolutionary|H|-2,2,0,-2,-2,1,-2,2,2,-2|For Ourselves
 National Socialism|Ideology developed by Adolf Hitler.|Third position, Authoritarian|T|2,1,1,2,2,1,2,-2,-2,2|Adolf Hitler;Joseph Goebbels
 Italian Futurism|Avant-garde movement glorifying speed, technology, war and rupture with tradition.|Modernist, Nationalistst, Revolutionary|T|1,2,0,0,2,2,-2,0,-1,1|Filippo Tommaso Marinetti;Gabriele D'Annunzio
 National Communism|Communist rule fused with nationalism and national particularity.|Authoritarian, Nationalist, Communist|M|2,1,2,2,2,1,1,-2,-1,2|Mieczysław Moczar
-Fockewulfism|Alternativ Modernist, mildly progressive national syndicalism.|Alternativ Modernist, National syndicalist|T|2,2,1,1,2,2,-1,-1,-1,2|Fockewulf;Georges Sorel|hidden`.split("\n").map(l=>{const p=l.split("|");return{name:p[0],desc:p[1],labels:p[2].split(", "),cat:p[3],vec:p[4].split(",").map(Number),thinkers:p[5].split(";"),hidden:p[6]==="hidden"}});
+Fockewulfism|Alternative modernist, mildly progressive national syndicalism.|Alternative Modernist, National Syndicalist|T|2,2,1,1,2,2,-1,-1,-1,2|Fockewulf;Georges Sorel|hidden
+Posadism|Trotskyist current associated with J. Posadas, combining revolutionary socialism with the belief that advanced extraterrestrial civilisations would be socialist.|Revolutionary, Trotskyist, Futurist|M|1,2,2,2,-2,2,-1,-2,0,1|J. Posadas
+`.trim().split("\n").map(line=>{
+  const p=line.split("|");
+  return {
+    name:p[0],
+    desc:p[1],
+    labels:p[2].split(",").map(x=>x.trim()),
+    cat:p[3],
+    vec:p[4].split(",").map(Number),
+    thinkers:p[5].split(";").map(x=>x.trim()),
+    hidden:p[6]==="hidden"
+  };
+});
+
 window.THINKERS=[
-THINKERS=[
-["Anti-colonial & Regional Socialism","Abdullah Öcalan,Frantz Fanon,Hugo Chávez,Julius Nyerere,Kwame Nkrumah,Michel Aflaq,Muammar Gaddafi,Patrice Lumumba,Thomas Sankara"],
-["Anarchism and Egoism","Emma Goldman,Errico Malatesta,For Ourselves,John Zerzan,Max Stirner,Mikhail Bakunin,Murray Bookchin,Nestor Makhno,Peter Kropotkin,Pierre-Joseph Proudhon,Renzo Novatore,Rudolf Rocker,Voltairine de Cleyre,Louise Michel"],
-["Classical Marxism","Antonio Gramsci,Clara Zetkin,Friedrich Engels,Georges Sorel,György Lukács,Karl Kautsky,Karl Marx,Karl Polanyi,Karl Liebknecht,Nikolai Bukharin,Otto Bauer,Rosa Luxemburg"],
-["Communization Theory","Bruno Astarian,Gilles Dauvé,Théorie Communiste"],
-["Democratic Socialism","Bernie Sanders,Eduard Bernstein,Enrico Berlinguer,Ferdinand Lassalle,Jeremy Corbyn,Jean Jaurès,Michael Harrington,Santiago Carrillo,Thomas Piketty,Yanis Varoufakis"],
-["Early & Reformist Socialism","Charles Fourier,G. D. H. Cole,Robert Owen,Sidney Webb,William Morris"],
-["Leaders","Adolf Hitler,Benito Mussolini,Bolesław Bierut,Che Guevara,Enver Hoxha,Gabriele D'Annunzio,Ho Chi Minh,Josip Broz Tito,Joseph Stalin,Kim Il Sung,Mao Zedong,Mieczysław Moczar,Muammar Gaddafi,Nestor Makhno,Pol Pot,Vladimir Lenin"],
-["Left Communism","Amadeo Bordiga,Anton Pannekoek,Herman Gorter,Otto Rühle,Paul Mattick"],
-["Marxism-Leninism & Others","Che Guevara,Deng Xiaoping,Edvard Kardelj,Enver Hoxha,Ernest Mandel,Fidel Castro,Georgi Dimitrov,Ho Chi Minh,J. Posadas,Josip Broz Tito,Joseph Stalin,Karl Liebknecht,Kim Il Sung,Lenin,Mao Zedong,Nikolai Bukharin,Patrice Lumumba,Thomas Sankara,Vladimir Lenin,Leon Trotsky"],
-["Philosophers","Félix Guattari,Georg Wilhelm Friedrich Hegel,Gilles Deleuze,Karl Marx,Max Stirner,Nick Land,Julius Evola"],
-["Polish People's Republic","Bolesław Bierut,Mieczysław Moczar"],
-["Post-structuralist Currents","Félix Guattari,Gilles Deleuze,Michel Foucault,Nick Land"],
-["Third Position","Adolf Hitler,Benito Mussolini,Charles Maurras,Engelbert Dollfuss,Ernst Niekisch,Filippo Tommaso Marinetti,Franco Freda,Gabriele D'Annunzio,Gregor Strasser,Heinrich Himmler,Joseph Goebbels,Karl Otto Paetel,Muammar Gaddafi,Otto Strasser,Ramiro Ledesma Ramos"],
-["Western & Critical Marxism","Angela Davis,Antonio Negri,David Graeber,Guy Debord,Herbert Marcuse,Jean-Paul Sartre,Louis Althusser,Mario Tronti,Michael Heinrich,Noam Chomsky,Simone Weil,Slavoj Žižek,Silvia Federici,Theodor Adorno,Wilhelm Reich"]
+  ["Anti-colonial & Regional Socialism",
+  "Abdullah Öcalan,Frantz Fanon,Hugo Chávez,Julius Nyerere,Kwame Nkrumah,Michel Aflaq,Muammar Gaddafi,Patrice Lumumba,Salvador Allende,Thomas Sankara"],
+
+  ["Anarchism and Egoism",
+  "Emma Goldman,Errico Malatesta,For Ourselves,John Zerzan,Louise Michel,Max Stirner,Mikhail Bakunin,Murray Bookchin,Nestor Makhno,Peter Kropotkin,Pierre-Joseph Proudhon,Renzo Novatore,Rudolf Rocker,Voltairine de Cleyre"],
+
+  ["Classical Marxism",
+  "Antonio Gramsci,Clara Zetkin,Friedrich Engels,Georges Sorel,György Lukács,Karl Kautsky,Karl Liebknecht,Karl Marx,Karl Polanyi,Nikolai Bukharin,Otto Bauer,Rosa Luxemburg"],
+
+  ["Communization Theory",
+  "Bruno Astarian,Gilles Dauvé,Théorie Communiste"],
+
+  ["Democratic Socialism",
+  "Bernie Sanders,Eduard Bernstein,Enrico Berlinguer,Ferdinand Lassalle,Jean Jaurès,Jeremy Corbyn,Michael Harrington,Santiago Carrillo,Thomas Piketty,Yanis Varoufakis"],
+
+  ["Early & Reformist Socialism",
+  "Charles Fourier,G. D. H. Cole,Robert Owen,Sidney Webb,William Morris"],
+
+  ["Leaders",
+  "Adolf Hitler,Benito Mussolini,Bolesław Bierut,Che Guevara,Deng Xiaoping,Enver Hoxha,Fidel Castro,Gabriele D'Annunzio,Ho Chi Minh,Josip Broz Tito,Joseph Stalin,Kim Il Sung,Mao Zedong,Mieczysław Moczar,Muammar Gaddafi,Nelson Mandela,Nestor Makhno,Pol Pot,Salvador Allende,Thomas Sankara,Vladimir Lenin"],
+
+  ["Left Communism",
+  "Amadeo Bordiga,Anton Pannekoek,Herman Gorter,Otto Rühle,Paul Mattick"],
+
+  ["Marxism-Leninism & Revolution",
+  "Che Guevara,Deng Xiaoping,Edvard Kardelj,Enver Hoxha,Ernest Mandel,Fidel Castro,Georgi Dimitrov,Ho Chi Minh,J. Posadas,Josip Broz Tito,Joseph Stalin,Kim Il Sung,Mao Zedong,Nikolai Bukharin,Patrice Lumumba,Thomas Sankara,Vladimir Lenin,Leon Trotsky"],
+
+  ["Philosophers",
+  "Félix Guattari,Georg Wilhelm Friedrich Hegel,Gilles Deleuze,Julius Evola,Karl Marx,Max Stirner,Nick Land"],
+
+  ["Polish People's Republic",
+  "Bolesław Bierut,Mieczysław Moczar"],
+
+  ["Post-structuralist Currents",
+  "Félix Guattari,Gilles Deleuze,Michel Foucault,Nick Land"],
+
+  ["Third Position",
+  "Adolf Hitler,Benito Mussolini,Charles Maurras,Engelbert Dollfuss,Ernst Niekisch,Filippo Tommaso Marinetti,Franco Freda,Gabriele D'Annunzio,Gregor Strasser,Heinrich Himmler,Joseph Goebbels,Karl Otto Paetel,Muammar Gaddafi,Otto Strasser,Ramiro Ledesma Ramos"],
+
+  ["Western & Critical Marxism",
+  "Angela Davis,Antonio Negri,David Graeber,Guy Debord,Herbert Marcuse,Jean-Paul Sartre,Louis Althusser,Mario Tronti,Michael Heinrich,Noam Chomsky,Silvia Federici,Simone Weil,Slavoj Žižek,Theodor Adorno,Wilhelm Reich"]
 ].map(([group,names])=>({
   group,
   names:names.split(",")
 }));
+</script>
 ].map(g=>({group:g[0],names:g[1].split(",")}));
 window.QUESTIONS=[
 {a:"authority",d:1,t:"A revolutionary state needs strong central power to defend itself from counter-revolution."},
