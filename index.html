@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>uhreen (early version)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3eee3;--paper:#faf7f0;--ink:#1e1a15;--muted:#6b6256;--rule:#cdc3b1;--red:#8a2b25;--red-d:#6e2019;
+--serif:"EB Garamond",Garamond,"Hoefler Text",Georgia,"Times New Roman",serif;--head:"Cormorant Garamond","EB Garamond",Georgia,serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 1.2rem/1.6 var(--serif);min-height:100vh}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 90px}
+.mast{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;padding-bottom:14px;margin-bottom:46px;border-bottom:4px double var(--rule)}
+.brand{font:700 1.7rem var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.nav{display:flex;gap:22px;align-items:baseline;flex-wrap:wrap}
+.nav a{color:var(--muted);text-decoration:none;font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;padding-bottom:2px;border-bottom:1px solid transparent}
+.nav a:hover,.nav a.on{color:var(--red);border-color:var(--red)}
+.nav .cta{color:var(--red);font-weight:600}
+.screen{display:none}.screen.active{display:block;animation:in .4s ease}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.eyebrow{font-size:.9rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 12px;font-weight:600}
+h1{font:600 clamp(2.4rem,6vw,3.9rem)/1.08 var(--head);letter-spacing:-.01em;margin:0 0 20px}
+h1 em{font-style:italic;color:var(--red)}
+h2{font:600 clamp(1.6rem,4vw,2.2rem)/1.3 var(--head);margin:18px 0 30px;min-height:3.9em}
+.lead{color:var(--muted);font-size:1.3rem;margin:0 0 34px;max-width:58ch;font-style:italic}
+.panel{background:var(--paper);border:1px solid var(--rule);padding:22px;position:relative}
+button{font:inherit}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.actions button{cursor:pointer;background:var(--red);color:#fff8ee;border:1px solid var(--red);padding:12px 26px;font:600 .95rem var(--serif);letter-spacing:.16em;text-transform:uppercase;transition:.2s}
+.actions button:hover{background:var(--red-d)}
+button.ghost{background:transparent!important;color:var(--ink)!important;border:1px solid var(--rule)!important}
+button.ghost:hover{border-color:var(--ink)!important}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:54px}
+.duo .panel{cursor:pointer;transition:.2s}.duo .panel:hover{border-color:var(--red)}
+.duo h3,.card h3{font:600 1.5rem var(--head);margin:0 0 6px}.duo p,.card p{margin:0;color:var(--muted);font-size:1.05rem}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.mode{background:var(--paper);border:1px solid var(--rule);padding:20px;text-align:left;color:inherit;cursor:pointer;transition:.2s}
+.mode:hover:not([disabled]){border-color:var(--red)}
+.mode .tag{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.mode b{display:block;font:600 3rem/1.1 var(--head);color:var(--red);margin:4px 0}
+.mode span{font-style:italic;color:var(--muted)}.mode small{display:block;margin-top:10px;font-size:.95rem}
+.mode[disabled]{opacity:.5;cursor:not-allowed}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--muted)}
+.topbar .ghost{cursor:pointer;padding:5px 12px;font-size:.95rem}
+#counter{font-style:italic}
+.progress{height:2px;background:var(--rule);margin-bottom:32px}#bar{height:100%;width:0;background:var(--red);transition:width .35s}
+.axis-tag{margin:0;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.answers{border-top:1px solid var(--rule)}
+.answer{display:flex;gap:18px;align-items:baseline;width:100%;background:transparent;border:0;border-bottom:1px solid var(--rule);padding:14px 6px;cursor:pointer;color:inherit;text-align:left;font:400 1.15rem var(--serif);transition:.15s}
+.answer:hover{background:var(--paper);color:var(--red);padding-left:14px}
+.answer kbd{font:italic .95rem var(--serif);color:var(--muted);min-width:1.2em}
+.hint{color:var(--muted);font-size:.92rem;font-style:italic;margin-top:20px}
+.result-grid{display:grid;grid-template-columns:1fr;gap:22px;align-items:start;margin-top:10px}
+@media(min-width:760px){.result-grid{grid-template-columns:310px 1fr}}
+#radar{width:100%;max-width:330px;margin:auto;display:block;overflow:visible}
+#radar .grid{fill:none;stroke:var(--rule)}
+#radar .shape{fill:rgba(138,43,37,.16);stroke:var(--red);stroke-width:1.6}
+#radar text{fill:var(--muted);font:italic 10px var(--serif);text-anchor:middle}
+#radar circle{fill:var(--red)}
+.axis-row{margin-bottom:20px}
+.axis-row .labels{display:flex;justify-content:space-between;font-size:.88rem;color:var(--muted);margin-bottom:6px}
+.axis-row .labels span:nth-child(2){font-variant:small-caps;letter-spacing:.1em;color:var(--ink)}
+.axis-row .labels .on{color:var(--red);font-weight:600}
+.track{position:relative;height:1px;background:var(--ink);margin:12px 0}
+.track::before{content:"";position:absolute;left:50%;top:-5px;height:11px;width:1px;background:var(--ink)}
+.fill{position:absolute;top:-1px;height:3px;background:var(--red);width:0;transition:width .8s ease,left .8s ease}
+.dot{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:var(--red);border:2px solid var(--paper);transform:translate(-50%,-50%);left:50%;transition:left .8s ease}
+.axis-row .pct{font-size:.9rem;font-style:italic;color:var(--muted);text-align:center}
+.match{font:italic 1.1rem var(--serif);color:var(--red);margin-bottom:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 9px;border:1px solid var(--red);color:var(--red)}
+.hero{display:flex;gap:26px;flex-wrap:wrap;margin:24px 0 28px}
+.hero figure{margin:0;text-align:center;font-size:.9rem;color:var(--muted);font-style:italic}
+.hero figure b{display:block;margin-top:8px;font:600 1.15rem var(--head);font-style:normal;color:var(--ink)}
+.runners{margin-top:28px}.runners div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--rule)}
+.runners span:last-child{color:var(--muted);font-style:italic}
+.disc{font-size:.9rem;font-style:italic;color:var(--muted);margin-top:22px;max-width:62ch}
+.search{width:100%;background:var(--paper);border:1px solid var(--rule);color:var(--ink);padding:12px 14px;font:1.05rem var(--serif);margin-bottom:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.filters button{background:transparent;color:var(--muted);border:1px solid var(--rule);padding:4px 12px;font:.85rem var(--serif);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.filters button.on,.filters button:hover{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{padding:18px 20px}.card small{display:block;margin-top:10px;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tgroup{font:600 1.7rem var(--head);margin:38px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:18px}
+.tgrid a{text-align:center;color:var(--ink);text-decoration:none;font-size:1rem;line-height:1.3}
+.tgrid a:hover{color:var(--red)}
+.av{width:84px;height:104px;margin:0 auto 8px;border:1px solid var(--rule);outline:1px solid var(--paper);outline-offset:-4px;overflow:hidden;display:flex;align-items:center;justify-content:center;font:italic 600 1.6rem var(--head);color:var(--muted);background:var(--paper)}
+.av img{width:100%;height:100%;object-fit:cover;filter:grayscale(.85) sepia(.15) contrast(1.05)}
+.av.big{width:130px;height:162px;font-size:2.4rem;margin:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.econ{font-style:italic;color:var(--muted);margin:14px 0 0}
+.ver{font:italic 400 .85rem var(--serif);letter-spacing:0;text-transform:none;color:var(--muted);margin-left:6px}
+.rng{width:100%;accent-color:var(--red);margin:6px 0 2px}
+#sliders .axis-row:last-child{margin-bottom:0}
+
+</style></head><body>
+<main class="wrap">
+<header class="mast"><a class="brand" href="#home">Uhreen <span class="ver">(early version)</span></a>
+<nav class="nav"><a href="#ideologies" data-r="ideologies">Ideologies</a><a href="#thinkers" data-r="thinkers">Thinkers</a><a href="#custom" data-r="custom">Custom result</a><a class="cta" href="#test">Take the test</a></nav></header>
+<section id="screen-home" class="screen">
+<p class="eyebrow">A political self-assessment</p><h1>Where do you stand on <em>the left?</em></h1>
+<p class="lead">A test along ten axes that places you among more than sixty ideologies, from council communism to egoist anarchism, and introduces the thinkers behind them.</p>
+<div class="actions"><button data-go="test">Start the test</button></div>
+<div class="duo"><div class="panel" data-go="ideologies"><h3>Ideologies</h3><p>An encyclopedia of left-wing currents and their labels.</p></div><div class="panel" data-go="thinkers"><h3>Thinkers</h3><p>Theorists and revolutionaries, grouped by tradition.</p></div></div>
+</section>
+<section id="screen-test" class="screen"><p class="eyebrow">Select a length</p><h1>Choose your test</h1><p class="lead">More questions give a more accurate placement.</p><div class="modes" id="modes"></div></section>
+<section id="screen-quiz" class="screen"><div class="topbar"><button class="ghost" id="back">← Back</button><span id="counter"></span></div><div class="progress"><div id="bar"></div></div><p class="axis-tag" id="axis-tag"></p><h2 id="question"></h2><div class="answers" id="answers"></div><p class="hint">You can also press 1 to 5 on the keyboard.</p></section>
+<section id="screen-result" class="screen"><p class="eyebrow">Your closest match</p><div class="match" id="match"></div><h1 id="headline"></h1><p class="lead" id="summary"></p><div class="chips" id="rchips"></div><p class="econ" id="econ"></p><div class="hero" id="hero"></div>
+<div class="result-grid"><div class="panel"><svg id="radar" viewBox="0 0 320 320"></svg></div><div id="bars" class="panel"></div></div>
+<div class="runners" id="runners"></div>
+<div class="actions"><button id="copy">Copy result</button><button class="ghost" id="restart">Take another test</button></div>
+<p class="disc">Profiles are approximate and for educational purposes. Inclusion of a figure or movement is not endorsement. Photos are loaded from Wikipedia.</p><p class="hint" id="note"></p></section>
+<section id="screen-custom" class="screen"><p class="eyebrow">Set it yourself</p><h1>Custom result</h1><p class="lead">Place yourself on each axis, then confirm to see which ideology fits.</p><div class="panel" id="sliders"></div><div class="actions"><button id="confirm">Confirm</button><button class="ghost" id="reset">Reset</button></div></section>
+<section id="screen-ideologies" class="screen"><p class="eyebrow">Encyclopedia</p><h1>Ideologies</h1><input class="search" id="q" placeholder="Search ideologies or labels"><div class="filters" id="filters"></div><div class="cardgrid" id="igrid"></div></section>
+<section id="screen-thinkers" class="screen"><p class="eyebrow">Directory</p><h1>Thinkers</h1><div id="tlist"></div></section>
+</main>
+
+<script>
+window.AXES=[
+{id:"authority",name:"Authority",left:"Libertarian",right:"Authoritarian"},
+{id:"strategy",name:"Strategy",left:"Reformist",right:"Revolutionary"},
+{id:"economy",name:"Economy",left:"Market / mutual",right:"Central planning"},
+{id:"organization",name:"Organization",left:"Councils",right:"Party-led"},
+{id:"orientation",name:"Orientation",left:"Internationalist",right:"Nationalist"},
+{id:"technology",name:"Technology",left:"Primitivist",right:"Accelerationist"},
+{id:"morality",name:"Morality",left:"Progressive",right:"Traditionalist"},
+{id:"individual",name:"Individual",left:"Collectivist",right:"Egoist"},
+{id:"gift",name:"Gift economy",left:"Money & trade",right:"Gift economy"},
+{id:"state",name:"State",left:"Withers away",right:"Lasting state"}];
+window.CATS={M:"Marxist & communist",A:"Anarchist",S:"Socialist",H:"Heterodox & post-left",T:"Third position"};
+// name|description|labels|category|vector(auth,strat,econ,org,orient,tech,moral,indiv: -2..2)|thinkers
+window.IDEOLOGIES=`Trotskyism|Permanent revolution and international proletarian revolution.|Revolutionary, Marxist|M|1,2,1,2,-2,1,-1,-1,-1,1|Leon Trotsky;Ernest Mandel
+Luxemburgism|Mass strikes, workers' democracy and internationalist socialism.|Libertarian, Revolutionary|M|-1,2,1,-1,-2,0,-1,-1,0,0|Rosa Luxemburg
+Maoism|Marxism-Leninism emphasizing peasant revolution and protracted people's war.|Revolutionary, Authoritarian|M|2,2,2,2,0,0,0,-2,-1,2|Mao Zedong
+Guevarism|Revolutionary foco theory and internationalist armed struggle.|Revolutionary|M|1,2,1,1,-2,0,0,-1,-1,1|Che Guevara
+Titoism|Yugoslav socialism emphasizing workers' self-management and non-alignment.|Authoritarian, Decentralist|M|1,0,-1,-2,0,1,0,-1,-1,1|Josip Broz Tito
+Eurocommunism|Parliamentary democracy combined with independent communist politics.|Democratic, Reformist|M|-1,-2,0,0,-1,1,-1,-1,-1,1|Enrico Berlinguer
+Orthodox Marxism|Classical Marxist theory emphasizing historical materialism and class struggle.|Marxist|M|0,1,1,1,-2,1,-1,-2,0,1|Karl Kautsky;Friedrich Engels
+Western Marxism|Philosophical Marxism emphasizing culture, ideology and social consciousness.|Marxist|M|-1,0,0,0,-1,0,-1,-1,0,0|György Lukács;Antonio Gramsci
+Austromarxism|Democratic socialist theory combining Marxism and national autonomy.|Democratic|M|-1,-1,0,0,0,1,-1,-1,-1,1|Otto Bauer
+De Leonism|Revolutionary socialism emphasizing industrial unions and workers' political organization.|Revolutionary|M|0,1,1,1,-1,1,0,-1,0,0|Daniel De Leon
+Bordigism|Anti-democratic, anti-parliamentary Marxism emphasizing revolutionary party continuity.|Authoritarian, Left communist|M|2,2,2,2,-2,1,0,-2,-1,2|Amadeo Bordiga
+Operaismo|Italian workerism emphasizing workers' struggles against capitalist organization.|Libertarian, Marxist|M|-2,1,-1,-2,-1,1,-1,-1,0,-1|Mario Tronti;Raniero Panzieri
+Autonomism|Autonomous social movements and resistance beyond traditional party structures.|Libertarian, Post-left|M|-2,1,-1,-2,-1,1,-2,0,0,-2|Antonio Negri
+Third-Worldism|Anti-imperialist revolutionary politics centered on the Global South.|Revolutionary, Anti-imperialist|M|1,2,1,1,0,0,0,-2,0,1|Frantz Fanon
+Marxism-Leninism|Vanguard party leads revolution and builds a planned economy.|Revolutionary, Party-based|M|2,2,2,2,-1,1,0,-2,-1,2|Vladimir Lenin;Georgi Dimitrov
+Stalinism|Centralized one-party rule, socialism in one country, forced industrialization.|Authoritarian, Central planning|M|2,1,2,2,1,1,1,-2,-1,2|Joseph Stalin
+Hoxhaism|Anti-revisionist Marxism-Leninism rejecting both Soviet and Chinese lines.|Authoritarian, Revolutionary|M|2,2,2,2,0,0,1,-2,-1,2|Enver Hoxha
+Council Communism|Workers' councils, not parties or states, run society.|Libertarian, Left communist|M|-2,2,0,-2,-2,0,-1,-1,1,-1|Anton Pannekoek;Herman Gorter
+Communization Theory|Communism as immediate abolition of value, money and wage labor.|Post-left, Revolutionary|M|-1,2,-1,-2,-2,0,-2,-1,2,-1|Gilles Dauvé;Bruno Astarian
+Democratic Socialism|Socialist transformation achieved through democratic politics.|Democratic, Reformist|S|-1,-2,0,0,-1,1,-1,-1,-1,1|Eduard Bernstein
+Social Democracy|Regulated capitalism with strong welfare state and unions.|Reformist, Democratic|S|-1,-2,-1,0,-1,1,-1,0,-2,1|Jean Jaurès;Michael Harrington
+Anarcho-Syndicalism|Workers' unions, direct action and stateless economic organization.|Libertarian|A|-2,2,-1,-2,-2,1,-1,-1,0,-2|Rudolf Rocker
+Mutualism|Voluntary exchange, mutual credit and cooperative property relations.|Libertarian|A|-2,-1,-2,-2,-1,0,0,0,-2,-2|Pierre-Joseph Proudhon
+Collectivist Anarchism|Collective ownership of production with decentralized worker control.|Libertarian|A|-2,2,-1,-2,-2,1,-1,-2,0,-2|Mikhail Bakunin
+Anarcho-Communism|Stateless, moneyless society based on free distribution and mutual aid.|Libertarian, Revolutionary|A|-2,2,-1,-2,-2,1,-1,-1,2,-2|Peter Kropotkin;Errico Malatesta
+Individualist Anarchism|Individual sovereignty and opposition to coercive institutional authority.|Libertarian|A|-2,0,-2,-2,-1,0,0,2,-2,-2|Lysander Spooner
+Egoist Anarchism|Radical individual uniqueness against all fixed ideals and authorities.|Libertarian, Egoist|A|-2,1,-2,-2,-2,0,-2,2,0,-2|Max Stirner;Renzo Novatore
+Platformism|Anarchist organization emphasizing theoretical and tactical unity.|Libertarian|A|-2,2,-1,-1,-2,1,-1,-1,0,-2|Nestor Makhno
+Insurrectionary Anarchism|Informal organization, insurrection and rejection of institutional politics.|Libertarian, Post-left|A|-2,2,-2,-2,-2,0,-1,1,1,-2|Alfredo Bonanno
+Anarchist Communalism|Communal ownership and decentralized voluntary social organization.|Libertarian|A|-2,1,-1,-2,-1,-1,-1,-1,2,-2|Élisée Reclus
+Social Ecology|Ecological liberation through decentralized, democratic communities.|Libertarian|A|-2,0,-1,-2,-2,-1,-1,-1,1,-2|Murray Bookchin
+Communalism (Bookchin)|Direct democracy through confederated municipal assemblies.|Libertarian|A|-1,0,-1,-2,-2,-1,-2,-1,1,-1|Murray Bookchin
+Anarcho-Primitivism|Critique of civilization, industrialization and technological domination.|Post-left|A|-2,2,-2,-2,-1,-2,0,0,2,-2|John Zerzan
+Post-Anarchism|Anarchist politics reinterpreted through post-structuralist philosophy.|Post-left|A|-2,1,-2,-2,-1,0,-2,1,0,-2|Saul Newman;Gilles Deleuze
+Anarcha-Feminism|Anarchism opposing patriarchy and institutional gender domination.|Libertarian|A|-2,2,-1,-2,-2,0,-2,-1,0,-2|Emma Goldman
+Utopian Socialism|Cooperative societies envisioned through alternative social arrangements.|Reformist|S|-1,-2,0,-1,-1,0,0,-1,1,-1|Robert Owen;Charles Fourier
+Fabian Socialism|Gradual socialist transformation through democratic institutional reform.|Reformist|S|0,-2,1,0,0,1,0,-1,-1,1|Sidney Webb
+Guild Socialism|Industrial self-government through democratic workers' guilds.|Libertarian|S|-1,-1,0,-2,-1,0,1,-1,0,0|G. D. H. Cole
+Market Socialism|Social ownership combined with market-based economic coordination.|Democratic|S|-1,-1,-2,-1,-1,1,-1,0,-2,1|Oskar Lange
+Eco-Socialism|Socialist transformation addressing ecological and environmental crises.|Revolutionary, Ecological|S|-1,1,0,-1,-2,-1,-1,-1,0,0|André Gorz
+Revolutionary Syndicalism|Revolutionary transformation through autonomous labor unions.|Libertarian|S|-1,2,-1,-2,-1,1,0,-1,0,-1|Georges Sorel
+Religious Socialism|Socialist economic principles grounded in religious ethical traditions.|Varied|S|-1,-1,0,0,0,0,1,-1,0,0|Paul Tillich
+Christian Socialism|Christian ethics combined with socialist economic and social principles.|Reformist|S|0,-2,0,0,0,0,2,-1,-1,1|F. D. Maurice
+African Socialism|African political traditions adapted to communal socialist development.|Varied|S|0,0,1,0,1,0,1,-1,-1,0|Julius Nyerere;Kwame Nkrumah
+Arab Socialism|Arab nationalism combined with socialist economic policies.|Nationalist, Varied|S|1,1,1,1,2,1,1,-1,-1,1|Michel Aflaq
+Feminist Socialism|Analysis of capitalism and patriarchy as interconnected systems.|Revolutionary|S|-1,1,0,-1,-2,0,-2,-1,0,0|Alexandra Kollontai
+Libertarian Socialism|Social ownership without centralized authoritarian state structures.|Libertarian|S|-2,1,-1,-2,-2,0,-1,-1,0,-1|Noam Chomsky
+Democratic Confederalism|Decentralized democracy, ecology and communal self-administration.|Libertarian|S|-2,0,-1,-2,-2,-1,-2,-1,0,-1|Abdullah Öcalan
+Degrowth Communism|Communism emphasizing ecological limits and reduced material production.|Libertarian|S|-1,1,0,-1,-2,-2,-1,-1,1,0|Kohei Saito
+Situationism|Revolutionary critique of spectacle, consumerism and everyday alienation.|Post-left|H|-2,2,-2,-2,-2,0,-2,1,1,-2|Guy Debord
+Post-Left Anarchy|Critique of traditional leftist organization and ideological rigidity.|Post-left|H|-2,1,-2,-2,-2,-1,-2,2,1,-2|Bob Black
+Nihilist Communism|Radical rejection of capitalist social relations and political institutions.|Post-left|H|-1,2,-1,-2,-2,0,-2,0,2,-1|Théorie Communiste
+Abolitionist Communism|Abolition of prisons, policing, class and capitalist institutions.|Libertarian|H|-2,2,-1,-2,-2,0,-2,-1,1,-2|Angela Davis
+Insurrectionary Communism|Communism pursued through autonomous revolutionary insurrection.|Post-left|H|-2,2,-1,-2,-2,0,-2,0,2,-2|Gilles Dauvé
+Left Accelerationism|Radical transformation through technological and economic development.|Revolutionary|H|0,1,1,0,-2,2,-2,0,1,0|Nick Srnicek
+Feminist Communization|Communization theory examining gender and capitalist social reproduction.|Post-left|H|-1,2,-1,-2,-2,0,-2,-1,2,-1|Silvia Federici
+Open Marxism|Marxist analysis emphasizing social struggle and historically contingent relations.|Marxist|H|-2,1,-1,-2,-2,0,-2,-1,0,-2|John Holloway
+Autonomist Marxism|Marxism centered on autonomous working-class activity and resistance.|Libertarian|H|-2,1,-1,-2,-2,1,-2,-1,0,-2|Antonio Negri
+Freudo-Marxism|Marxist critique combined with psychoanalytic theories of repression.|Marxist|H|-1,1,0,-1,-2,0,-2,0,0,-1|Wilhelm Reich;Herbert Marcuse
+National Bolshevism|Fuses communist economics with intense nationalism; marginal historic current.|Third position, Nationalist|T|2,2,2,2,2,1,1,-1,-1,2|Ernst Niekisch;Karl Otto Paetel
+Strasserism|Anti-capitalist, nationalist faction within early German National Socialism.|Third position, Nationalist|T|2,1,1,1,2,0,2,-1,-1,2|Gregor Strasser;Otto Strasser
+Nazi-Maoism|Third-position fusion of radical nationalism and Maoist ideas.|Third position, Syncretic|T|2,2,2,2,2,0,2,-1,-1,2|Franco Freda
+National-Syndicalism|Spanish fusion of nationalism, syndicalism and one-party state.|Third position, Nationalist|T|2,2,1,1,2,1,2,-1,-1,2|Ramiro Ledesma Ramos
+Khmer Rouge Maoism|Radical agrarian Maoist variant that governed Cambodia, 1975 to 1979.|Revolutionary, Authoritarian|T|2,2,2,2,1,-1,1,-2,0,2|Pol Pot;Nuon Chea
+Fockewulfism|Modernist, mildly progressive national syndicalism of uncertain seriousness.|Joke ideology, Modernist, National syndicalist|T|2,2,1,1,2,2,-1,-1,-1,2|Fockewulf|joke`.split("\n").map(l=>{const p=l.split("|");return{name:p[0],desc:p[1],labels:p[2].split(", "),cat:p[3],vec:p[4].split(",").map(Number),thinkers:p[5].split(";"),joke:p[6]==="joke"}});
+window.THINKERS=[
+["Classical Marxism","Karl Marx,Friedrich Engels,Rosa Luxemburg,Karl Kautsky,György Lukács,Antonio Gramsci,Otto Bauer"],
+["Marxism-Leninism & Revolution","Vladimir Lenin,Leon Trotsky,Joseph Stalin,Georgi Dimitrov,Mao Zedong,Enver Hoxha,Che Guevara,Josip Broz Tito,Ho Chi Minh,Ernest Mandel"],
+["Left Communism","Amadeo Bordiga,Anton Pannekoek,Herman Gorter,Otto Rühle,Paul Mattick"],
+["Western & Critical Marxism","Herbert Marcuse,Theodor Adorno,Wilhelm Reich,Guy Debord,Louis Althusser,Antonio Negri,Mario Tronti"],
+["Post-structuralist Currents","Gilles Deleuze,Félix Guattari,Michel Foucault"],
+["Anarchism and Egoism","Max Stirner,Peter Kropotkin,Errico Malatesta,Emma Goldman,Renzo Novatore,Mikhail Bakunin,Pierre-Joseph Proudhon,Murray Bookchin,Nestor Makhno,John Zerzan,Rudolf Rocker"],
+["Communization Theory","Gilles Dauvé,Bruno Astarian,Théorie Communiste"],
+["Democratic Socialism","Eduard Bernstein,Jean Jaurès,Michael Harrington,Enrico Berlinguer"],
+["Early & Reformist Socialism","Robert Owen,Charles Fourier,Sidney Webb,G. D. H. Cole"],
+["Anti-colonial & Regional Socialism","Frantz Fanon,Kwame Nkrumah,Julius Nyerere,Michel Aflaq,Abdullah Öcalan"],
+["National Revolutionary Currents","Georges Sorel,Benito Mussolini,Ernst Niekisch,Gregor Strasser,Otto Strasser,Franco Freda,Karl Otto Paetel,Ramiro Ledesma Ramos"],
+["Khmer Rouge","Pol Pot,Nuon Chea,Khieu Samphan"]].map(g=>({group:g[0],names:g[1].split(",")}));
+window.QUESTIONS=[
+{a:"authority",d:1,t:"A revolutionary state needs strong central power to defend itself from counter-revolution."},
+{a:"authority",d:-1,t:"Any hierarchy or state, even a workers' one, tends to reproduce domination."},
+{a:"authority",d:1,t:"Dissent should be limited when it threatens the survival of the revolution."},
+{a:"strategy",d:1,t:"Capitalism cannot be fixed through elections and reforms; a rupture is necessary."},
+{a:"strategy",d:-1,t:"Gradual change through parliament and unions is the most reliable path to socialism."},
+{a:"strategy",d:1,t:"Insurrection or militant direct action is sometimes justified."},
+{a:"economy",d:1,t:"The economy should be consciously planned from the centre rather than left to markets."},
+{a:"economy",d:-1,t:"Markets can coexist with socialism if workplaces are cooperatively owned."},
+{a:"economy",d:-1,t:"Small producers should exchange freely through mutual credit and cooperatives."},
+{a:"organization",d:1,t:"A disciplined vanguard party should lead the working class."},
+{a:"organization",d:-1,t:"Workers should organise through councils and assemblies, not parties."},
+{a:"organization",d:-1,t:"Decisions should be made by the smallest community able to make them."},
+{a:"orientation",d:-1,t:"Workers have no country; solidarity must cross borders."},
+{a:"orientation",d:1,t:"A nation's culture and sovereignty must be defended alongside social justice."},
+{a:"orientation",d:1,t:"Class struggle and national struggle can be fused into one movement."},
+{a:"technology",d:1,t:"Advanced automation and AI can free humanity from work."},
+{a:"technology",d:-1,t:"Industrial civilisation itself is the problem, not just capitalism."},
+{a:"technology",d:-1,t:"Material production must shrink to respect ecological limits."},
+{a:"morality",d:1,t:"Socialism should defend family, community and religious values."},
+{a:"morality",d:-1,t:"Liberation includes dismantling gender, sexual and family norms."},
+{a:"morality",d:1,t:"Moral order and discipline matter as much as economic justice."},
+{a:"individual",d:1,t:"The individual's own will and uniqueness come before any cause or collective."},
+{a:"individual",d:-1,t:"Individual desires should be subordinate to the collective good."},
+{a:"individual",d:1,t:"Ideals like 'humanity' or 'the people' can become chains on the free individual."},
+{a:"authority",d:1,t:"Order and discipline are prerequisites for building a new society."},
+{a:"authority",d:-1,t:"Freedom without exception matters more than any political programme."},
+{a:"authority",d:-1,t:"Police and prisons reproduce class power and should be dismantled."},
+{a:"authority",d:1,t:"A transitional state must hold real coercive power over former ruling classes."},
+{a:"authority",d:-1,t:"No leader or party can legitimately speak for the people."},
+{a:"strategy",d:1,t:"Existing institutions cannot be captured; they must be replaced."},
+{a:"strategy",d:-1,t:"Social progress has come mostly through reforms won by organised labour."},
+{a:"strategy",d:-1,t:"Violence in politics usually destroys the movements that use it."},
+{a:"strategy",d:1,t:"A general strike could bring down the existing order."},
+{a:"strategy",d:-1,t:"Winning elections is a necessary part of any serious socialist strategy."},
+{a:"economy",d:1,t:"Key sectors such as energy, banking and transport should be publicly planned."},
+{a:"economy",d:-1,t:"Prices and competition carry information that planners cannot replace."},
+{a:"economy",d:1,t:"A planned economy can meet needs that markets ignore."},
+{a:"economy",d:-1,t:"Workers should own their firms but trade with one another on markets."},
+{a:"economy",d:1,t:"Private ownership of the means of production should be abolished entirely."},
+{a:"organization",d:1,t:"Without a centralised party, revolutionary movements are easily defeated."},
+{a:"organization",d:-1,t:"Federations of local assemblies can coordinate society without a central body."},
+{a:"organization",d:1,t:"Party discipline matters more than internal debate in times of struggle."},
+{a:"organization",d:-1,t:"Mass movements should organise themselves without professional leaders."},
+{a:"organization",d:-1,t:"Trade unions and councils are better vehicles than parties."},
+{a:"orientation",d:-1,t:"Open borders are consistent with socialist values."},
+{a:"orientation",d:1,t:"National traditions should shape how socialism is built in each country."},
+{a:"orientation",d:1,t:"Patriotism can be a progressive force."},
+{a:"orientation",d:-1,t:"Nationalism divides workers and serves ruling classes."},
+{a:"orientation",d:1,t:"Economic sovereignty matters more than international integration."},
+{a:"technology",d:1,t:"Technological development should be pushed forward rather than slowed."},
+{a:"technology",d:-1,t:"Large-scale machine systems tend to dominate people rather than liberate them."},
+{a:"technology",d:-1,t:"A simpler, smaller-scale way of life is more humane."},
+{a:"technology",d:1,t:"Automated production can make scarcity a thing of the past."},
+{a:"technology",d:-1,t:"Modern technology is mainly a tool of control and surveillance."},
+{a:"morality",d:-1,t:"Social norms around sexuality and gender should be actively challenged."},
+{a:"morality",d:1,t:"Stable families are the foundation of a healthy society."},
+{a:"morality",d:1,t:"Shared religious or cultural traditions bind communities together."},
+{a:"morality",d:-1,t:"Inherited customs deserve no special respect simply for being old."},
+{a:"morality",d:1,t:"Public morality should be defended against excessive permissiveness."},
+{a:"individual",d:1,t:"No cause, class or nation has a claim on me that I have not chosen."},
+{a:"individual",d:-1,t:"Real freedom is only possible through collective struggle."},
+{a:"individual",d:-1,t:"People's interests are shaped mostly by the class they belong to."},
+{a:"individual",d:1,t:"Personal autonomy matters more than solidarity with any group."},
+{a:"individual",d:-1,t:"Sacrificing for the collective is a moral duty."},
+{a:"state",fin:1,d:1,tag:"Closing · State",t:"The state is a necessary institution that should be kept, not minimized."},
+{a:"state",fin:1,d:-1,tag:"Closing · State",t:"The state should wither away over time rather than remain permanently."},
+{a:"economy3",fin:1,tag:"Closing · Economy",t:"Which economic arrangement would you rather live under?",opts:[
+{k:"Market economy",e:-2,g:-2,t:"Market economy: prices, competition and exchange coordinate production."},
+{k:"Planned economy",e:2,g:-1,t:"Planned economy: production is organised in advance by society or the state."},
+{k:"Gift economy",e:0,g:2,t:"Gift economy: goods and labour are shared freely, without money, barter or accounting."}]}];
+
+</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),AXES=AXES_=window.AXES,BANK=window.QUESTIONS,IDS=window.IDEOLOGIES;
+const MODES=[24,64,240,1000],CH=[["Strongly agree",2],["Agree",1],["Neutral",0],["Disagree",-1],["Strongly disagree",-2]];
+const names=["home","test","quiz","result","ideologies","thinkers","custom"],PUBLIC=IDS.filter(x=>!x.joke);
+const show=n=>{names.forEach(k=>$("screen-"+k).classList.toggle("active",k===n));document.querySelectorAll(".nav a[data-r]").forEach(a=>a.classList.toggle("on",a.dataset.r===n));scrollTo(0,0)};
+let quiz=[],ans=[],i=0,built={};
+function route(){const r=location.hash.slice(1)||"home";const n=["home","test","ideologies","thinkers","custom"].includes(r)?r:"home";show(n);if(n==="ideologies"&&!built.i)buildIdeo();if(n==="thinkers"&&!built.t)buildThinkers();if(n==="custom"&&!built.c)buildCustom()}
+addEventListener("hashchange",route);
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){location.hash=g.dataset.go;route()}const l=e.target.closest('a[href^="#"]');if(l)setTimeout(route,0)});
+
+// ---- photos via Wikipedia (fallback: initials) ----
+const cache={};
+const PIC={"Pol Pot":"https://upload.wikimedia.org/wikipedia/commons/c/c1/Pol_Pot_%28cropped%29.jpg"},NOPIC=new Set(["Fockewulf"]);
+const photo=n=>PIC[n]?Promise.resolve(PIC[n]):NOPIC.has(n)?Promise.resolve(null):cache[n]!==undefined?Promise.resolve(cache[n]):fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(n.replace(/ /g,"_"))).then(r=>r.json()).then(j=>cache[n]=(j.thumbnail&&j.thumbnail.source)||null).catch(()=>cache[n]=null);
+const initials=n=>n.split(" ").filter(w=>/^[A-ZÀ-Ý]/.test(w)).map(w=>w[0]).slice(0,2).join("");
+function avatar(n,big){const d=document.createElement("div");d.className="av"+(big?" big":"");d.textContent=initials(n);
+ photo(n).then(s=>{if(!s)return;const im=new Image();im.alt=n;im.onload=()=>{d.textContent="";d.appendChild(im)};im.src=s});return d}
+const wiki=n=>"https://en.wikipedia.org/wiki/"+encodeURIComponent(n.replace(/ /g,"_"));
+
+// ---- ideologies page ----
+function buildIdeo(){built.i=1;let cat="all",q="";
+ const f=$("filters");f.innerHTML=`<button data-c="all" class="on">All</button>`+Object.entries(CATS).map(([k,v])=>`<button data-c="${k}">${v}</button>`).join("");
+ const draw=()=>{$("igrid").innerHTML=PUBLIC.filter(x=>(cat==="all"||x.cat===cat)&&(x.name+x.desc+x.labels.join(" ")).toLowerCase().includes(q)).map(x=>`<article class="panel card"><h3>${x.name}</h3><p>${x.desc}</p><div class="chips">${x.labels.map(l=>`<span class="chip">${l}</span>`).join("")}</div><small>${CATS[x.cat]}</small></article>`).join("")};
+ f.onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;f.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));draw()};
+ $("q").oninput=e=>{q=e.target.value.toLowerCase();draw()};draw()}
+
+// ---- thinkers page ----
+function buildThinkers(){built.t=1;const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){io.unobserve(en.target);const n=en.target.dataset.n;en.target.replaceWith(avatar(n))}}),{rootMargin:"200px"});
+ $("tlist").innerHTML=THINKERS.map(g=>`<h3 class="tgroup">${g.group}</h3><div class="tgrid">${g.names.map(n=>`<a href="${wiki(n)}" target="_blank" rel="noopener"><div class="av ph" data-n="${n}">${initials(n)}</div>${n}</a>`).join("")}</div>`).join("");
+ document.querySelectorAll(".av.ph").forEach(el=>io.observe(el))}
+
+// ---- custom result ----
+function buildCustom(){built.c=1;const R=()=>document.querySelectorAll(".rng");
+ $("sliders").innerHTML=AXES.map((a,k)=>`<div class="axis-row"><div class="labels"><span>${a.left}</span><span>${a.name}</span><span>${a.right}</span></div><input type="range" class="rng" min="-100" max="100" step="5" value="0" data-k="${k}"><div class="pct"><output>Centrist</output></div></div>`).join("");
+ const lab=x=>{const v=+x.value,a=AXES[+x.dataset.k];x.parentNode.querySelector("output").textContent=Math.abs(v)<15?"Centrist":Math.abs(v)+"% "+(v<0?a.left:a.right)};
+ $("sliders").oninput=e=>lab(e.target);
+ $("reset").onclick=()=>R().forEach(x=>{x.value=0;lab(x)});
+ $("confirm").onclick=()=>showResult(AXES.map((a,k)=>({...a,v:+R()[k].value})),true)}
+
+// ---- test ----
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+const CORE=BANK.filter(q=>!q.fin),FIN=BANK.filter(q=>q.fin);
+function pick(n){const p=shuffle(AXES.map(a=>shuffle(CORE.filter(q=>q.a===a.id))).filter(x=>x.length)),o=[],t=n-FIN.length;let k=0;while(o.length<t&&p.some(x=>x.length)){const x=p[k++%p.length];if(x.length)o.push(x.pop())}return shuffle(o).concat(FIN)}
+$("modes").innerHTML=MODES.map((n,k)=>{const ok=CORE.length>=n-FIN.length;return `<button class="mode" data-n="${n}" ${ok?"":"disabled"}><div class="tag">No. ${k+1}</div><b>${n}</b><span>questions</span><small>${ok?"About "+Math.ceil(n*.12)+" minutes":"Coming soon"}</small></button>`}).join("");
+$("modes").onclick=e=>{const b=e.target.closest(".mode");if(!b||b.disabled)return;quiz=pick(+b.dataset.n);ans=[];i=0;render();show("quiz")};
+function render(){const q=quiz[i],ax=AXES.find(a=>a.id===q.a);$("question").textContent=q.t;$("axis-tag").textContent=q.tag||(ax&&ax.name)||"";$("counter").textContent=`${i+1} / ${quiz.length}`;$("bar").style.width=i/quiz.length*100+"%";
+ $("answers").innerHTML=(q.opts?q.opts.map((o,k)=>[o.t,k]):CH).map((c,k)=>`<button class="answer" data-v="${c[1]}"><kbd>${k+1}</kbd>${c[0]}</button>`).join("")}
+function answer(v){ans[i]=v;i++;i>=quiz.length?finish():render()}
+$("answers").onclick=e=>{const b=e.target.closest(".answer");if(b)answer(+b.dataset.v)};
+$("back").onclick=()=>{if(i>0){i--;ans.pop();render()}else location.hash="test",show("test")};
+document.addEventListener("keydown",e=>{if(!$("screen-quiz").classList.contains("active"))return;const k=parseInt(e.key,10),q=quiz[i];if(q.opts){if(k>=1&&k<=q.opts.length)answer(k-1)}else if(k>=1&&k<=5)answer(CH[k-1][1])});
+function score(){const s={},m={};AXES.forEach(a=>{s[a.id]=0;m[a.id]=0});quiz.forEach((q,k)=>{if(q.opts){const o=q.opts[ans[k]];s.economy+=o.e;m.economy+=2;s.gift+=o.g;m.gift+=2}else{s[q.a]+=q.d*ans[k];m[q.a]+=2}});return AXES.map(a=>({...a,v:m[a.id]?Math.round(s[a.id]/m[a.id]*100):0}))}
+function match(r,custom){const u=r.map(a=>a.v/50);return (custom?IDS:PUBLIC).map(x=>{const d=Math.sqrt(x.vec.reduce((t,v,k)=>t+(u[k]-v)**2,0));return{x,pct:Math.max(0,Math.round(100*(1-d/10)))}}).sort((a,b)=>b.pct-a.pct)}
+function finish(){showResult(score(),false)}
+function showResult(r,custom){const m=match(r,custom),top=m[0];window._r=r;window._top=top;
+ $("match").textContent=`${top.pct}% match`;$("headline").textContent=top.x.name;$("summary").textContent=top.x.desc;
+ $("rchips").innerHTML=top.x.labels.map(l=>`<span class="chip">${l}</span>`).join("");
+ const ec=custom?null:quiz.map((q,k)=>q.opts&&q.opts[ans[k]]).find(Boolean);$("econ").textContent=ec?"Your economic preference: "+ec.k:"";
+ const h=$("hero");h.innerHTML="";top.x.thinkers.slice(0,3).forEach(n=>{const f=document.createElement("figure");f.appendChild(avatar(n,true));f.insertAdjacentHTML("beforeend",`<b>${n}</b>Associated thinker`);h.appendChild(f)});
+ $("bars").innerHTML=r.map(a=>`<div class="axis-row"><div class="labels"><span class="${a.v<-14?"on":""}">${a.left}</span><span>${a.name}</span><span class="${a.v>14?"on":""}">${a.right}</span></div><div class="track"><div class="fill" data-v="${a.v}"></div><div class="dot" data-v="${a.v}"></div></div><div class="pct">${Math.abs(a.v)<15?"Centrist":Math.abs(a.v)+"% "+(a.v<0?a.left:a.right)}</div></div>`).join("");
+ $("runners").innerHTML="<p class='eyebrow'>Also close to</p>"+m.slice(1,6).map(o=>`<div><span>${o.x.name}</span><span>${o.pct}%</span></div>`).join("");
+ radar(r);$("note").textContent=custom?"Custom values: this result is based on your sliders, not test answers.":(quiz.length<64?"Short tests are rough. Try a longer one for more accurate results.":"");
+ $("restart").textContent=custom?"Edit custom values":"Take another test";$("restart").onclick=()=>{const t=custom?"custom":"test";location.hash=t;show(t)};
+ show("result");setTimeout(()=>{document.querySelectorAll(".dot").forEach(d=>d.style.left=50+ +d.dataset.v/2+"%");document.querySelectorAll(".fill").forEach(f=>{const v=+f.dataset.v;f.style.left=(v<0?50+v/2:50)+"%";f.style.width=Math.abs(v)/2+"%"})},60)}
+function radar(r){const cx=160,cy=160,R=100,n=r.length,pt=(k,s)=>{const t=-Math.PI/2+k*2*Math.PI/n;return[cx+Math.cos(t)*R*s,cy+Math.sin(t)*R*s]};
+ let g="";
+ [.25,.5,.75,1].forEach(s=>g+=`<polygon class="grid" points="${r.map((_,k)=>pt(k,s).join(",")).join(" ")}"/>`);
+ r.forEach((_,k)=>{const[x,y]=pt(k,1);g+=`<line class="grid" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`});
+ g+=`<polygon class="shape" points="${r.map((a,k)=>pt(k,(a.v+100)/200).join(",")).join(" ")}"/>`;
+ r.forEach((a,k)=>{const[x,y]=pt(k,(a.v+100)/200);g+=`<circle cx="${x}" cy="${y}" r="3"/>`});
+ r.forEach((a,k)=>{const[x,y]=pt(k,1.25);g+=`<text x="${x}" y="${y+3}">${a.name}</text>`});$("radar").innerHTML=g}
+$("copy").onclick=async e=>{const t=`My uhreen result: ${_top.x.name} (${_top.pct}% match)\n`+_r.map(a=>`${a.name}: ${a.v<0?a.left:a.right} (${Math.abs(a.v)}%)`).join("\n");try{await navigator.clipboard.writeText(t);e.target.textContent="Copied ✓";setTimeout(()=>e.target.textContent="Copy result",1500)}catch{}};
+$("restart").onclick=()=>{location.hash="test";show("test")};
+route();
+})();
+
+</script>
+</body></html>
