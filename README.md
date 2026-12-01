@@ -1,6 +1,6 @@
-# left values 
+# uhreen political test
 
-An independent political ideology test exploring the diversity of left-wing and not only political thought
+An independent political ideology test exploring the diversity of political thought
 
 ### Disclaimer
 - This project does not endorse, promote, or support any particular ideology.
