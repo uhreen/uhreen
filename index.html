@@ -516,7 +516,50 @@ function buildIdeo(){built.i=1;let cat="all",q="";
  $("q").oninput=e=>{q=e.target.value.toLowerCase();draw()};draw()}
 
 // ---- thinkers page ----
-function buildThinkers(){built.t=1;const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){io.unobserve(en.target);const n=en.target.dataset.n;en.target.replaceWith(avatar(n))}}),{rootMargin:"200px"});
+function buildThinkers(){
+ built.t=1;
+
+ const io=new IntersectionObserver(es=>es.forEach(en=>{
+  if(en.isIntersecting){
+   io.unobserve(en.target);
+   const n=en.target.dataset.n;
+   en.target.replaceWith(avatar(n));
+  }
+ }),{rootMargin:"200px"});
+
+ $("tlist").innerHTML=THINKERS.map(g=>`
+  <h3 class="tgroup">${g.group}</h3>
+  <div class="tgrid">
+   ${g.names.map(n=>`
+    <a href="${wiki(n)}"
+       ${n==="Engelbert Dollfuss"?'data-dollfuss="true"': 'target="_blank" rel="noopener"'}>
+      <div class="av ph" data-n="${n}">${initials(n)}</div>
+      ${n}
+    </a>
+   `).join("")}
+  </div>
+ `).join("");
+
+ document.querySelectorAll(".av.ph").forEach(el=>io.observe(el));
+
+ // Dollfuss easter egg
+ $("tlist").addEventListener("click",e=>{
+  const link=e.target.closest('a[data-dollfuss="true"]');
+  if(!link)return;
+
+  e.preventDefault();
+
+  $("mbody").innerHTML=`
+   <div class="dollfuss-award">
+    DO NOTHING AND DIE AWARD
+   </div>
+  `;
+
+  $("modal").hidden=false;
+  document.body.style.overflow="hidden";
+ });
+}
+{built.t=1;const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){io.unobserve(en.target);const n=en.target.dataset.n;en.target.replaceWith(avatar(n))}}),{rootMargin:"200px"});
  $("tlist").innerHTML=THINKERS.map(g=>`<h3 class="tgroup">${g.group}</h3><div class="tgrid">${g.names.map(n=>`<a href="${wiki(n)}" target="_blank" rel="noopener"><div class="av ph" data-n="${n}">${initials(n)}</div>${n}</a>`).join("")}</div>`).join("");
  document.querySelectorAll(".av.ph").forEach(el=>io.observe(el))}
 
