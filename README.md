@@ -1,6 +1,6 @@
-# The Leftist Test
+# left values 
 
-An independent political ideology test exploring the diversity of left-wing political thought, ideologies, and historical thinkers.
+An independent political ideology test exploring the diversity of left-wing and not only political thought
 
 ### Disclaimer
 - This project does not endorse, promote, or support any particular ideology.
