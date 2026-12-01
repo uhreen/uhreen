@@ -144,7 +144,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 <footer class="foot"><span>uhreen (early version)</span><a href="https://github.com/uhreen/uhreen" target="_blank" rel="noopener">GitHub</a></footer>
 </main>
 <div class="modal" id="modal" hidden><div class="mpanel panel"><button class="ghost mclose" id="mclose">Close ✕</button><div id="mbody"></div></div></div>
-
+// ideologies 
 <script>
 window.AXES=[
 {id:"authority",name:"Authority",left:"Libertarian",right:"Authoritarian"},
@@ -347,7 +347,7 @@ Israeli kibbutzim|Voluntary agricultural communes with shared property and meals
 Freetown Christiania|Self-declared autonomous commune inside Copenhagen.|-2,1,-2,-2,-2,0,-2,1,1,-2
 Egalitarian hunter-gatherer bands|Small mobile groups practising sharing and leveling norms.|-2,0,-2,-2,0,-2,1,-1,2,-2`.split("\n").map(l=>{const p=l.split("|");return{name:p[0],desc:p[1],vec:p[2].split(",").map(Number)}});
 
-// thinker=>title|source(m=marxists.org, a=anarchist library)|direct url|author  ; "#Ideology" keys hold extra books
+// thinker=>title|source marxists.org, anarchist library)| ; "#Ideology" keys hold extra books
 window.BOOKS=`Karl Marx=>Capital, Volume I|m|https://www.marxists.org/archive/marx/works/1867-c1/~The Communist Manifesto|m|https://www.marxists.org/archive/marx/works/1848/communist-manifesto/~Economic and Philosophic Manuscripts of 1844|m
 Friedrich Engels=>The Condition of the Working Class in England|m~The Origin of the Family, Private Property and the State|m|https://www.marxists.org/archive/marx/works/1884/origin-family/~Socialism: Utopian and Scientific|m|https://www.marxists.org/archive/marx/works/1880/soc-utop/
 Michael Heinrich=>An Introduction to the Three Volumes of Karl Marx's Capital~Karl Marx and the Birth of Modern Society
@@ -437,7 +437,7 @@ function route(){const r=location.hash.slice(1)||"home";const sm=new RegExp("^r=
 addEventListener("hashchange",route);
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){location.hash=g.dataset.go;route()}const l=e.target.closest('a[href^="#"]');if(l)setTimeout(route,0)});
 
-// ---- photos via Wikipedia (fallback: initials) ----
+// photos wikipedia
 const cache={};
 const PIC={"Pol Pot":"https://upload.wikimedia.org/wikipedia/commons/c/c1/Pol_Pot_%28cropped%29.jpg"},NOPIC=new Set(["Fockewulf","For Ourselves"]);
 const photo=n=>PIC[n]?Promise.resolve(PIC[n]):NOPIC.has(n)?Promise.resolve(null):cache[n]!==undefined?Promise.resolve(cache[n]):fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(n.replace(/ /g,"_"))).then(r=>r.json()).then(j=>cache[n]=(j.thumbnail&&j.thumbnail.source)||null).catch(()=>cache[n]=null);
@@ -446,19 +446,19 @@ function avatar(n,big){const d=document.createElement("div");d.className="av"+(b
  photo(n).then(s=>{if(!s)return;const im=new Image();im.alt=n;im.onload=()=>{d.textContent="";d.appendChild(im)};im.src=s});return d}
 const LINK={"For Ourselves":"https://theanarchistlibrary.org/library/for-ourselves-the-right-to-be-greedy-theses-on-the-practical-necessity-of-demanding-everything"},wiki=n=>LINK[n]||"https://en.wikipedia.org/wiki/"+encodeURIComponent(n.replace(/ /g,"_"));
 
-// ---- ideologies page ----
+// ideologies page
 function buildIdeo(){built.i=1;let cat="all",q="";
  const f=$("filters");f.innerHTML=`<button data-c="all" class="on">All</button>`+Object.entries(CATS).map(([k,v])=>`<button data-c="${k}">${v}</button>`).join("");
  const draw=()=>{$("igrid").innerHTML=PUBLIC.filter(x=>(cat==="all"||x.cat===cat)&&(x.name+x.desc+x.labels.join(" ")).toLowerCase().includes(q)).map(x=>`<article class="panel card" data-i="${IDS.indexOf(x)}"><h3>${x.name}</h3><p>${x.desc}</p><div class="chips">${x.labels.map(l=>`<span class="chip">${l}</span>`).join("")}</div><small>${CATS[x.cat]} · Reading list →</small></article>`).join("")};
  f.onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;f.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));draw()};
  $("q").oninput=e=>{q=e.target.value.toLowerCase();draw()};draw()}
 
-// ---- thinkers page ----
+// thinkers page
 function buildThinkers(){built.t=1;const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){io.unobserve(en.target);const n=en.target.dataset.n;en.target.replaceWith(avatar(n))}}),{rootMargin:"200px"});
  $("tlist").innerHTML=THINKERS.map(g=>`<h3 class="tgroup">${g.group}</h3><div class="tgrid">${g.names.map(n=>`<a href="${wiki(n)}" target="_blank" rel="noopener"><div class="av ph" data-n="${n}">${initials(n)}</div>${n}</a>`).join("")}</div>`).join("");
  document.querySelectorAll(".av.ph").forEach(el=>io.observe(el))}
 
-// ---- custom result ----
+// custom result 
 function buildCustom(){built.c=1;const R=()=>document.querySelectorAll(".rng");
  $("sliders").innerHTML=AXES.map((a,k)=>`<div class="axis-row"><div class="labels"><span>${a.left}</span><span>${a.name}</span><span>${a.right}</span></div><input type="range" class="rng" min="-100" max="100" step="5" value="0" data-k="${k}"><div class="pct"><output>Centrist</output></div></div>`).join("");
  const lab=x=>{const v=+x.value,a=AXES[+x.dataset.k];x.parentNode.querySelector("output").textContent=Math.abs(v)<15?"Centrist":Math.abs(v)+"% "+(v<0?a.left:a.right)};
@@ -466,7 +466,7 @@ function buildCustom(){built.c=1;const R=()=>document.querySelectorAll(".rng");
  $("reset").onclick=()=>R().forEach(x=>{x.value=0;lab(x)});
  $("confirm").onclick=()=>showResult(AXES.map((a,k)=>({...a,v:+R()[k].value})),true)}
 
-// ---- test ----
+// test 
 const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
 const CORE=BANK.filter(q=>!q.fin),FIN=BANK.filter(q=>q.fin);
 function pick(n){const p=shuffle(AXES.map(a=>shuffle(CORE.filter(q=>q.a===a.id))).filter(x=>x.length)),o=[],t=n-FIN.length;let k=0;while(o.length<t&&p.some(x=>x.length)){const x=p[k++%p.length];if(x.length)o.push(x.pop())}return shuffle(o).concat(FIN)}
@@ -504,7 +504,7 @@ $("copy").onclick=async e=>{const t=`My uhreen result: ${_top.x.name} (${_top.pc
 $("restart").onclick=()=>{location.hash="test";show("test")};
 
 
-// ---- reading lists ----
+// reading lists
 const enc=encodeURIComponent,BK={};
 BOOKS.split("\n").forEach(l=>{const q=l.split("=>");if(q.length<2)return;BK[q[0]]=q[1].split("~").map(b=>{const p=b.split("|");return{t:p[0],s:p[1]||"",u:p[2]||"",a:p[3]||""}})});
 function reading(x){const o=[];(BK["#"+x.name]||[]).forEach(b=>o.push(b));x.thinkers.forEach(n=>(BK[n]||[]).forEach(b=>o.push({...b,a:b.a||n})));return o.slice(0,8)}
@@ -526,7 +526,7 @@ $("igrid").addEventListener("click",openFrom);$("runners").addEventListener("cli
 $("mclose").onclick=closeModal;$("modal").onclick=e=>{if(e.target===$("modal"))closeModal()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 
-// ---- share: link + image card ----
+// share: link + image card 
 const flash=(b,t)=>{const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1500)};
 const shareURL=()=>location.href.split("#")[0]+"#r="+(_custom?"c":"t")+":"+_r.map(a=>a.v).join(",");
 $("share").onclick=async e=>{const u=shareURL(),b=e.target;
