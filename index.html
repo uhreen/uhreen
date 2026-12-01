@@ -559,11 +559,8 @@ function buildThinkers(){
   document.body.style.overflow="hidden";
  });
 }
-{built.t=1;const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){io.unobserve(en.target);const n=en.target.dataset.n;en.target.replaceWith(avatar(n))}}),{rootMargin:"200px"});
- $("tlist").innerHTML=THINKERS.map(g=>`<h3 class="tgroup">${g.group}</h3><div class="tgrid">${g.names.map(n=>`<a href="${wiki(n)}" target="_blank" rel="noopener"><div class="av ph" data-n="${n}">${initials(n)}</div>${n}</a>`).join("")}</div>`).join("");
- document.querySelectorAll(".av.ph").forEach(el=>io.observe(el))}
 
-// ---- custom result ----
+// custom result
 function buildCustom(){built.c=1;const R=()=>document.querySelectorAll(".rng");
  $("sliders").innerHTML=AXES.map((a,k)=>`<div class="axis-row"><div class="labels"><span>${a.left}</span><span>${a.name}</span><span>${a.right}</span></div><input type="range" class="rng" min="-100" max="100" step="5" value="0" data-k="${k}"><div class="pct"><output>Centrist</output></div></div>`).join("");
  const lab=x=>{const v=+x.value,a=AXES[+x.dataset.k];x.parentNode.querySelector("output").textContent=Math.abs(v)<15?"Centrist":Math.abs(v)+"% "+(v<0?a.left:a.right)};
