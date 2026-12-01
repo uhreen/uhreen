@@ -1,185 +1,114 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>uhreen · Where do you stand on the left?</title>
+<title>Uhreen · Where do you stand on the left?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#05070d; --panel:rgba(12,18,34,.72); --text:#e8f1ff; --muted:#7e8fb0;
-  --line:rgba(120,170,255,.18); --cyan:#27f0ff; --magenta:#ff2bd6; --violet:#7a5cff;
-  --glow-c:0 0 18px rgba(39,240,255,.55); --glow-m:0 0 18px rgba(255,43,214,.5);
-  --cut:16px;
-  --display:"Orbitron","Rajdhani","Segoe UI",system-ui,sans-serif;
-  --body:"Rajdhani","Segoe UI",system-ui,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
-}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--text);font:500 18px/1.55 var(--body);min-height:100vh;overflow-x:hidden}
-
-/* ---------- background layers ---------- */
-#bg{position:fixed;inset:0;z-index:-3;width:100%;height:100%}
-.grid-floor{position:fixed;left:-50%;right:-50%;bottom:-10%;height:65vh;z-index:-2;
-  background:
-    linear-gradient(transparent 0,rgba(39,240,255,.35) 100%) ,
-    repeating-linear-gradient(90deg,rgba(39,240,255,.35) 0 1px,transparent 1px 60px),
-    repeating-linear-gradient(0deg,rgba(39,240,255,.35) 0 1px,transparent 1px 60px);
-  background-blend-mode:overlay;opacity:.28;
-  transform:perspective(500px) rotateX(62deg);transform-origin:50% 100%;
-  animation:floor 6s linear infinite;
-  -webkit-mask-image:linear-gradient(to top,#000 20%,transparent 95%);mask-image:linear-gradient(to top,#000 20%,transparent 95%)}
-@keyframes floor{to{background-position:0 0,0 0,0 60px}}
-.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:-2;opacity:.35;animation:float 14s ease-in-out infinite alternate}
-.orb.a{width:420px;height:420px;background:var(--violet);top:-120px;left:-120px}
-.orb.b{width:380px;height:380px;background:var(--magenta);bottom:-140px;right:-100px;animation-delay:-6s}
-@keyframes float{to{transform:translate(60px,40px) scale(1.15)}}
-.scan{position:fixed;inset:0;z-index:5;pointer-events:none;
-  background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
-
-/* ---------- layout ---------- */
-.wrap{max-width:820px;margin:0 auto;padding:40px 20px 90px}
-.hud{display:flex;justify-content:space-between;font:600 .72rem var(--mono);letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:38px}
-.hud i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:var(--glow-c);margin-right:8px;animation:blink 1.6s infinite}
-@keyframes blink{50%{opacity:.25}}
-.screen{display:none}
-.screen.active{display:block;animation:boot .55s cubic-bezier(.2,.8,.2,1)}
-@keyframes boot{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-
-.eyebrow{font:600 .75rem var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin:0 0 14px;text-shadow:var(--glow-c)}
-h1{font:900 clamp(2rem,6.4vw,3.6rem)/1.05 var(--display);letter-spacing:.01em;margin:0 0 18px;
-  background:linear-gradient(100deg,#fff 10%,var(--cyan) 50%,var(--magenta) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 22px rgba(39,240,255,.25))}
-h2{font:700 clamp(1.25rem,3.4vw,1.75rem)/1.35 var(--body);margin:16px 0 30px;letter-spacing:.01em}
-.lead{color:var(--muted);font-size:1.15rem;margin:0 0 36px;max-width:60ch}
-
-/* ---------- glass panels with cut corners ---------- */
-.panel,.mode,.answer{
-  background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));
-  position:relative;
-}
-.panel::before,.mode::before,.answer::before{content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(135deg,var(--cyan),transparent 40%,transparent 60%,var(--magenta));opacity:.45;transition:opacity .25s}
-.panel::after,.mode::after,.answer::after{content:"";position:absolute;inset:1px;z-index:-1;
-  background:#080d1b;
-  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
-
-/* ---------- mode cards ---------- */
-.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
-.mode{padding:22px 20px;text-align:left;cursor:pointer;color:inherit;font:inherit;border:0;isolation:isolate;transition:transform .25s}
-.mode:hover:not([disabled]){transform:translateY(-6px)}
-.mode:hover:not([disabled])::before{opacity:1}
-.mode .tag{font:600 .65rem var(--mono);letter-spacing:.25em;color:var(--muted)}
-.mode b{display:block;font:900 2.5rem/1.1 var(--display);margin:8px 0 2px;color:var(--cyan);text-shadow:var(--glow-c)}
-.mode:nth-child(even) b{color:var(--magenta);text-shadow:var(--glow-m)}
-.mode span{color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-size:.8rem}
-.mode small{display:block;margin-top:14px;font:600 .72rem var(--mono);color:var(--text);letter-spacing:.08em}
-.mode[disabled]{cursor:not-allowed;filter:grayscale(1);opacity:.45}
-
-/* ---------- quiz ---------- */
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font:600 .8rem var(--mono);letter-spacing:.15em;color:var(--muted)}
-#counter{color:var(--cyan);text-shadow:var(--glow-c)}
-.progress{height:4px;background:rgba(120,170,255,.12);margin-bottom:34px;position:relative;overflow:hidden}
-#bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--magenta));box-shadow:0 0 14px var(--cyan);transition:width .45s cubic-bezier(.2,.8,.2,1)}
-.progress::after{content:"";position:absolute;top:0;bottom:0;width:80px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:sweep 2.2s linear infinite}
-@keyframes sweep{from{left:-80px}to{left:100%}}
-.axis-tag{display:inline-block;margin:0;font:600 .72rem var(--mono);letter-spacing:.25em;text-transform:uppercase;color:var(--magenta);text-shadow:var(--glow-m);border:1px solid rgba(255,43,214,.4);padding:4px 12px}
-#question{min-height:4.2em}
-.answers{display:grid;gap:12px}
-.answer{display:flex;gap:16px;align-items:center;padding:16px 20px;cursor:pointer;color:inherit;font:600 1.05rem var(--body);text-align:left;border:0;isolation:isolate;transition:transform .2s,letter-spacing .2s}
-.answer:hover{transform:translateX(8px);letter-spacing:.02em}
-.answer:hover::before{opacity:1}
-.answer kbd{font:600 .78rem var(--mono);color:var(--cyan);border:1px solid var(--line);padding:2px 9px;background:rgba(39,240,255,.06)}
-.answer:hover kbd{background:var(--cyan);color:#001018;box-shadow:var(--glow-c)}
-.hint{color:var(--muted);font:500 .72rem var(--mono);letter-spacing:.12em;margin-top:24px;text-transform:uppercase}
-
-/* ---------- buttons ---------- */
+:root{--bg:#f3eee3;--paper:#faf7f0;--ink:#1e1a15;--muted:#6b6256;--rule:#cdc3b1;--red:#8a2b25;--red-d:#6e2019;
+--serif:"EB Garamond",Garamond,"Hoefler Text",Georgia,"Times New Roman",serif;--head:"Cormorant Garamond","EB Garamond",Georgia,serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 1.2rem/1.6 var(--serif);min-height:100vh}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 90px}
+.mast{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;padding-bottom:14px;margin-bottom:46px;border-bottom:4px double var(--rule)}
+.brand{font:700 1.7rem var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.nav{display:flex;gap:22px;align-items:baseline;flex-wrap:wrap}
+.nav a{color:var(--muted);text-decoration:none;font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;padding-bottom:2px;border-bottom:1px solid transparent}
+.nav a:hover,.nav a.on{color:var(--red);border-color:var(--red)}
+.nav .cta{color:var(--red);font-weight:600}
+.screen{display:none}.screen.active{display:block;animation:in .4s ease}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.eyebrow{font-size:.9rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 12px;font-weight:600}
+h1{font:600 clamp(2.4rem,6vw,3.9rem)/1.08 var(--head);letter-spacing:-.01em;margin:0 0 20px}
+h1 em{font-style:italic;color:var(--red)}
+h2{font:600 clamp(1.6rem,4vw,2.2rem)/1.3 var(--head);margin:18px 0 30px;min-height:3.9em}
+.lead{color:var(--muted);font-size:1.3rem;margin:0 0 34px;max-width:58ch;font-style:italic}
+.panel{background:var(--paper);border:1px solid var(--rule);padding:22px;position:relative}
 button{font:inherit}
-.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
-.actions button,.topbar .ghost{cursor:pointer;font:700 .85rem var(--display);letter-spacing:.14em;text-transform:uppercase;padding:14px 24px;border:0;color:#001018;background:linear-gradient(100deg,var(--cyan),#7affd9);
-  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:filter .2s,transform .2s;box-shadow:var(--glow-c)}
-.actions button:hover{filter:brightness(1.15);transform:translateY(-2px)}
-button.ghost{background:transparent!important;color:var(--text)!important;box-shadow:none!important;outline:1px solid var(--line);outline-offset:-1px}
-.topbar .ghost{padding:8px 16px;font-size:.72rem}
-button:focus-visible{outline:2px solid var(--magenta);outline-offset:3px}
-
-/* ---------- results ---------- */
-.result-grid{display:grid;grid-template-columns:1fr;gap:26px;align-items:center}
-@media(min-width:760px){.result-grid{grid-template-columns:320px 1fr}}
-.panel{padding:22px;isolation:isolate}
-#radar{width:100%;max-width:340px;margin:auto;display:block;overflow:visible}
-#radar .grid{fill:none;stroke:rgba(120,170,255,.2)}
-#radar .shape{fill:url(#rg);stroke:url(#rs);stroke-width:2.2;filter:url(#glow);animation:pop .9s cubic-bezier(.2,.8,.2,1);transform-origin:160px 160px}
-@keyframes pop{from{transform:scale(.1);opacity:0}}
-#radar text{fill:var(--muted);font:600 9px var(--mono);letter-spacing:.1em;text-anchor:middle;text-transform:uppercase}
-#radar circle{fill:var(--cyan);filter:url(#glow)}
-
-.axis-row{margin-bottom:22px}
-.axis-row .labels{display:flex;justify-content:space-between;font:600 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.axis-row .labels span:nth-child(2){color:var(--text)}
-.axis-row .labels .on{color:var(--cyan);text-shadow:var(--glow-c)}
-.track{position:relative;height:6px;background:rgba(120,170,255,.14)}
-.track::before{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:1px;background:var(--muted)}
-.fill{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,var(--cyan),var(--magenta));box-shadow:0 0 12px var(--cyan);width:0;transition:width .9s cubic-bezier(.2,.8,.2,1),left .9s cubic-bezier(.2,.8,.2,1)}
-.dot{position:absolute;top:50%;width:16px;height:16px;background:#fff;box-shadow:0 0 16px var(--cyan),0 0 4px #fff;transform:translate(-50%,-50%) rotate(45deg);left:50%;transition:left .9s cubic-bezier(.2,.8,.2,1)}
-.axis-row .pct{font:600 .75rem var(--mono);letter-spacing:.12em;color:var(--cyan);margin-top:9px;text-align:center;text-transform:uppercase}
-
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.actions button{cursor:pointer;background:var(--red);color:#fff8ee;border:1px solid var(--red);padding:12px 26px;font:600 .95rem var(--serif);letter-spacing:.16em;text-transform:uppercase;transition:.2s}
+.actions button:hover{background:var(--red-d)}
+button.ghost{background:transparent!important;color:var(--ink)!important;border:1px solid var(--rule)!important}
+button.ghost:hover{border-color:var(--ink)!important}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:54px}
+.duo .panel{cursor:pointer;transition:.2s}.duo .panel:hover{border-color:var(--red)}
+.duo h3,.card h3{font:600 1.5rem var(--head);margin:0 0 6px}.duo p,.card p{margin:0;color:var(--muted);font-size:1.05rem}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.mode{background:var(--paper);border:1px solid var(--rule);padding:20px;text-align:left;color:inherit;cursor:pointer;transition:.2s}
+.mode:hover:not([disabled]){border-color:var(--red)}
+.mode .tag{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.mode b{display:block;font:600 3rem/1.1 var(--head);color:var(--red);margin:4px 0}
+.mode span{font-style:italic;color:var(--muted)}.mode small{display:block;margin-top:10px;font-size:.95rem}
+.mode[disabled]{opacity:.5;cursor:not-allowed}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--muted)}
+.topbar .ghost{cursor:pointer;padding:5px 12px;font-size:.95rem}
+#counter{font-style:italic}
+.progress{height:2px;background:var(--rule);margin-bottom:32px}#bar{height:100%;width:0;background:var(--red);transition:width .35s}
+.axis-tag{margin:0;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.answers{border-top:1px solid var(--rule)}
+.answer{display:flex;gap:18px;align-items:baseline;width:100%;background:transparent;border:0;border-bottom:1px solid var(--rule);padding:14px 6px;cursor:pointer;color:inherit;text-align:left;font:400 1.15rem var(--serif);transition:.15s}
+.answer:hover{background:var(--paper);color:var(--red);padding-left:14px}
+.answer kbd{font:italic .95rem var(--serif);color:var(--muted);min-width:1.2em}
+.hint{color:var(--muted);font-size:.92rem;font-style:italic;margin-top:20px}
+.result-grid{display:grid;grid-template-columns:1fr;gap:22px;align-items:start;margin-top:10px}
+@media(min-width:760px){.result-grid{grid-template-columns:310px 1fr}}
+#radar{width:100%;max-width:330px;margin:auto;display:block;overflow:visible}
+#radar .grid{fill:none;stroke:var(--rule)}
+#radar .shape{fill:rgba(138,43,37,.16);stroke:var(--red);stroke-width:1.6}
+#radar text{fill:var(--muted);font:italic 10px var(--serif);text-anchor:middle}
+#radar circle{fill:var(--red)}
+.axis-row{margin-bottom:20px}
+.axis-row .labels{display:flex;justify-content:space-between;font-size:.88rem;color:var(--muted);margin-bottom:6px}
+.axis-row .labels span:nth-child(2){font-variant:small-caps;letter-spacing:.1em;color:var(--ink)}
+.axis-row .labels .on{color:var(--red);font-weight:600}
+.track{position:relative;height:1px;background:var(--ink);margin:12px 0}
+.track::before{content:"";position:absolute;left:50%;top:-5px;height:11px;width:1px;background:var(--ink)}
+.fill{position:absolute;top:-1px;height:3px;background:var(--red);width:0;transition:width .8s ease,left .8s ease}
+.dot{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:var(--red);border:2px solid var(--paper);transform:translate(-50%,-50%);left:50%;transition:left .8s ease}
+.axis-row .pct{font-size:.9rem;font-style:italic;color:var(--muted);text-align:center}
+.match{font:italic 1.1rem var(--serif);color:var(--red);margin-bottom:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 9px;border:1px solid var(--red);color:var(--red)}
+.hero{display:flex;gap:26px;flex-wrap:wrap;margin:24px 0 28px}
+.hero figure{margin:0;text-align:center;font-size:.9rem;color:var(--muted);font-style:italic}
+.hero figure b{display:block;margin-top:8px;font:600 1.15rem var(--head);font-style:normal;color:var(--ink)}
+.runners{margin-top:28px}.runners div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--rule)}
+.runners span:last-child{color:var(--muted);font-style:italic}
+.disc{font-size:.9rem;font-style:italic;color:var(--muted);margin-top:22px;max-width:62ch}
+.search{width:100%;background:var(--paper);border:1px solid var(--rule);color:var(--ink);padding:12px 14px;font:1.05rem var(--serif);margin-bottom:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.filters button{background:transparent;color:var(--muted);border:1px solid var(--rule);padding:4px 12px;font:.85rem var(--serif);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.filters button.on,.filters button:hover{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{padding:18px 20px}.card small{display:block;margin-top:10px;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tgroup{font:600 1.7rem var(--head);margin:38px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:18px}
+.tgrid a{text-align:center;color:var(--ink);text-decoration:none;font-size:1rem;line-height:1.3}
+.tgrid a:hover{color:var(--red)}
+.av{width:84px;height:104px;margin:0 auto 8px;border:1px solid var(--rule);outline:1px solid var(--paper);outline-offset:-4px;overflow:hidden;display:flex;align-items:center;justify-content:center;font:italic 600 1.6rem var(--head);color:var(--muted);background:var(--paper)}
+.av img{width:100%;height:100%;object-fit:cover;filter:grayscale(.85) sepia(.15) contrast(1.05)}
+.av.big{width:130px;height:162px;font-size:2.4rem;margin:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:38px;font:600 .72rem var(--mono);letter-spacing:.18em;text-transform:uppercase}
-.nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border:1px solid transparent;transition:.2s}
-.nav a:hover,.nav a.on{color:var(--cyan);border-color:var(--line);text-shadow:var(--glow-c)}
-.nav .brand{margin-right:auto;color:var(--text);font:900 .95rem var(--display);letter-spacing:.2em}
-.nav .cta{background:linear-gradient(100deg,var(--cyan),#7affd9);color:#001018;text-shadow:none}
-.nav .cta:hover{color:#001018}
-.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:40px}
-.duo .panel{cursor:pointer;transition:transform .25s}.duo .panel:hover{transform:translateY(-5px)}
-.duo h3,.card h3{font:700 1.05rem var(--display);margin:0 0 8px;letter-spacing:.04em}
-.duo p,.card p{color:var(--muted);margin:0}
-.search{width:100%;background:rgba(8,13,27,.8);border:1px solid var(--line);color:var(--text);padding:14px 16px;font:600 .95rem var(--mono);margin-bottom:14px}
-.search:focus{outline:none;border-color:var(--cyan);box-shadow:var(--glow-c)}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-.filters button{background:transparent;color:var(--muted);border:1px solid var(--line);padding:6px 12px;font:600 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
-.filters button.on,.filters button:hover{color:#001018;background:var(--cyan);border-color:var(--cyan)}
-.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card{padding:18px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.chip{font:600 .62rem var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border:1px solid rgba(255,43,214,.45);color:var(--magenta)}
-.card small{display:block;margin-top:10px;font:500 .62rem var(--mono);color:var(--muted);letter-spacing:.1em}
-.tgroup{font:700 1rem var(--display);letter-spacing:.08em;margin:34px 0 14px;color:var(--cyan)}
-.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:16px}
-.tgrid a{text-align:center;color:var(--text);text-decoration:none;font-weight:600;font-size:.9rem}
-.tgrid a:hover .av{box-shadow:0 0 22px var(--magenta);border-color:var(--magenta)}
-.av{width:88px;height:88px;margin:0 auto 8px;border-radius:50%;border:2px solid var(--cyan);box-shadow:var(--glow-c);overflow:hidden;display:flex;align-items:center;justify-content:center;font:900 1.4rem var(--display);color:var(--cyan);background:radial-gradient(circle,#10203a,#070b16);transition:.25s}
-.av img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3) contrast(1.05)}
-.av.big{width:150px;height:150px;font-size:2.4rem;margin:0}
-.hero{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin:6px 0 26px}
-.hero figure{margin:0;text-align:center;font:600 .72rem var(--mono);letter-spacing:.08em;color:var(--muted)}
-.hero figure b{display:block;margin-top:8px;color:var(--text);font:700 .9rem var(--body)}
-.match{font:600 .8rem var(--mono);letter-spacing:.15em;color:var(--magenta);text-shadow:var(--glow-m);margin-bottom:10px}
-.runners{margin-top:26px}.runners div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-weight:600}
-.runners span:last-child{font:600 .8rem var(--mono);color:var(--cyan)}
-.disc{font:500 .7rem var(--mono);color:var(--muted);letter-spacing:.06em;margin-top:18px;max-width:70ch}
 
 </style></head><body>
-<canvas id="bg"></canvas><div class="orb a"></div><div class="orb b"></div><div class="grid-floor"></div><div class="scan"></div>
 <main class="wrap">
-<div class="hud"><span><i></i>UHREEN // SYSTEM ONLINE</span><span>IDEOLOGY SCANNER v3.0</span></div>
-<nav class="nav"><a class="brand" href="#home">UHREEN</a><a href="#ideologies" data-r="ideologies">Ideologies</a><a href="#thinkers" data-r="thinkers">Thinkers</a><a class="cta" href="#test">Take the test</a></nav>
+<header class="mast"><a class="brand" href="#home">Uhreen</a>
+<nav class="nav"><a href="#ideologies" data-r="ideologies">Ideologies</a><a href="#thinkers" data-r="thinkers">Thinkers</a><a class="cta" href="#test">Take the test</a></nav></header>
 <section id="screen-home" class="screen">
-<p class="eyebrow">// initialize scan</p><h1>Where do you stand on the left?</h1>
-<p class="lead">A multi-axis test that places you among more than sixty ideologies, from council communism to egoist anarchism, and matches you with the thinkers behind them.</p>
+<p class="eyebrow">A political self-assessment</p><h1>Where do you stand on <em>the left?</em></h1>
+<p class="lead">A test along eight axes that places you among more than sixty ideologies, from council communism to egoist anarchism, and introduces the thinkers behind them.</p>
 <div class="actions"><button data-go="test">Start the test</button></div>
-<div class="duo"><div class="panel" data-go="ideologies"><h3>IDEOLOGIES</h3><p>An encyclopedia of left-wing currents and their labels.</p></div><div class="panel" data-go="thinkers"><h3>THINKERS</h3><p>Theorists and revolutionaries, grouped by tradition.</p></div></div>
+<div class="duo"><div class="panel" data-go="ideologies"><h3>Ideologies</h3><p>An encyclopedia of left-wing currents and their labels.</p></div><div class="panel" data-go="thinkers"><h3>Thinkers</h3><p>Theorists and revolutionaries, grouped by tradition.</p></div></div>
 </section>
-<section id="screen-test" class="screen"><p class="eyebrow">// select depth</p><h1>Choose your scan</h1><p class="lead">More questions, more accurate placement.</p><div class="modes" id="modes"></div></section>
-<section id="screen-quiz" class="screen"><div class="topbar"><button class="ghost" id="back">← Back</button><span id="counter"></span></div><div class="progress"><div id="bar"></div></div><p class="axis-tag" id="axis-tag"></p><h2 id="question"></h2><div class="answers" id="answers"></div><p class="hint">Tip: press 1–5 on your keyboard</p></section>
-<section id="screen-result" class="screen"><p class="eyebrow">// closest match</p><div class="match" id="match"></div><h1 id="headline"></h1><p class="lead" id="summary"></p><div class="chips" id="rchips"></div><div class="hero" id="hero"></div>
+<section id="screen-test" class="screen"><p class="eyebrow">Select a length</p><h1>Choose your test</h1><p class="lead">More questions give a more accurate placement.</p><div class="modes" id="modes"></div></section>
+<section id="screen-quiz" class="screen"><div class="topbar"><button class="ghost" id="back">← Back</button><span id="counter"></span></div><div class="progress"><div id="bar"></div></div><p class="axis-tag" id="axis-tag"></p><h2 id="question"></h2><div class="answers" id="answers"></div><p class="hint">You can also press 1 to 5 on the keyboard.</p></section>
+<section id="screen-result" class="screen"><p class="eyebrow">Your closest match</p><div class="match" id="match"></div><h1 id="headline"></h1><p class="lead" id="summary"></p><div class="chips" id="rchips"></div><div class="hero" id="hero"></div>
 <div class="result-grid"><div class="panel"><svg id="radar" viewBox="0 0 320 320"></svg></div><div id="bars" class="panel"></div></div>
 <div class="runners" id="runners"></div>
 <div class="actions"><button id="copy">Copy result</button><button class="ghost" id="restart">Take another test</button></div>
-<p class="disc">Ideology profiles are approximate and educational. Inclusion of any figure or movement, including far-right and authoritarian ones, is not endorsement. Photos load from Wikipedia.</p><p class="hint" id="note"></p></section>
-<section id="screen-ideologies" class="screen"><p class="eyebrow">// encyclopedia</p><h1>Ideologies</h1><input class="search" id="q" placeholder="Search ideologies or labels..."><div class="filters" id="filters"></div><div class="cardgrid" id="igrid"></div></section>
-<section id="screen-thinkers" class="screen"><p class="eyebrow">// directory</p><h1>Thinkers</h1><div id="tlist"></div></section>
+<p class="disc">Profiles are approximate and for educational purposes. Inclusion of a figure or movement is not endorsement. Photos are loaded from Wikipedia.</p><p class="hint" id="note"></p></section>
+<section id="screen-ideologies" class="screen"><p class="eyebrow">Encyclopedia</p><h1>Ideologies</h1><input class="search" id="q" placeholder="Search ideologies or labels"><div class="filters" id="filters"></div><div class="cardgrid" id="igrid"></div></section>
+<section id="screen-thinkers" class="screen"><p class="eyebrow">Directory</p><h1>Thinkers</h1><div id="tlist"></div></section>
 </main>
 
 <script>
@@ -227,7 +156,7 @@ Anarchist Communalism|Communal ownership and decentralized voluntary social orga
 Social Ecology|Ecological liberation through decentralized, democratic communities.|Libertarian|A|-2,0,-1,-2,-2,-1,-1,-1|Murray Bookchin
 Communalism (Bookchin)|Direct democracy through confederated municipal assemblies.|Libertarian|A|-1,0,-1,-2,-2,-1,-2,-1|Murray Bookchin
 Anarcho-Primitivism|Critique of civilization, industrialization and technological domination.|Post-left|A|-2,2,-2,-2,-1,-2,0,0|John Zerzan
-Post-Anarchism|Anarchist politics reinterpreted through post-structuralist philosophy.|Post-left|A|-2,1,-2,-2,-1,0,-2,1|Saul Newman
+Post-Anarchism|Anarchist politics reinterpreted through post-structuralist philosophy.|Post-left|A|-2,1,-2,-2,-1,0,-2,1|Saul Newman;Gilles Deleuze
 Anarcha-Feminism|Anarchism opposing patriarchy and institutional gender domination.|Libertarian|A|-2,2,-1,-2,-2,0,-2,-1|Emma Goldman
 Utopian Socialism|Cooperative societies envisioned through alternative social arrangements.|Reformist|S|-1,-2,0,-1,-1,0,0,-1|Robert Owen;Charles Fourier
 Fabian Socialism|Gradual socialist transformation through democratic institutional reform.|Reformist|S|0,-2,1,0,0,1,0,-1|Sidney Webb
@@ -254,15 +183,16 @@ Open Marxism|Marxist analysis emphasizing social struggle and historically conti
 Autonomist Marxism|Marxism centered on autonomous working-class activity and resistance.|Libertarian|H|-2,1,-1,-2,-2,1,-2,-1|Antonio Negri
 Freudo-Marxism|Marxist critique combined with psychoanalytic theories of repression.|Marxist|H|-1,1,0,-1,-2,0,-2,0|Wilhelm Reich;Herbert Marcuse
 National Bolshevism|Fuses communist economics with intense nationalism; marginal historic current.|Third position, Nationalist|T|2,2,2,2,2,1,1,-1|Ernst Niekisch;Karl Otto Paetel
-Strasserism|Anti-capitalist faction of early Nazism, purged by Hitler.|Third position, Nationalist|T|2,1,1,1,2,0,2,-1|Gregor Strasser;Otto Strasser
-Nazi-Maoism|Marginal far-right fusion of racialist nationalism and Maoist rhetoric.|Third position, Syncretic|T|2,2,2,2,2,0,2,-1|Franco Freda
+Strasserism|Anti-capitalist, nationalist faction within early German National Socialism.|Third position, Nationalist|T|2,1,1,1,2,0,2,-1|Gregor Strasser;Otto Strasser
+Nazi-Maoism|Third-position fusion of radical nationalism and Maoist ideas.|Third position, Syncretic|T|2,2,2,2,2,0,2,-1|Franco Freda
 National-Syndicalism|Spanish fusion of nationalism, syndicalism and one-party state.|Third position, Nationalist|T|2,2,1,1,2,1,2,-1|Ramiro Ledesma Ramos
-Khmer Rouge Maoism|Agrarian Maoist variant; its rule caused genocide in Cambodia.|Revolutionary, Authoritarian|T|2,2,2,2,1,-1,1,-2|Pol Pot;Nuon Chea`.split("\n").map(l=>{const p=l.split("|");return{name:p[0],desc:p[1],labels:p[2].split(", "),cat:p[3],vec:p[4].split(",").map(Number),thinkers:p[5].split(";")}});
+Khmer Rouge Maoism|Radical agrarian Maoist variant that governed Cambodia, 1975 to 1979.|Revolutionary, Authoritarian|T|2,2,2,2,1,-1,1,-2|Pol Pot;Nuon Chea`.split("\n").map(l=>{const p=l.split("|");return{name:p[0],desc:p[1],labels:p[2].split(", "),cat:p[3],vec:p[4].split(",").map(Number),thinkers:p[5].split(";")}});
 window.THINKERS=[
 ["Classical Marxism","Karl Marx,Friedrich Engels,Rosa Luxemburg,Karl Kautsky,György Lukács,Antonio Gramsci,Otto Bauer"],
 ["Marxism-Leninism & Revolution","Vladimir Lenin,Leon Trotsky,Joseph Stalin,Georgi Dimitrov,Mao Zedong,Enver Hoxha,Che Guevara,Josip Broz Tito,Ho Chi Minh,Ernest Mandel"],
 ["Left Communism","Amadeo Bordiga,Anton Pannekoek,Herman Gorter,Otto Rühle,Paul Mattick"],
 ["Western & Critical Marxism","Herbert Marcuse,Theodor Adorno,Wilhelm Reich,Guy Debord,Louis Althusser,Antonio Negri,Mario Tronti"],
+["Post-structuralist Currents","Gilles Deleuze,Félix Guattari,Michel Foucault"],
 ["Anarchism and Egoism","Max Stirner,Peter Kropotkin,Errico Malatesta,Emma Goldman,Renzo Novatore,Mikhail Bakunin,Pierre-Joseph Proudhon,Murray Bookchin,Nestor Makhno,John Zerzan,Rudolf Rocker"],
 ["Communization Theory","Gilles Dauvé,Bruno Astarian,Théorie Communiste"],
 ["Democratic Socialism","Eduard Bernstein,Jean Jaurès,Michael Harrington,Enrico Berlinguer"],
@@ -294,36 +224,47 @@ window.QUESTIONS=[
 {a:"morality",d:1,t:"Moral order and discipline matter as much as economic justice."},
 {a:"individual",d:1,t:"The individual's own will and uniqueness come before any cause or collective."},
 {a:"individual",d:-1,t:"Individual desires should be subordinate to the collective good."},
-{a:"individual",d:1,t:"Ideals like 'humanity' or 'the people' can become chains on the free individual."}];
-
-</script>
-<script>
-// Drifting particle network behind the UI
-(() => {
-  const c = document.getElementById("bg"), x = c.getContext("2d");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  let w, h, pts;
-  const init = () => {
-    w = c.width = innerWidth; h = c.height = innerHeight;
-    const n = Math.min(90, Math.floor(w*h/16000));
-    pts = Array.from({length:n}, () => ({x:Math.random()*w, y:Math.random()*h, vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35}));
-  };
-  const D = 130;
-  const tick = () => {
-    x.clearRect(0,0,w,h);
-    for (const p of pts) {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x<0||p.x>w) p.vx*=-1; if (p.y<0||p.y>h) p.vy*=-1;
-      x.fillStyle = "rgba(39,240,255,.7)"; x.fillRect(p.x, p.y, 2, 2);
-    }
-    for (let i=0;i<pts.length;i++) for (let j=i+1;j<pts.length;j++) {
-      const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d=Math.hypot(dx,dy);
-      if (d<D) { x.strokeStyle = `rgba(122,92,255,${(1-d/D)*.35})`; x.beginPath(); x.moveTo(pts[i].x,pts[i].y); x.lineTo(pts[j].x,pts[j].y); x.stroke(); }
-    }
-    requestAnimationFrame(tick);
-  };
-  addEventListener("resize", init); init(); tick();
-})();
+{a:"individual",d:1,t:"Ideals like 'humanity' or 'the people' can become chains on the free individual."},
+{a:"authority",d:1,t:"Order and discipline are prerequisites for building a new society."},
+{a:"authority",d:-1,t:"Freedom without exception matters more than any political programme."},
+{a:"authority",d:-1,t:"Police and prisons reproduce class power and should be dismantled."},
+{a:"authority",d:1,t:"A transitional state must hold real coercive power over former ruling classes."},
+{a:"authority",d:-1,t:"No leader or party can legitimately speak for the people."},
+{a:"strategy",d:1,t:"Existing institutions cannot be captured; they must be replaced."},
+{a:"strategy",d:-1,t:"Social progress has come mostly through reforms won by organised labour."},
+{a:"strategy",d:-1,t:"Violence in politics usually destroys the movements that use it."},
+{a:"strategy",d:1,t:"A general strike could bring down the existing order."},
+{a:"strategy",d:-1,t:"Winning elections is a necessary part of any serious socialist strategy."},
+{a:"economy",d:1,t:"Key sectors such as energy, banking and transport should be publicly planned."},
+{a:"economy",d:-1,t:"Prices and competition carry information that planners cannot replace."},
+{a:"economy",d:1,t:"A planned economy can meet needs that markets ignore."},
+{a:"economy",d:-1,t:"Workers should own their firms but trade with one another on markets."},
+{a:"economy",d:1,t:"Private ownership of the means of production should be abolished entirely."},
+{a:"organization",d:1,t:"Without a centralised party, revolutionary movements are easily defeated."},
+{a:"organization",d:-1,t:"Federations of local assemblies can coordinate society without a central body."},
+{a:"organization",d:1,t:"Party discipline matters more than internal debate in times of struggle."},
+{a:"organization",d:-1,t:"Mass movements should organise themselves without professional leaders."},
+{a:"organization",d:-1,t:"Trade unions and councils are better vehicles than parties."},
+{a:"orientation",d:-1,t:"Open borders are consistent with socialist values."},
+{a:"orientation",d:1,t:"National traditions should shape how socialism is built in each country."},
+{a:"orientation",d:1,t:"Patriotism can be a progressive force."},
+{a:"orientation",d:-1,t:"Nationalism divides workers and serves ruling classes."},
+{a:"orientation",d:1,t:"Economic sovereignty matters more than international integration."},
+{a:"technology",d:1,t:"Technological development should be pushed forward rather than slowed."},
+{a:"technology",d:-1,t:"Large-scale machine systems tend to dominate people rather than liberate them."},
+{a:"technology",d:-1,t:"A simpler, smaller-scale way of life is more humane."},
+{a:"technology",d:1,t:"Automated production can make scarcity a thing of the past."},
+{a:"technology",d:-1,t:"Modern technology is mainly a tool of control and surveillance."},
+{a:"morality",d:-1,t:"Social norms around sexuality and gender should be actively challenged."},
+{a:"morality",d:1,t:"Stable families are the foundation of a healthy society."},
+{a:"morality",d:1,t:"Shared religious or cultural traditions bind communities together."},
+{a:"morality",d:-1,t:"Inherited customs deserve no special respect simply for being old."},
+{a:"morality",d:1,t:"Public morality should be defended against excessive permissiveness."},
+{a:"individual",d:1,t:"No cause, class or nation has a claim on me that I have not chosen."},
+{a:"individual",d:-1,t:"Real freedom is only possible through collective struggle."},
+{a:"individual",d:-1,t:"People's interests are shaped mostly by the class they belong to."},
+{a:"individual",d:1,t:"Personal autonomy matters more than solidarity with any group."},
+{a:"individual",d:-1,t:"Sacrificing for the collective is a moral duty."}];
 
 </script>
 <script>
@@ -360,7 +301,7 @@ function buildThinkers(){built.t=1;const io=new IntersectionObserver(es=>es.forE
 // ---- test ----
 const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
 function pick(n){const p=AXES.map(a=>shuffle(BANK.filter(q=>q.a===a.id))),o=[];let k=0;while(o.length<n&&p.some(x=>x.length)){const x=p[k++%p.length];if(x.length)o.push(x.pop())}return shuffle(o)}
-$("modes").innerHTML=MODES.map((n,k)=>{const ok=BANK.length>=n;return `<button class="mode" data-n="${n}" ${ok?"":"disabled"}><div class="tag">MODE 0${k+1}</div><b>${n}</b><span>questions</span><small>${ok?"> ~"+Math.ceil(n*.12)+" MIN":"LOCKED · +"+(n-BANK.length)+" NEEDED"}</small></button>`}).join("");
+$("modes").innerHTML=MODES.map((n,k)=>{const ok=BANK.length>=n;return `<button class="mode" data-n="${n}" ${ok?"":"disabled"}><div class="tag">No. ${k+1}</div><b>${n}</b><span>questions</span><small>${ok?"About "+Math.ceil(n*.12)+" minutes":"Add "+(n-BANK.length)+" more questions"}</small></button>`}).join("");
 $("modes").onclick=e=>{const b=e.target.closest(".mode");if(!b||b.disabled)return;quiz=pick(+b.dataset.n);ans=[];i=0;render();show("quiz")};
 $("answers").innerHTML=CH.map((c,k)=>`<button class="answer" data-v="${c[1]}"><kbd>${k+1}</kbd>${c[0]}</button>`).join("");
 function render(){const q=quiz[i];$("question").textContent=q.t;$("axis-tag").textContent=AXES.find(a=>a.id===q.a).name;$("counter").textContent=`${i+1} / ${quiz.length}`;$("bar").style.width=i/quiz.length*100+"%"}
@@ -372,15 +313,15 @@ document.addEventListener("keydown",e=>{if(!$("screen-quiz").classList.contains(
 function score(){const s={},m={};AXES.forEach(a=>{s[a.id]=0;m[a.id]=0});quiz.forEach((q,k)=>{s[q.a]+=q.d*ans[k];m[q.a]+=2});return AXES.map(a=>({...a,v:m[a.id]?Math.round(s[a.id]/m[a.id]*100):0}))}
 function match(r){const u=r.map(a=>a.v/50);return IDS.map(x=>{const d=Math.sqrt(x.vec.reduce((t,v,k)=>t+(u[k]-v)**2,0));return{x,pct:Math.max(0,Math.round(100*(1-d/9)))}}).sort((a,b)=>b.pct-a.pct)}
 function finish(){const r=score(),m=match(r),top=m[0];window._r=r;window._top=top;
- $("match").textContent=`MATCH ${top.pct}%`;$("headline").textContent=top.x.name;$("summary").textContent=top.x.desc;
+ $("match").textContent=`${top.pct}% match`;$("headline").textContent=top.x.name;$("summary").textContent=top.x.desc;
  $("rchips").innerHTML=top.x.labels.map(l=>`<span class="chip">${l}</span>`).join("");
  const h=$("hero");h.innerHTML="";top.x.thinkers.slice(0,3).forEach(n=>{const f=document.createElement("figure");f.appendChild(avatar(n,true));f.insertAdjacentHTML("beforeend",`<b>${n}</b>Associated thinker`);h.appendChild(f)});
  $("bars").innerHTML=r.map(a=>`<div class="axis-row"><div class="labels"><span class="${a.v<-14?"on":""}">${a.left}</span><span>${a.name}</span><span class="${a.v>14?"on":""}">${a.right}</span></div><div class="track"><div class="fill" data-v="${a.v}"></div><div class="dot" data-v="${a.v}"></div></div><div class="pct">${Math.abs(a.v)<15?"Centrist":Math.abs(a.v)+"% "+(a.v<0?a.left:a.right)}</div></div>`).join("");
- $("runners").innerHTML="<p class='eyebrow'>// also close to</p>"+m.slice(1,6).map(o=>`<div><span>${o.x.name}</span><span>${o.pct}%</span></div>`).join("");
+ $("runners").innerHTML="<p class='eyebrow'>Also close to</p>"+m.slice(1,6).map(o=>`<div><span>${o.x.name}</span><span>${o.pct}%</span></div>`).join("");
  radar(r);$("note").textContent=quiz.length<64?"Short tests are rough. Try a longer one for more accurate results.":"";
  show("result");setTimeout(()=>{document.querySelectorAll(".dot").forEach(d=>d.style.left=50+ +d.dataset.v/2+"%");document.querySelectorAll(".fill").forEach(f=>{const v=+f.dataset.v;f.style.left=(v<0?50+v/2:50)+"%";f.style.width=Math.abs(v)/2+"%"})},60)}
 function radar(r){const cx=160,cy=160,R=100,n=r.length,pt=(k,s)=>{const t=-Math.PI/2+k*2*Math.PI/n;return[cx+Math.cos(t)*R*s,cy+Math.sin(t)*R*s]};
- let g=`<defs><linearGradient id="rs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#27f0ff"/><stop offset="1" stop-color="#ff2bd6"/></linearGradient><radialGradient id="rg"><stop offset="0" stop-color="#27f0ff" stop-opacity=".45"/><stop offset="1" stop-color="#ff2bd6" stop-opacity=".18"/></radialGradient><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+ let g="";
  [.25,.5,.75,1].forEach(s=>g+=`<polygon class="grid" points="${r.map((_,k)=>pt(k,s).join(",")).join(" ")}"/>`);
  r.forEach((_,k)=>{const[x,y]=pt(k,1);g+=`<line class="grid" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`});
  g+=`<polygon class="shape" points="${r.map((a,k)=>pt(k,(a.v+100)/200).join(",")).join(" ")}"/>`;
