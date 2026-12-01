@@ -500,7 +500,7 @@ function route(){const r=location.hash.slice(1)||"home";const sm=new RegExp("^r=
 addEventListener("hashchange",route);
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){location.hash=g.dataset.go;route()}const l=e.target.closest('a[href^="#"]');if(l)setTimeout(route,0)});
 
-// ---- photos via Wikipedia (fallback: initials) ----
+// photos via Wikipedia (fallback: initials) 
 const cache={};
 const PIC={"Pol Pot":"https://upload.wikimedia.org/wikipedia/commons/c/c1/Pol_Pot_%28cropped%29.jpg"},NOPIC=new Set(["Fockewulf","For Ourselves"]);
 const photo=n=>PIC[n]?Promise.resolve(PIC[n]):NOPIC.has(n)?Promise.resolve(null):cache[n]!==undefined?Promise.resolve(cache[n]):fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(n.replace(/ /g,"_"))).then(r=>r.json()).then(j=>cache[n]=(j.thumbnail&&j.thumbnail.source)||null).catch(()=>cache[n]=null);
@@ -509,14 +509,14 @@ function avatar(n,big){const d=document.createElement("div");d.className="av"+(b
  photo(n).then(s=>{if(!s)return;const im=new Image();im.alt=n;im.onload=()=>{d.textContent="";d.appendChild(im)};im.src=s});return d}
 const LINK={"For Ourselves":"https://theanarchistlibrary.org/library/for-ourselves-the-right-to-be-greedy-theses-on-the-practical-necessity-of-demanding-everything"},wiki=n=>LINK[n]||"https://en.wikipedia.org/wiki/"+encodeURIComponent(n.replace(/ /g,"_"));
 
-// ---- ideologies page ----
+// ideologies page 
 function buildIdeo(){built.i=1;let cat="all",q="";
  const f=$("filters");f.innerHTML=`<button data-c="all" class="on">All</button>`+Object.entries(CATS).map(([k,v])=>`<button data-c="${k}">${v}</button>`).join("");
  const draw=()=>{$("igrid").innerHTML=PUBLIC.filter(x=>(cat==="all"||x.cat===cat)&&(x.name+x.desc+x.labels.join(" ")).toLowerCase().includes(q)).map(x=>`<article class="panel card" data-i="${IDS.indexOf(x)}"><h3>${x.name}</h3><p>${x.desc}</p><div class="chips">${x.labels.map(l=>`<span class="chip">${l}</span>`).join("")}</div><small>${CATS[x.cat]} · Reading list →</small></article>`).join("")};
  f.onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;f.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));draw()};
  $("q").oninput=e=>{q=e.target.value.toLowerCase();draw()};draw()}
 
-// ---- thinkers page ----
+// thinkers page 
 function buildThinkers(){
  built.t=1;
 
@@ -543,7 +543,7 @@ function buildThinkers(){
 
  document.querySelectorAll(".av.ph").forEach(el=>io.observe(el));
 
- // Dollfuss easter egg
+ // Dollfuss
  $("tlist").addEventListener("click",e=>{
   const link=e.target.closest('a[data-dollfuss="true"]');
   if(!link)return;
@@ -569,7 +569,7 @@ function buildCustom(){built.c=1;const R=()=>document.querySelectorAll(".rng");
  $("reset").onclick=()=>R().forEach(x=>{x.value=0;lab(x)});
  $("confirm").onclick=()=>showResult(AXES.map((a,k)=>({...a,v:+R()[k].value})),true)}
 
-// ---- test ----
+// test
 const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
 const CORE=BANK.filter(q=>!q.fin),FIN=BANK.filter(q=>q.fin);
 function pick(n){const p=shuffle(AXES.map(a=>shuffle(CORE.filter(q=>q.a===a.id))).filter(x=>x.length)),o=[],t=n-FIN.length;let k=0;while(o.length<t&&p.some(x=>x.length)){const x=p[k++%p.length];if(x.length)o.push(x.pop())}return shuffle(o).concat(FIN)}
@@ -609,7 +609,7 @@ $("restart").onclick=()=>{location.hash="test";show("test")};
 
 
 
-// ---- societies & movements pages ----
+// societies & movements pages
 const NOTE={"Joseph Goebbels|Strasserism":"Originally in the Strasserist circle."};
 function flagHTML(s){const f=s.flag||"",src=f.startsWith("cc:")?"https://flagcdn.com/w80/"+f.slice(3)+".png":f.startsWith("wf:")?"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f.slice(3))+"?width=120":"";
  return src?`<img class="flag" src="${src}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'flag ph',textContent:'⚑'}))">`:`<span class="flag ph">⚑</span>`}
@@ -621,7 +621,7 @@ function buildMov(){built.m=1;let t="all",q="";const types=[...new Set(MOVS.map(
  f.onclick=e=>{const b=e.target.closest("button");if(!b)return;t=b.dataset.c;f.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));draw()};
  $("mq").oninput=e=>{q=e.target.value.toLowerCase();draw()};draw()}
 
-// ---- reading lists ----
+// reading lists
 const enc=encodeURIComponent,BK={};
 BOOKS.split("\n").forEach(l=>{const q=l.split("=>");if(q.length<2)return;BK[q[0]]=q[1].split("~").map(b=>{const p=b.split("|");return{t:p[0],s:p[1]||"",u:p[2]||"",a:p[3]||""}})});
 function reading(x){const o=[];(BK["#"+x.name]||[]).forEach(b=>o.push(b));x.thinkers.forEach(n=>(BK[n]||[]).forEach(b=>o.push({...b,a:b.a||n})));return o.slice(0,8)}
@@ -643,7 +643,7 @@ $("igrid").addEventListener("click",openFrom);$("runners").addEventListener("cli
 $("mclose").onclick=closeModal;$("modal").onclick=e=>{if(e.target===$("modal"))closeModal()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 
-// ---- share: link + image card ----
+// share: link + image card
 const flash=(b,t)=>{const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1500)};
 const shareURL=()=>location.href.split("#")[0]+"#r="+(_custom?"c":"t")+":"+_r.map(a=>a.v).join(",");
 $("share").onclick=async e=>{const u=shareURL(),b=e.target;
@@ -685,7 +685,211 @@ $("dl").onclick=async e=>{const b=e.target,o=b.textContent;b.textContent="Prepar
  const save=c=>new Promise((res,rej)=>{try{c.toBlob(bl=>bl?res(bl):rej(),"image/png")}catch(err){rej(err)}});
  let bl;try{bl=await save(await card(true))}catch{bl=await save(await card(false))}
  const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="uhreen-"+_top.x.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);b.textContent=o};
-route();
+
+// localstorage helpers 
+const LS={get(k,d){try{const v=localStorage.getItem("uhreen."+k);return v==null?d:JSON.parse(v)}catch{return d}},
+ set(k,v){try{localStorage.setItem("uhreen."+k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem("uhreen."+k)}catch{}}};
+
+// CSS
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:`
+:root[data-theme=dark]{--bg:#171410;--paper:#1f1b16;--ink:#ece5d8;--muted:#a1978a;--rule:#3a3329;--red:#d0605a;--red-d:#b84b45;color-scheme:dark}
+#theme{cursor:pointer;padding:3px 10px;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
+.dollfuss-award{font:700 2.4rem var(--head);text-align:center;color:var(--red);padding:60px 10px}
+.cmp svg{width:100%;max-width:380px;display:block;margin:12px auto;overflow:visible}
+.cmp .q{fill:var(--paper);stroke:var(--rule)}.cmp line{stroke:var(--rule)}
+.cmp text{fill:var(--muted);font:italic 11px var(--serif);text-anchor:middle}
+.cmp .bg{fill:var(--muted);opacity:.4}.cmp .me{fill:var(--red)}.cmp .fr{fill:#2b6c8f}.cmp .ring{fill:none;stroke:var(--red)}
+.friend-in{display:flex;gap:10px;flex-wrap:wrap}.friend-in input{flex:1;min-width:200px;margin:0}
+#hero figure{cursor:pointer}#hero figure:hover b{color:var(--red)}
+#mine .runners{margin-top:10px}#mine a{color:var(--red)}`}));
+
+// theme toggle
+const root=document.documentElement,tb=document.createElement("button");
+tb.id="theme";tb.className="ghost";document.querySelector(".nav").appendChild(tb);
+const setTheme=t=>{root.dataset.theme=t;LS.set("theme",t);tb.textContent=t==="dark"?"☀ Light":"☾ Dark"};
+tb.onclick=()=>setTheme(root.dataset.theme==="dark"?"light":"dark");
+setTheme(LS.get("theme",matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+
+// posad
+const POS={name:"Posadism",desc:"Trotskyist current of J. Posadas holding that nuclear war would spark world revolution and that advanced extraterrestrial civilisations are socialist.",labels:["Revolutionary","Trotskyist","Futurist"],cat:"M",vec:[1,2,2,2,-2,2,-1,-2,0,1],thinkers:["J. Posadas"],hidden:false};
+IDS.push(POS);PUBLIC.push(POS);
+THINKERS.push({group:"More figures",names:["J. Posadas","Fidel Castro","Salvador Allende","Thomas Sankara","Hugo Chávez","Patrice Lumumba","Kim Il Sung","Deng Xiaoping","Karl Liebknecht","Clara Zetkin","Nikolai Bukharin","Voltairine de Cleyre","Louise Michel","Paul Lafargue","William Morris","Karl Polanyi","Jean-Paul Sartre","Simone Weil","Nelson Mandela","Bernie Sanders","Jeremy Corbyn","Slavoj Žižek","David Graeber","Yanis Varoufakis","Thomas Piketty","Noam Chomsky","Angela Davis","Silvia Federici"]});
+
+// people profiles: -10..10 (x10 = -100..100), my estimates 
+// order: economy, authority, technology, morality, nation, ecology, justice, change
+const PAX=[["Economy","Free market","Planned / gift economy"],["Authority","Libertarian","Authoritarian"],["Technology","Tech-skeptic","Accelerationist"],["Morality","Progressive","Traditionalist"],["Nation","Globalist","Nationalist"],["Ecology","Growth first","Ecology first"],["Justice","Punitive","Restorative"],["Change","Gradual reform","Radical overhaul"]];
+const PEOPLE={};`Karl Marx|8,-1,6,-6,-8,-1,2,9
+Friedrich Engels|8,0,6,-6,-8,0,1,9
+Georges Sorel|3,2,2,3,1,0,-3,8
+Rosa Luxemburg|7,-5,3,-6,-9,0,4,8
+Karl Kautsky|7,0,5,-4,-7,0,1,4
+György Lukács|8,2,3,-2,-6,-1,-1,8
+Antonio Gramsci|8,0,3,-3,-4,0,1,7
+Otto Bauer|6,-3,4,-3,-4,0,2,3
+Vladimir Lenin|9,8,7,-4,-6,-2,-6,10
+Leon Trotsky|9,5,7,-5,-9,-1,-5,10
+Joseph Stalin|10,10,8,2,3,-4,-10,7
+Georgi Dimitrov|9,7,6,-1,-6,-2,-5,6
+Mao Zedong|10,9,3,0,1,-1,-8,10
+Enver Hoxha|10,10,4,4,4,-2,-9,6
+Che Guevara|9,6,4,-2,-8,-1,-5,10
+Josip Broz Tito|7,6,5,0,0,-1,-5,4
+Ho Chi Minh|8,6,4,0,3,-1,-4,8
+Ernest Mandel|8,-3,5,-5,-9,1,2,8
+Edvard Kardelj|6,4,4,0,0,0,-2,3
+Amadeo Bordiga|9,6,6,0,-8,0,-4,8
+Anton Pannekoek|7,-8,5,-5,-9,0,3,9
+Herman Gorter|7,-7,4,-4,-9,0,3,9
+Otto Rühle|7,-7,4,-5,-9,0,3,8
+Paul Mattick|7,-7,4,-5,-9,0,3,8
+Herbert Marcuse|6,-4,1,-8,-6,5,5,7
+Theodor Adorno|4,-3,-4,-3,-5,2,3,3
+Wilhelm Reich|5,-5,2,-9,-6,0,4,7
+Guy Debord|5,-6,-3,-7,-6,2,2,10
+Louis Althusser|8,3,3,-2,-6,0,-2,8
+Michael Heinrich|7,-3,3,-4,-7,0,1,6
+Antonio Negri|6,-6,5,-7,-8,2,3,8
+Mario Tronti|7,-2,3,-3,-6,0,0,7
+Gilles Deleuze|3,-8,2,-8,-6,1,2,7
+Félix Guattari|4,-7,3,-8,-6,3,3,7
+Michel Foucault|2,-8,0,-7,-5,1,4,5
+Nick Land|-6,5,10,4,-2,-6,-6,9
+Max Stirner|-3,-10,0,-3,-4,0,0,7
+Peter Kropotkin|6,-10,6,-5,-8,2,4,9
+Errico Malatesta|5,-10,4,-5,-8,0,3,9
+Emma Goldman|5,-10,4,-9,-8,0,4,9
+Renzo Novatore|-2,-10,0,-6,-6,0,0,9
+Mikhail Bakunin|6,-9,4,-4,-7,0,0,10
+Pierre-Joseph Proudhon|-4,-8,2,4,-3,0,1,6
+Murray Bookchin|5,-8,-1,-6,-7,8,4,7
+Nestor Makhno|5,-7,3,-2,-3,0,-3,9
+John Zerzan|4,-9,-10,-3,-7,10,3,10
+Rudolf Rocker|5,-9,4,-4,-8,0,3,8
+For Ourselves|4,-9,4,-8,-8,0,0,10
+Gilles Dauvé|7,-8,3,-6,-9,0,2,10
+Bruno Astarian|7,-7,3,-6,-9,0,2,10
+Théorie Communiste|7,-8,3,-6,-9,0,2,10
+Eduard Bernstein|3,-5,5,-2,-4,0,2,-8
+Ferdinand Lassalle|5,0,5,0,3,0,0,-3
+Jean Jaurès|4,-5,4,-2,-1,0,3,-6
+Michael Harrington|4,-5,3,-4,-5,1,3,-5
+Enrico Berlinguer|5,-3,3,-2,-3,2,2,-4
+Santiago Carrillo|5,-3,3,-2,-3,0,2,-3
+Robert Owen|4,-6,4,0,-3,0,5,2
+Charles Fourier|3,-7,3,-5,-3,2,5,6
+Sidney Webb|6,2,5,0,2,0,-2,-6
+G. D. H. Cole|4,-5,3,0,-3,0,3,-3
+Frantz Fanon|6,2,2,-3,-7,0,-3,10
+Kwame Nkrumah|7,4,5,-1,5,0,-2,6
+Julius Nyerere|6,3,2,2,3,2,1,3
+Michel Aflaq|5,4,3,3,10,0,-3,5
+Muammar Gaddafi|6,9,2,4,7,0,-7,7
+Abdullah Öcalan|3,-3,0,-7,-3,7,5,6
+Benito Mussolini|3,10,6,6,10,-5,-10,6
+Ernst Niekisch|6,6,4,5,9,-1,-4,7
+Gregor Strasser|5,7,4,5,10,-1,-5,6
+Otto Strasser|5,7,3,5,10,-1,-5,6
+Charles Maurras|1,8,-1,10,10,-3,-8,5
+Gabriele D'Annunzio|1,6,5,1,10,-5,-6,8
+Filippo Tommaso Marinetti|2,6,10,-6,10,-8,-8,10
+Franco Freda|5,9,3,6,9,-1,-7,8
+Karl Otto Paetel|5,5,3,2,8,0,-4,7
+Ramiro Ledesma Ramos|4,8,5,6,10,-2,-7,8
+Adolf Hitler|3,10,5,8,10,-4,-10,9
+Joseph Goebbels|3,10,6,6,10,-4,-10,8
+Heinrich Himmler|3,10,3,9,10,-2,-10,8
+Bolesław Bierut|9,9,6,2,1,-3,-8,5
+Mieczysław Moczar|8,9,4,6,9,-2,-8,3
+Julius Evola|-2,8,-8,10,6,-2,-6,6
+Georg Wilhelm Friedrich Hegel|0,3,2,5,3,0,-2,2
+Pol Pot|10,10,-8,6,9,-3,-10,10
+J. Posadas|10,6,10,-3,-8,-3,-6,10
+Fidel Castro|9,8,4,-1,6,-2,-6,9
+Salvador Allende|7,-4,4,-3,-2,0,2,-2
+Thomas Sankara|7,5,2,-3,4,6,-1,9
+Hugo Chávez|7,5,2,0,6,-2,-3,7
+Patrice Lumumba|6,3,3,-1,6,0,-1,8
+Kim Il Sung|10,10,3,6,10,-2,-10,7
+Deng Xiaoping|3,8,8,2,4,-5,-7,6
+Karl Liebknecht|8,-3,4,-5,-9,0,2,10
+Clara Zetkin|8,-1,4,-7,-9,0,3,9
+Nikolai Bukharin|6,3,6,-2,-6,0,-2,5
+Voltairine de Cleyre|3,-10,2,-8,-6,0,4,9
+Louise Michel|5,-9,2,-8,-7,1,4,10
+Paul Lafargue|7,-4,3,-6,-8,0,3,8
+William Morris|6,-5,-4,-3,-5,7,3,7
+Karl Polanyi|6,-3,0,-2,-4,3,2,3
+Jean-Paul Sartre|6,-3,2,-6,-6,0,2,6
+Simone Weil|4,-3,-5,6,-3,5,2,4
+Nelson Mandela|3,-3,3,-2,0,1,8,2
+Bernie Sanders|5,-2,3,-5,-3,4,2,-4
+Jeremy Corbyn|6,-3,3,-5,-5,5,4,-3
+Slavoj Žižek|6,1,2,-1,-4,-1,-1,6
+David Graeber|5,-9,0,-8,-8,5,5,8
+Yanis Varoufakis|4,-3,4,-5,-4,3,3,0
+Thomas Piketty|4,-2,4,-3,-3,2,2,-3
+Noam Chomsky|5,-9,2,-6,-8,4,5,4
+Angela Davis|5,-6,0,-8,-7,3,10,9
+Silvia Federici|5,-7,-2,-8,-7,6,5,9
+Alexandra Kollontai|7,2,3,-9,-8,0,3,9
+Kohei Saito|5,-5,-5,-5,-8,10,5,7
+André Gorz|5,-5,-2,-5,-7,9,4,6
+Bob Black|-2,-10,-4,-7,-6,2,2,10
+Alfredo Bonanno|3,-10,0,-5,-6,0,0,10
+Élisée Reclus|5,-9,2,-5,-8,6,4,7
+Lysander Spooner|-7,-9,2,0,-3,0,0,5`.split("\n").forEach(l=>{const[p,v]=l.split("|");PEOPLE[p]=v.split(",").map(x=>x*10)});
+
+// person profile (except Dollfuss)
+const bar=(a,x)=>`<div class="axis-row"><div class="labels"><span class="${x<-14?"on":""}">${a[1]}</span><span>${a[0]}</span><span class="${x>14?"on":""}">${a[2]}</span></div><div class="track"><div class="fill" style="left:${x<0?50+x/2:50}%;width:${Math.abs(x)/2}%"></div><div class="dot" style="left:${50+x/2}%"></div></div><div class="pct">${x>0?"+":""}${x} · ${Math.abs(x)<15?"Centrist":Math.abs(x)+"% "+(x<0?a[1]:a[2])}</div></div>`;
+function openPerson(n){const v=PEOPLE[n],gr=THINKERS.filter(g=>g.names.includes(n)).map(g=>g.group),ids=IDS.filter(x=>!x.hidden&&x.thinkers.includes(n)).map(x=>x.name);
+ $("mbody").innerHTML=`<p class="eyebrow">Profile · estimated values</p><div class="soc"><div id="pav"></div><div><h2 class="mt">${n}</h2><p class="hint" style="margin:0">${gr.join(" · ")}</p><p>${ids.length?"Associated with: "+ids.join(", "):""}</p></div></div><div style="margin-top:22px">${v?PAX.map((a,k)=>bar(a,v[k])).join(""):"<p class='hint'>No values recorded yet.</p>"}</div><p class="hint">Scores run from -100 to +100 and are editorial estimates, not measurements.</p><div class="actions"><a class="btnlink" href="${wiki(n)}" target="_blank" rel="noopener">Wikipedia</a></div>`;
+ $("pav").appendChild(avatar(n,true));$("modal").hidden=false;document.body.style.overflow="hidden"}
+const nameOf=el=>[...el.childNodes].filter(x=>x.nodeType===3&&x.textContent.trim()).map(x=>x.textContent.trim())[0];
+document.addEventListener("click",e=>{const a=e.target.closest("#tlist a,#mth a");
+ if(a){if(a.dataset.dollfuss)return;e.preventDefault();openPerson(nameOf(a));return}
+ const f=e.target.closest("#hero figure");if(f)openPerson(f.querySelector("b").textContent)});
+
+// compass + field notes + friend compare
+const ix=id=>AXES.findIndex(a=>a.id===id),clamp=v=>Math.max(-100,Math.min(100,+v));
+const parseVals=s=>s.split(",").map((v,k)=>({...AXES[k],v:clamp(v)}));
+function compass(r,fr,top){const S=380,P=30,W=S-2*P,ex=ix("economy"),ey=ix("authority"),X=v=>P+(v+100)/200*W,Y=v=>P+(100-v)/200*W;
+ let g=`<rect class="q" x="${P}" y="${P}" width="${W}" height="${W}"/><line x1="${S/2}" y1="${P}" x2="${S/2}" y2="${S-P}"/><line x1="${P}" y1="${S/2}" x2="${S-P}" y2="${S/2}"/>`;
+ g+=`<text x="${S/2}" y="${P-10}">Authoritarian</text><text x="${S/2}" y="${S-P+20}">Libertarian</text><text x="${P+30}" y="${S/2-6}">Market</text><text x="${S-P-30}" y="${S/2-6}">Planned</text>`;
+ PUBLIC.forEach(x=>g+=`<circle class="bg" r="3.5" cx="${X(x.vec[ex]*50)}" cy="${Y(x.vec[ey]*50)}"><title>${x.name}</title></circle>`);
+ g+=`<circle class="ring" r="9" cx="${X(top.vec[ex]*50)}" cy="${Y(top.vec[ey]*50)}"><title>${top.name}</title></circle>`;
+ if(fr)g+=`<circle class="fr" r="7" cx="${X(fr[ex].v)}" cy="${Y(fr[ey].v)}"/><text x="${X(fr[ex].v)}" y="${Y(fr[ey].v)-11}">Friend</text>`;
+ g+=`<circle class="me" r="7" cx="${X(r[ex].v)}" cy="${Y(r[ey].v)}"/><text x="${X(r[ex].v)}" y="${Y(r[ey].v)-11}">You</text>`;
+ return `<svg viewBox="0 0 ${S} ${S}" role="img" aria-label="Political compass: economy against authority">${g}</svg>`}
+function notes(r,m){const top=m[0],opp=m[m.length-1],ext=[...r].sort((p,q)=>Math.abs(q.v)-Math.abs(p.v))[0],
+ gap=r.map((a,k)=>({a,d:Math.abs(a.v/50-top.x.vec[k])})).sort((p,q)=>q.d-p.d)[0].a;
+ return `<p class="eyebrow" style="margin-top:22px">Field notes</p><p><b>Your ideological opposite:</b> ${opp.x.name} (${opp.pct}% match).</p><p><b>Strongest conviction:</b> ${ext.name}, ${Math.abs(ext.v)}% ${ext.v<0?ext.left:ext.right}.</p><p><b>Biggest disagreement with ${top.x.name}:</b> ${gap.name}.</p>`}
+const cmpHTML=(r,fr)=>{const d=Math.sqrt(r.reduce((t,a,k)=>t+((a.v-fr[k].v)/50)**2,0)),sim=Math.max(0,Math.round(100*(1-d/12.65))),fm=match(fr,false)[0];
+ return `<p class="match" style="margin-top:16px">${sim}% similar · your friend's closest match: ${fm.x.name} (${fm.pct}%)</p>`+r.map((a,k)=>`<div class="axis-row"><div class="labels"><span>${a.left}</span><span>${a.name}</span><span>${a.right}</span></div><div class="track"><div class="dot" style="left:${50+a.v/2}%"></div><div class="dot" style="left:${50+fr[k].v/2}%;background:#2b6c8f"></div></div><div class="pct">gap: ${Math.abs(a.v-fr[k].v)} points</div></div>`).join("")+`<p class="hint">Red is you, blue is your friend.</p>`};
+let cur=null;const fs=LS.get("friend",null);let friend=fs?parseVals(fs):null;
+function drawAddons(){const{r,m}=cur;
+ $("addons").innerHTML=`<p class="eyebrow">Political compass</p>${compass(r,friend,m[0].x)}<p class="hint">Economy (left to right) against authority (bottom to top). Grey dots are ideologies; hover for names. The ring marks your closest match.</p>${notes(r,m)}<p class="eyebrow" style="margin-top:26px">Compare with a friend</p><div class="friend-in"><input class="search" id="fin" placeholder="Paste your friend's share link"><button class="ghost" id="fgo" style="cursor:pointer;padding:8px 16px">Compare</button></div>${friend?cmpHTML(r,friend):""}`;
+ $("fgo").onclick=()=>{const x=new RegExp("r=[ct]:(-?\\d+(?:,-?\\d+){"+(AXES.length-1)+"})").exec($("fin").value);
+  if(!x){$("fin").value="";$("fin").placeholder="That doesn't look like a uhreen share link";return}
+  friend=parseVals(x[1]);LS.set("friend",x[1]);drawAddons()}}
+
+// localstorage
+function renderHome(){let h=$("mine");if(!h){h=document.createElement("div");h.id="mine";h.className="panel";h.style.marginTop="30px";$("screen-home").appendChild(h)}
+ const p=LS.get("prog",null),hist=LS.get("hist",[]);h.style.display=p||hist.length?"":"none";
+ h.innerHTML=(p?`<p class="eyebrow">Unfinished test</p><div class="actions" style="margin:0 0 18px"><button id="resume">Resume (${p.ans.length}/${p.qs.length})</button><button class="ghost" id="dprog">Discard</button></div>`:"")+
+ (hist.length?`<p class="eyebrow">Your past results</p><div class="runners">${hist.map(e=>`<div><a href="#r=${e.c?"c":"t"}:${e.v.join(",")}">${e.n}</a><span>${e.p}% · ${new Date(e.t).toLocaleDateString()}</span></div>`).join("")}</div><div class="actions" style="margin-top:14px"><button class="ghost" id="chist">Clear history</button></div>`:"");
+ if(p){$("resume").onclick=()=>{quiz=p.qs.map(k=>BANK[k]);ans=p.ans.slice();i=ans.length;render();show("quiz")};$("dprog").onclick=()=>{LS.del("prog");renderHome()}}
+ if(hist.length)$("chist").onclick=()=>{LS.del("hist");renderHome()}}
+const _rd=render;render=function(){_rd();ans.length?LS.set("prog",{qs:quiz.map(q=>BANK.indexOf(q)),ans:ans.slice()}):LS.del("prog")};
+
+// showresuly
+const _sr=showResult;
+showResult=function(r,custom,shared){_sr(r,custom,shared);
+ const m=match(r,custom);cur={r,m};
+ if(!$("addons")){const b=document.createElement("div");b.id="addons";b.className="panel society cmp";$("runners").before(b)}
+ drawAddons();
+ if(!shared){LS.del("prog");const h=LS.get("hist",[]);h.unshift({t:Date.now(),n:m[0].x.name,p:m[0].pct,c:!!custom,v:r.map(a=>a.v)});LS.set("hist",h.slice(0,10));renderHome()}};
+addEventListener("hashchange",renderHome);renderHome();
+ route();
 })();
 
 </script>
