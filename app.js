@@ -82,6 +82,15 @@
     drawRadar(r);
     $("note").textContent = quiz.length < 64 ? "Short tests are rough. Try a longer one for more accurate results." : "";
     window._last = r;
+    const nickLand = document.getElementById("nick-land");
+if (nickLand) {
+  nickLand.hidden = !(
+    window._ideologyResults &&
+    window._ideologyResults.some(
+      ideology => ideology.name === "Left Accelerationism"
+    )
+  );
+}
     show("result");
     requestAnimationFrame(() => setTimeout(() => {
       document.querySelectorAll(".dot").forEach(d => d.style.left = (50 + (+d.dataset.v)/2) + "%");
