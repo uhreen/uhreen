@@ -1264,6 +1264,230 @@ $("ph-ans").onclick=e=>{const b=e.target.closest(".answer");if(b)pick(+b.dataset
 $("ph-back").onclick=()=>{if(k>0){k--;an.pop();draw()}else intro()};
 addEventListener("keydown",e=>{if(!$("screen-phil").classList.contains("active")||$("ph-quiz").hidden)return;const n=parseInt(e.key,10);if(n>=1&&n<=5)pick(CH[n-1][1])});
 addEventListener("hashchange",()=>{if(location.hash==="#phil")intro()});
+     .top-bar {
+    position: fixed;
+    top: 20px;
+    right: 28px;
+    z-index: 1000;
+}
+
+.live-clock {
+    font-family: monospace;
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: #aaa;
+    background: rgba(20, 20, 20, 0.9);
+    border: 1px solid #333;
+    padding: 9px 14px;
+    border-radius: 6px;
+}
+
+.info-button {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 24px;
+    background: transparent;
+    border: 1px solid #555;
+    color: #ddd;
+    font-size: 12px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.info-button:hover {
+    background: #222;
+    border-color: #aaa;
+}
+
+.info-panel {
+    display: none;
+    max-width: 760px;
+    width: calc(100% - 40px);
+    margin: 30px auto;
+    padding: 30px 35px;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #ccc;
+    line-height: 1.7;
+    box-sizing: border-box;
+}
+
+.info-panel.active {
+    display: block;
+    animation: infoAppear 0.3s ease;
+}
+
+.info-panel h2 {
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: #eee;
+}
+
+.info-panel h3 {
+    margin-top: 25px;
+    color: #ddd;
+}
+
+.info-panel li {
+    margin: 8px 0;
+}
+
+.copyright {
+    margin-top: 35px;
+    color: #666;
+    font-size: 12px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.fockewulf-egg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #080808;
+    color: #c9c9c9;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: monospace;
+}
+
+.fockewulf-egg.active {
+    display: flex;
+    animation: infoAppear 0.5s ease;
+}
+
+.fockewulf-egg h2 {
+    color: #ddd;
+    letter-spacing: 5px;
+}
+
+.egg-signature {
+    margin-top: 40px;
+    color: #777;
+    letter-spacing: 4px;
+}
+
+@keyframes infoAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Desktop layout */
+@media (min-width: 1200px) {
+    body {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+}
+
+/* Smaller screens */
+@media (max-width: 600px) {
+    .info-panel {
+        padding: 20px;
+    }
+
+    .top-bar {
+        top: 12px;
+        right: 12px;
+    }
+
+    .live-clock {
+        font-size: 12px;
+    }
+}
+      <div class="top-bar">
+    <div class="live-clock" id="liveClock">00:00:00</div>
+</div>
+
+<button id="infoButton" class="info-button">
+    WHAT YOU NEED TO KNOW
+</button>
+
+<div id="infoPanel" class="info-panel">
+    <h2>WHAT YOU NEED TO KNOW</h2>
+
+    <h3>uhreen political test</h3>
+    <p>An independent political ideology test exploring the diversity of political thought.</p>
+
+    <h3>Disclaimer</h3>
+    <ul>
+        <li>This project does not endorse, promote, or support any particular ideology.</li>
+        <li>The results are not intended to define your actual political identity or beliefs.</li>
+        <li>The test is designed for educational and informational purposes.</li>
+        <li>The project aims to remain neutral and unbiased when presenting different political tendencies.</li>
+        <li>Inclusion of an ideology or historical figure does not imply approval or endorsement.</li>
+    </ul>
+
+    <h3>Credits</h3>
+    <p>Created by <strong>Uhreen</strong>.</p>
+
+    <p class="copyright">
+        © 2026 Uhreen. All rights reserved.
+    </p>
+</div>
 })();
+        // Information panel
+const infoButton = document.getElementById("infoButton");
+const infoPanel = document.getElementById("infoPanel");
+
+infoButton.addEventListener("click", () => {
+    infoPanel.classList.toggle("active");
+
+    infoButton.textContent = infoPanel.classList.contains("active")
+        ? "CLOSE"
+        : "WHAT YOU NEED TO KNOW";
+});
+
+// Live clock
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("liveClock").textContent =
+        now.toLocaleTimeString("en-GB", {
+            hour12: false
+        });
+}
+        .tiktok-button {
+  display: block;
+  width: fit-content;
+  margin: 24px auto 0;
+  padding: 10px 24px;
+  background: #000;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
+  transition: 0.2s ease;
+}
+
+.tiktok-button:hover {
+  background: #222;
+  border-color: #fe2c55;
+  color: #25f4ee;
+}
+        <a
+  class="tiktok-button"
+  href="https://www.tiktok.com/@morjennnnnnn"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  TikTok
+</a>
+
+updateClock();
+setInterval(updateClock, 1000);
 </script>
 </body></html>
