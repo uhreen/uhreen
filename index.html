@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Uhreen · Where do you stand on the left?</title>
+<title>uhreen (early version)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -90,11 +90,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .av.big{width:130px;height:162px;font-size:2.4rem;margin:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .econ{font-style:italic;color:var(--muted);margin:14px 0 0}
+.ver{font:italic 400 .85rem var(--serif);letter-spacing:0;text-transform:none;color:var(--muted);margin-left:6px}
+.rng{width:100%;accent-color:var(--red);margin:6px 0 2px}
+#sliders .axis-row:last-child{margin-bottom:0}
 
 </style></head><body>
 <main class="wrap">
-<header class="mast"><a class="brand" href="#home">Uhreen</a>
-<nav class="nav"><a href="#ideologies" data-r="ideologies">Ideologies</a><a href="#thinkers" data-r="thinkers">Thinkers</a><a class="cta" href="#test">Take the test</a></nav></header>
+<header class="mast"><a class="brand" href="#home">Uhreen <span class="ver">(early version)</span></a>
+<nav class="nav"><a href="#ideologies" data-r="ideologies">Ideologies</a><a href="#thinkers" data-r="thinkers">Thinkers</a><a href="#custom" data-r="custom">Custom result</a><a class="cta" href="#test">Take the test</a></nav></header>
 <section id="screen-home" class="screen">
 <p class="eyebrow">A political self-assessment</p><h1>Where do you stand on <em>the left?</em></h1>
 <p class="lead">A test along ten axes that places you among more than sixty ideologies, from council communism to egoist anarchism, and introduces the thinkers behind them.</p>
@@ -108,6 +111,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 <div class="runners" id="runners"></div>
 <div class="actions"><button id="copy">Copy result</button><button class="ghost" id="restart">Take another test</button></div>
 <p class="disc">Profiles are approximate and for educational purposes. Inclusion of a figure or movement is not endorsement. Photos are loaded from Wikipedia.</p><p class="hint" id="note"></p></section>
+<section id="screen-custom" class="screen"><p class="eyebrow">Set it yourself</p><h1>Custom result</h1><p class="lead">Place yourself on each axis, then confirm to see which ideology fits.</p><div class="panel" id="sliders"></div><div class="actions"><button id="confirm">Confirm</button><button class="ghost" id="reset">Reset</button></div></section>
 <section id="screen-ideologies" class="screen"><p class="eyebrow">Encyclopedia</p><h1>Ideologies</h1><input class="search" id="q" placeholder="Search ideologies or labels"><div class="filters" id="filters"></div><div class="cardgrid" id="igrid"></div></section>
 <section id="screen-thinkers" class="screen"><p class="eyebrow">Directory</p><h1>Thinkers</h1><div id="tlist"></div></section>
 </main>
@@ -189,7 +193,8 @@ National Bolshevism|Fuses communist economics with intense nationalism; marginal
 Strasserism|Anti-capitalist, nationalist faction within early German National Socialism.|Third position, Nationalist|T|2,1,1,1,2,0,2,-1,-1,2|Gregor Strasser;Otto Strasser
 Nazi-Maoism|Third-position fusion of radical nationalism and Maoist ideas.|Third position, Syncretic|T|2,2,2,2,2,0,2,-1,-1,2|Franco Freda
 National-Syndicalism|Spanish fusion of nationalism, syndicalism and one-party state.|Third position, Nationalist|T|2,2,1,1,2,1,2,-1,-1,2|Ramiro Ledesma Ramos
-Khmer Rouge Maoism|Radical agrarian Maoist variant that governed Cambodia, 1975 to 1979.|Revolutionary, Authoritarian|T|2,2,2,2,1,-1,1,-2,0,2|Pol Pot;Nuon Chea`.split("\n").map(l=>{const p=l.split("|");return{name:p[0],desc:p[1],labels:p[2].split(", "),cat:p[3],vec:p[4].split(",").map(Number),thinkers:p[5].split(";")}});
+Khmer Rouge Maoism|Radical agrarian Maoist variant that governed Cambodia, 1975 to 1979.|Revolutionary, Authoritarian|T|2,2,2,2,1,-1,1,-2,0,2|Pol Pot;Nuon Chea
+Fockewulfism|Modernist, mildly progressive national syndicalism of uncertain seriousness.|Joke ideology, Modernist, National syndicalist|T|2,2,1,1,2,2,-1,-1,-1,2|Fockewulf|joke`.split("\n").map(l=>{const p=l.split("|");return{name:p[0],desc:p[1],labels:p[2].split(", "),cat:p[3],vec:p[4].split(",").map(Number),thinkers:p[5].split(";"),joke:p[6]==="joke"}});
 window.THINKERS=[
 ["Classical Marxism","Karl Marx,Friedrich Engels,Rosa Luxemburg,Karl Kautsky,György Lukács,Antonio Gramsci,Otto Bauer"],
 ["Marxism-Leninism & Revolution","Vladimir Lenin,Leon Trotsky,Joseph Stalin,Georgi Dimitrov,Mao Zedong,Enver Hoxha,Che Guevara,Josip Broz Tito,Ho Chi Minh,Ernest Mandel"],
@@ -280,16 +285,17 @@ window.QUESTIONS=[
 (()=>{
 const $=id=>document.getElementById(id),AXES=AXES_=window.AXES,BANK=window.QUESTIONS,IDS=window.IDEOLOGIES;
 const MODES=[24,64,240,1000],CH=[["Strongly agree",2],["Agree",1],["Neutral",0],["Disagree",-1],["Strongly disagree",-2]];
-const names=["home","test","quiz","result","ideologies","thinkers"];
+const names=["home","test","quiz","result","ideologies","thinkers","custom"],PUBLIC=IDS.filter(x=>!x.joke);
 const show=n=>{names.forEach(k=>$("screen-"+k).classList.toggle("active",k===n));document.querySelectorAll(".nav a[data-r]").forEach(a=>a.classList.toggle("on",a.dataset.r===n));scrollTo(0,0)};
 let quiz=[],ans=[],i=0,built={};
-function route(){const r=location.hash.slice(1)||"home";const n=["home","test","ideologies","thinkers"].includes(r)?r:"home";show(n);if(n==="ideologies"&&!built.i)buildIdeo();if(n==="thinkers"&&!built.t)buildThinkers()}
+function route(){const r=location.hash.slice(1)||"home";const n=["home","test","ideologies","thinkers","custom"].includes(r)?r:"home";show(n);if(n==="ideologies"&&!built.i)buildIdeo();if(n==="thinkers"&&!built.t)buildThinkers();if(n==="custom"&&!built.c)buildCustom()}
 addEventListener("hashchange",route);
-document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)location.hash=g.dataset.go});
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){location.hash=g.dataset.go;route()}const l=e.target.closest('a[href^="#"]');if(l)setTimeout(route,0)});
 
 // ---- photos via Wikipedia (fallback: initials) ----
 const cache={};
-const photo=n=>cache[n]!==undefined?Promise.resolve(cache[n]):fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(n.replace(/ /g,"_"))).then(r=>r.json()).then(j=>cache[n]=(j.thumbnail&&j.thumbnail.source)||null).catch(()=>cache[n]=null);
+const PIC={"Pol Pot":"https://upload.wikimedia.org/wikipedia/commons/c/c1/Pol_Pot_%28cropped%29.jpg"},NOPIC=new Set(["Fockewulf"]);
+const photo=n=>PIC[n]?Promise.resolve(PIC[n]):NOPIC.has(n)?Promise.resolve(null):cache[n]!==undefined?Promise.resolve(cache[n]):fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(n.replace(/ /g,"_"))).then(r=>r.json()).then(j=>cache[n]=(j.thumbnail&&j.thumbnail.source)||null).catch(()=>cache[n]=null);
 const initials=n=>n.split(" ").filter(w=>/^[A-ZÀ-Ý]/.test(w)).map(w=>w[0]).slice(0,2).join("");
 function avatar(n,big){const d=document.createElement("div");d.className="av"+(big?" big":"");d.textContent=initials(n);
  photo(n).then(s=>{if(!s)return;const im=new Image();im.alt=n;im.onload=()=>{d.textContent="";d.appendChild(im)};im.src=s});return d}
@@ -298,7 +304,7 @@ const wiki=n=>"https://en.wikipedia.org/wiki/"+encodeURIComponent(n.replace(/ /g
 // ---- ideologies page ----
 function buildIdeo(){built.i=1;let cat="all",q="";
  const f=$("filters");f.innerHTML=`<button data-c="all" class="on">All</button>`+Object.entries(CATS).map(([k,v])=>`<button data-c="${k}">${v}</button>`).join("");
- const draw=()=>{$("igrid").innerHTML=IDS.filter(x=>(cat==="all"||x.cat===cat)&&(x.name+x.desc+x.labels.join(" ")).toLowerCase().includes(q)).map(x=>`<article class="panel card"><h3>${x.name}</h3><p>${x.desc}</p><div class="chips">${x.labels.map(l=>`<span class="chip">${l}</span>`).join("")}</div><small>${CATS[x.cat]}</small></article>`).join("")};
+ const draw=()=>{$("igrid").innerHTML=PUBLIC.filter(x=>(cat==="all"||x.cat===cat)&&(x.name+x.desc+x.labels.join(" ")).toLowerCase().includes(q)).map(x=>`<article class="panel card"><h3>${x.name}</h3><p>${x.desc}</p><div class="chips">${x.labels.map(l=>`<span class="chip">${l}</span>`).join("")}</div><small>${CATS[x.cat]}</small></article>`).join("")};
  f.onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;f.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));draw()};
  $("q").oninput=e=>{q=e.target.value.toLowerCase();draw()};draw()}
 
@@ -307,11 +313,19 @@ function buildThinkers(){built.t=1;const io=new IntersectionObserver(es=>es.forE
  $("tlist").innerHTML=THINKERS.map(g=>`<h3 class="tgroup">${g.group}</h3><div class="tgrid">${g.names.map(n=>`<a href="${wiki(n)}" target="_blank" rel="noopener"><div class="av ph" data-n="${n}">${initials(n)}</div>${n}</a>`).join("")}</div>`).join("");
  document.querySelectorAll(".av.ph").forEach(el=>io.observe(el))}
 
+// ---- custom result ----
+function buildCustom(){built.c=1;const R=()=>document.querySelectorAll(".rng");
+ $("sliders").innerHTML=AXES.map((a,k)=>`<div class="axis-row"><div class="labels"><span>${a.left}</span><span>${a.name}</span><span>${a.right}</span></div><input type="range" class="rng" min="-100" max="100" step="5" value="0" data-k="${k}"><div class="pct"><output>Centrist</output></div></div>`).join("");
+ const lab=x=>{const v=+x.value,a=AXES[+x.dataset.k];x.parentNode.querySelector("output").textContent=Math.abs(v)<15?"Centrist":Math.abs(v)+"% "+(v<0?a.left:a.right)};
+ $("sliders").oninput=e=>lab(e.target);
+ $("reset").onclick=()=>R().forEach(x=>{x.value=0;lab(x)});
+ $("confirm").onclick=()=>showResult(AXES.map((a,k)=>({...a,v:+R()[k].value})),true)}
+
 // ---- test ----
 const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
 const CORE=BANK.filter(q=>!q.fin),FIN=BANK.filter(q=>q.fin);
 function pick(n){const p=shuffle(AXES.map(a=>shuffle(CORE.filter(q=>q.a===a.id))).filter(x=>x.length)),o=[],t=n-FIN.length;let k=0;while(o.length<t&&p.some(x=>x.length)){const x=p[k++%p.length];if(x.length)o.push(x.pop())}return shuffle(o).concat(FIN)}
-$("modes").innerHTML=MODES.map((n,k)=>{const ok=CORE.length>=n-FIN.length;return `<button class="mode" data-n="${n}" ${ok?"":"disabled"}><div class="tag">No. ${k+1}</div><b>${n}</b><span>questions</span><small>${ok?"About "+Math.ceil(n*.12)+" minutes":"Add "+(n-BANK.length)+" more questions"}</small></button>`}).join("");
+$("modes").innerHTML=MODES.map((n,k)=>{const ok=CORE.length>=n-FIN.length;return `<button class="mode" data-n="${n}" ${ok?"":"disabled"}><div class="tag">No. ${k+1}</div><b>${n}</b><span>questions</span><small>${ok?"About "+Math.ceil(n*.12)+" minutes":"Coming soon"}</small></button>`}).join("");
 $("modes").onclick=e=>{const b=e.target.closest(".mode");if(!b||b.disabled)return;quiz=pick(+b.dataset.n);ans=[];i=0;render();show("quiz")};
 function render(){const q=quiz[i],ax=AXES.find(a=>a.id===q.a);$("question").textContent=q.t;$("axis-tag").textContent=q.tag||(ax&&ax.name)||"";$("counter").textContent=`${i+1} / ${quiz.length}`;$("bar").style.width=i/quiz.length*100+"%";
  $("answers").innerHTML=(q.opts?q.opts.map((o,k)=>[o.t,k]):CH).map((c,k)=>`<button class="answer" data-v="${c[1]}"><kbd>${k+1}</kbd>${c[0]}</button>`).join("")}
@@ -320,15 +334,17 @@ $("answers").onclick=e=>{const b=e.target.closest(".answer");if(b)answer(+b.data
 $("back").onclick=()=>{if(i>0){i--;ans.pop();render()}else location.hash="test",show("test")};
 document.addEventListener("keydown",e=>{if(!$("screen-quiz").classList.contains("active"))return;const k=parseInt(e.key,10),q=quiz[i];if(q.opts){if(k>=1&&k<=q.opts.length)answer(k-1)}else if(k>=1&&k<=5)answer(CH[k-1][1])});
 function score(){const s={},m={};AXES.forEach(a=>{s[a.id]=0;m[a.id]=0});quiz.forEach((q,k)=>{if(q.opts){const o=q.opts[ans[k]];s.economy+=o.e;m.economy+=2;s.gift+=o.g;m.gift+=2}else{s[q.a]+=q.d*ans[k];m[q.a]+=2}});return AXES.map(a=>({...a,v:m[a.id]?Math.round(s[a.id]/m[a.id]*100):0}))}
-function match(r){const u=r.map(a=>a.v/50);return IDS.map(x=>{const d=Math.sqrt(x.vec.reduce((t,v,k)=>t+(u[k]-v)**2,0));return{x,pct:Math.max(0,Math.round(100*(1-d/10)))}}).sort((a,b)=>b.pct-a.pct)}
-function finish(){const r=score(),m=match(r),top=m[0];window._r=r;window._top=top;
+function match(r,custom){const u=r.map(a=>a.v/50);return (custom?IDS:PUBLIC).map(x=>{const d=Math.sqrt(x.vec.reduce((t,v,k)=>t+(u[k]-v)**2,0));return{x,pct:Math.max(0,Math.round(100*(1-d/10)))}}).sort((a,b)=>b.pct-a.pct)}
+function finish(){showResult(score(),false)}
+function showResult(r,custom){const m=match(r,custom),top=m[0];window._r=r;window._top=top;
  $("match").textContent=`${top.pct}% match`;$("headline").textContent=top.x.name;$("summary").textContent=top.x.desc;
  $("rchips").innerHTML=top.x.labels.map(l=>`<span class="chip">${l}</span>`).join("");
- const ec=quiz.map((q,k)=>q.opts&&q.opts[ans[k]]).find(Boolean);$("econ").textContent=ec?"Your economic preference: "+ec.k:"";
+ const ec=custom?null:quiz.map((q,k)=>q.opts&&q.opts[ans[k]]).find(Boolean);$("econ").textContent=ec?"Your economic preference: "+ec.k:"";
  const h=$("hero");h.innerHTML="";top.x.thinkers.slice(0,3).forEach(n=>{const f=document.createElement("figure");f.appendChild(avatar(n,true));f.insertAdjacentHTML("beforeend",`<b>${n}</b>Associated thinker`);h.appendChild(f)});
  $("bars").innerHTML=r.map(a=>`<div class="axis-row"><div class="labels"><span class="${a.v<-14?"on":""}">${a.left}</span><span>${a.name}</span><span class="${a.v>14?"on":""}">${a.right}</span></div><div class="track"><div class="fill" data-v="${a.v}"></div><div class="dot" data-v="${a.v}"></div></div><div class="pct">${Math.abs(a.v)<15?"Centrist":Math.abs(a.v)+"% "+(a.v<0?a.left:a.right)}</div></div>`).join("");
  $("runners").innerHTML="<p class='eyebrow'>Also close to</p>"+m.slice(1,6).map(o=>`<div><span>${o.x.name}</span><span>${o.pct}%</span></div>`).join("");
- radar(r);$("note").textContent=quiz.length<64?"Short tests are rough. Try a longer one for more accurate results.":"";
+ radar(r);$("note").textContent=custom?"Custom values: this result is based on your sliders, not test answers.":(quiz.length<64?"Short tests are rough. Try a longer one for more accurate results.":"");
+ $("restart").textContent=custom?"Edit custom values":"Take another test";$("restart").onclick=()=>{const t=custom?"custom":"test";location.hash=t;show(t)};
  show("result");setTimeout(()=>{document.querySelectorAll(".dot").forEach(d=>d.style.left=50+ +d.dataset.v/2+"%");document.querySelectorAll(".fill").forEach(f=>{const v=+f.dataset.v;f.style.left=(v<0?50+v/2:50)+"%";f.style.width=Math.abs(v)/2+"%"})},60)}
 function radar(r){const cx=160,cy=160,R=100,n=r.length,pt=(k,s)=>{const t=-Math.PI/2+k*2*Math.PI/n;return[cx+Math.cos(t)*R*s,cy+Math.sin(t)*R*s]};
  let g="";
