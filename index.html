@@ -236,7 +236,7 @@ National Communism|Communist rule fused with nationalism and national particular
 Fockewulfism|Modernist, mildly progressive national syndicalism.|Modernist, National syndicalist|T|2,2,1,1,2,2,-1,-1,-1,2|Fockewulf;Georges Sorel|hidden`.split("\n").map(l=>{const p=l.split("|");return{name:p[0],desc:p[1],labels:p[2].split(", "),cat:p[3],vec:p[4].split(",").map(Number),thinkers:p[5].split(";"),hidden:p[6]==="hidden"}});
 window.THINKERS=[
 ["Classical Marxism","Karl Marx,Friedrich Engels,Rosa Luxemburg,Karl Kautsky,György Lukács,Antonio Gramsci,Otto Bauer"],
-["Marxism-Leninism & Revolution","Vladimir Lenin,Leon Trotsky,Joseph Stalin,Pol Pot,Nuon Chea,Khieu Samphan,Georgi Dimitrov,Mao Zedong,Enver Hoxha,Bolesław Bierut,Mieczysław Moczar,Che Guevara,Josip Broz Tito,Ho Chi Minh,Ernest Mandel,Edvard Kardelj"],
+["Marxism-Leninism & Revolution","Vladimir Lenin,Leon Trotsky,Joseph Stalin,Georgi Dimitrov,Mao Zedong,Enver Hoxha,Che Guevara,Josip Broz Tito,Ho Chi Minh,Ernest Mandel,Edvard Kardelj"],
 ["Left Communism","Amadeo Bordiga,Anton Pannekoek,Herman Gorter,Otto Rühle,Paul Mattick"],
 ["Western & Critical Marxism","Herbert Marcuse,Theodor Adorno,Wilhelm Reich,Guy Debord,Louis Althusser,Michael Heinrich,Antonio Negri,Mario Tronti"],
 ["Post-structuralist Currents","Gilles Deleuze,Félix Guattari,Michel Foucault, Nick Land"],
@@ -244,9 +244,12 @@ window.THINKERS=[
 ["Communization Theory","Gilles Dauvé,Bruno Astarian,Théorie Communiste"],
 ["Democratic Socialism","Eduard Bernstein,Ferdinand Lassalle,Jean Jaurès,Michael Harrington,Enrico Berlinguer,Santiago Carrillo"],
 ["Early & Reformist Socialism","Robert Owen,Charles Fourier,Sidney Webb,G. D. H. Cole"],
-["Anti-colonial & Regional Socialism","Frantz Fanon,Kwame Nkrumah,Julius Nyerere,Michel Aflaq,Abdullah Öcalan"],
-["Third Position","Georges Sorel,Julius Evola,Benito Mussolini,Ernst Niekisch,Gregor Strasser,Otto Strasser,Gabriele D'Annunzio,Filippo Tommaso Marinetti,Franco Freda,Karl Otto Paetel,Ramiro Ledesma Ramos,Engelbert Dollfuss,Adolf Hitler,Joseph Goebbels,Heinrich Himmler"]
-map(g=>({group:g[0],names:g[1].split(",")}));
+["Anti-colonial & Regional Socialism","Frantz Fanon,Kwame Nkrumah,Julius Nyerere,Michel Aflaq,Muammar Gaddafi,Abdullah Öcalan"],
+["Third Position","Georges Sorel,Benito Mussolini,Ernst Niekisch,Gregor Strasser,Otto Strasser,Muammar Gaddafi,Charles Maurras,Gabriele D'Annunzio,Filippo Tommaso Marinetti,Franco Freda,Karl Otto Paetel,Ramiro Ledesma Ramos,Engelbert Dollfuss,Adolf Hitler,Joseph Goebbels,Heinrich Himmler"],
+["Polish People's Republic","Bolesław Bierut,Mieczysław Moczar"],
+["Philosophers","Julius Evola,Georg Wilhelm Friedrich Hegel,Max Stirner,Karl Marx,Gilles Deleuze,Félix Guattari,Nick Land"],
+["Leaders","Adolf Hitler,Benito Mussolini,Joseph Stalin,Vladimir Lenin,Mao Zedong,Enver Hoxha,Che Guevara,Josip Broz Tito,Ho Chi Minh,Nestor Makhno,D`Annuzio,Bolesław Bierut,Mieczysław Moczar,Muammar Gaddafi, Pol Pot]
+].map(g=>({group:g[0],names:g[1].split(",")}));
 window.QUESTIONS=[
 {a:"authority",d:1,t:"A revolutionary state needs strong central power to defend itself from counter-revolution."},
 {a:"authority",d:-1,t:"Any hierarchy or state, even a workers' one, tends to reproduce domination."},
