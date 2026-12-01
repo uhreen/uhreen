@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>uhreen (early version)</title>
-<meta name="description" content="Where do you stand on the left? A test along ten axes that matches you with ideologies, thinkers and societies.">
-<meta property="og:title" content="uhreen (early version)"><meta property="og:description" content="Where do you stand on the left? Take the test and find your closest ideology.">
+<meta name="description" content="Where do you stand on the political compass? A test along ten axes that matches you with ideologies, thinkers and societies.">
+<meta property="og:title" content="uhreen (early version)"><meta property="og:description" content="Where do you stand on the political compass? Take the test and find your closest ideology.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%238a2b25'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23faf7f0' font-family='Georgia,serif' font-weight='700'%3EU%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -246,7 +246,23 @@ window.THINKERS=[
 ["Early & Reformist Socialism","Robert Owen,Charles Fourier,Sidney Webb,G. D. H. Cole"],
 ["Anti-colonial & Regional Socialism","Frantz Fanon,Kwame Nkrumah,Julius Nyerere,Michel Aflaq,Muammar Gaddafi,Abdullah Öcalan"],
 ["Third Position","Benito Mussolini,Ernst Niekisch,Gregor Strasser,Otto Strasser,Muammar Gaddafi,Charles Maurras,Gabriele D'Annunzio,Filippo Tommaso Marinetti,Franco Freda,Karl Otto Paetel,Ramiro Ledesma Ramos,Engelbert Dollfuss,Adolf Hitler,Joseph Goebbels,Heinrich Himmler"],
-["Polish People's Republic","Bolesław Bierut,Mieczysław Moczar"],
+["Classical Liberalism","Adam Smith,David Ricardo,John Locke,John Stuart Mill,Frédéric Bastiat,Jean-Baptiste Say,Alexis de Tocqueville,Benjamin Constant,Wilhelm von Humboldt"],
+["Austrian School","Carl Menger,Eugen von Böhm-Bawerk,Ludwig von Mises,Friedrich Hayek,Murray Rothbard,Israel Kirzner,Ludwig Lachmann,Hans-Hermann Hoppe,Walter Block"],
+["Chicago School & Monetarism","Milton Friedman,George Stigler,Gary Becker,Frank Knight,Robert Lucas,Thomas Sowell,Richard Posner"],
+["Neoliberalism","Walter Lippmann,Friedrich Hayek,Ludwig von Mises,Wilhelm Röpke,Alexander Rüstow,Milton Friedman,James Buchanan,Arnold Harberger"],
+["Libertarianism & Minarchism","Robert Nozick,Ayn Rand,Robert LeFevre,Leonard Read,David Friedman,Jan Narveson,Michael Huemer,Jason Brennan"],
+["Anarcho-Capitalism","Murray Rothbard,David D. Friedman,Hans-Hermann Hoppe,Walter Block,Samuel Edward Konkin III,Bryan Caplan,Stephan Kinsella"],
+["Objectivism & Egoist Capitalism","Ayn Rand,Nathaniel Branden,Leonard Peikoff,Alan Greenspan,Andrew Bernstein,Chris Matthew Sciabarra"],
+["Conservative Political Economy","Edmund Burke,Russell Kirk,Michael Oakeshott,Barry Goldwater,Milton Friedman,Thomas Sowell,Irving Kristol,Roger Scruton"],
+["Ordoliberalism & Social Market Economy","Walter Eucken,Franz Böhm,Alexander Rüstow,Wilhelm Röpke,Ludwig Erhard,Alfred Müller-Armack"],
+["Public Choice & Constitutional Economics","James Buchanan,Gordon Tullock,Mancur Olson,Anthony de Jasay,William Niskanen,Geoffrey Brennan"],
+["Georgism & Market Social Philosophy","Henry George,John Bates Clark,Augustus,Richard Ely,Mason Gaffney,Joseph Stiglitz"],
+["Entrepreneurship & Innovation Economics","Joseph Schumpeter,Israel Kirzner,Peter Drucker,Jean-Baptiste Say,Frank H. Knight,William Baumol"],
+["Economic Nationalism & Protectionism","Alexander Hamilton,Friedrich List,Henry Charles Carey,Sergei Witte,Wilhelm Lautenbach,Ha-Joon Chang"],
+["Propertarianism & Radical Individualism","Max Stirner,Ayn Rand,Murray Rothbard,Hans-Hermann Hoppe,Samuel Edward Konkin III,Frank Chodorov"],
+["Accelerationism & Techno-Capitalism","Nick Land,Curtis Yarvin,Peter Thiel,Balaji Srinivasan,Alex Williams,Nick Srnicek"],
+["Corporate Liberalism & Technocracy","James Burnham,Thorstein Veblen,John Kenneth Galbraith,Alvin Toffler,Zbigniew Brzezinski,Daniel Bell"],
+["Classical Conservatism & Traditionalism","Edmund Burke,Joseph de Maistre,Louis de Bonald,Juan Donoso Cortés,Joseph Schumpeter,Erik von Kuehnelt-Leddihn"]
 ["Philosophers","Julius Evola,Georg Wilhelm Friedrich Hegel,Max Stirner,Karl Marx,Gilles Deleuze,Félix Guattari,Nick Land"],
 ["Leaders","Adolf Hitler,Benito Mussolini,Joseph Stalin,Vladimir Lenin,Mao Zedong,Enver Hoxha,Che Guevara,Josip Broz Tito,Ho Chi Minh,Nestor Makhno,Gabriele D'Annunzio,Bolesław Bierut,Mieczysław Moczar,Muammar Gaddafi,Pol Pot"]
 ].map(g=>({group:g[0],names:g[1].split(",")}));
@@ -332,7 +348,45 @@ window.QUESTIONS=[
 {k:"Gift economy",v:{economy:0,gift:2},t:"<b>Gift economy.</b> Goods and labour are shared freely, without money or barter."}]}];
 
 // name|description|vector (same 10 axes)
-window.SOCIETIES=`Soviet Union (Stalin era)|One-party state with central planning and forced industrialization.|2,2,2,2,1,1,1,-2,-1,2|wf:Flag of the Soviet Union.svg
+window.SOCIETIES=`Ancient Athens|Direct democracy among citizens, slave-based economy and extensive maritime commerce.|-1,-1,0,-1,1,0,0,0,-2,-1|cc:gr
+Roman Republic|Aristocratic republican institutions, slave-based agriculture and commercial expansion.|-1,1,1,0,2,0,1,0,-2,0|cc:it
+Roman Empire|Centralized imperial administration, slave-based production and extensive territorial economy.|0,2,2,2,2,1,2,-1,-2,2|cc:it
+Venetian Republic|Merchant oligarchy, maritime commerce and aristocratic republican government.|-2,1,0,0,2,0,1,1,-1,0|cc:it
+Meiji Japan|Rapid industrialization, imperial modernization and state-directed economic development.|0,2,1,2,2,1,2,0,-1,2|cc:jp
+Ottoman Empire (Classical period)|Imperial monarchy, agrarian taxation, guild production and centralized administration.|1,2,2,2,2,0,2,-1,-1,2|cc:tr
+Imperial Germany (1871–1918)|Industrial capitalism, powerful corporations, social insurance and authoritarian monarchy.|-1,2,1,2,2,1,2,0,-1,2|cc:de
+Weimar Republic|Parliamentary democracy, capitalist economy and extensive political pluralism.|-1,-1,-1,0,1,1,-1,0,-1,0|cc:de
+United States (Gilded Age)|Industrial capitalism, laissez-faire economics, monopolies and extreme wealth inequality.|-2,-1,-1,0,1,1,0,1,0,-1|cc:us
+United States (New Deal era)|Regulated capitalism, welfare programmes and Keynesian economic intervention under Roosevelt.|-1,-1,0,0,-1,1,-1,0,-1,0|cc:us
+United States (Reagan era)|Neoliberal reforms, deregulation, tax cuts and anti-union policies.|-2,0,-1,1,1,1,0,1,-1,1|cc:us
+United States (Contemporary)|Liberal capitalist economy with a large private sector, federal institutions and global financial influence.|-2,-1,-1,0,1,1,0,1,-1,0|cc:us
+United Kingdom (Victorian era)|Industrial liberal capitalism, free trade, imperial expansion and limited social welfare.|-2,1,-1,1,2,1,1,1,-2,1|cc:gb
+United Kingdom (Post-war consensus)|Mixed economy with nationalized industries, welfare institutions and parliamentary democracy.|-1,-1,0,0,-1,1,-1,0,-2,0|cc:gb
+United Kingdom (Thatcher era)|Privatization, financial liberalization, deregulation and weakening of organized labour.|-2,0,-1,1,1,1,0,1,-1,1|cc:gb
+France (Fifth Republic)|Mixed capitalist economy combining private enterprise, strategic state intervention and social protections.|-1,0,1,1,0,1,0,0,-1,1|cc:fr
+West Germany (Economic Miracle)|Social market economy combining private enterprise, competition and extensive social insurance.|-1,-1,-1,0,0,1,-1,0,-1,0|cc:de
+Switzerland|Decentralized market economy with private enterprise, direct democracy and a comparatively limited welfare state.|-2,-2,-2,-1,-1,0,-1,1,0,-1|cc:ch
+Hong Kong (Colonial era)|Free-port capitalism, low taxation, limited economic intervention and British colonial administration.|-2,1,-2,0,1,1,0,2,-1,0|cc:hk
+Hong Kong (Contemporary)|Market-oriented economy integrated into China's political and economic system.|-2,1,1,1,1,1,1,1,-1,1|cc:hk
+Singapore|State-guided capitalism, technocratic government, global trade and extensive private enterprise.|-1,2,1,1,1,1,2,1,-1,2|cc:sg
+Japan (Post-war economic miracle)|Developmental capitalism, industrial policy, corporate coordination and parliamentary democracy.|-1,0,0,1,1,1,0,0,-1,1|cc:jp
+South Korea (Park Chung-hee era)|Authoritarian developmental capitalism, export-oriented industrialization and powerful conglomerates.|-1,2,1,2,2,1,2,0,-1,2|cc:kr
+South Korea (Contemporary)|Export-oriented capitalist democracy with large conglomerates and a developed welfare system.|-1,-1,0,0,0,1,-1,0,-1,0|cc:kr
+Taiwan (Contemporary)|Export-oriented market economy, advanced manufacturing and liberal democratic institutions.|-1,-1,0,0,0,1,-1,0,-1,0|cc:tw
+Chile (Pinochet era)|Authoritarian neoliberalism, privatization, deregulation and suppression of organized labour.|-2,2,1,2,2,1,2,1,-2,2|cc:cl
+China (Deng Xiaoping era)|Market reforms, special economic zones and the emergence of state-directed capitalism.|0,2,2,2,1,1,1,0,-1,2|cc:cn
+China (Contemporary)|Party-state capitalism combining extensive state ownership, private enterprise and centralized political control.|0,2,2,2,1,1,2,0,-1,2|cc:cn
+Russia (1990s)|Rapid privatization, oligarchic capitalism, economic liberalization and post-Soviet political instability.|-2,1,1,0,2,1,1,1,-1,1|cc:ru
+Russia (Contemporary)|Authoritarian state capitalism, oligarchic ownership and strategic state control over major industries.|-1,2,2,2,2,1,2,0,-1,2|cc:ru
+United Arab Emirates|Monarchical state capitalism, sovereign wealth funds, private investment and an expatriate-heavy workforce.|-1,2,2,2,2,1,2,1,-1,2|cc:ae
+Saudi Arabia (Contemporary)|Monarchical capitalism dominated by oil revenues, state investment and private-sector diversification.|0,2,2,2,2,1,2,0,-1,2|cc:sa
+Australia|Liberal democratic capitalism with private enterprise, resource exports and a developed welfare state.|-1,-1,-1,0,0,1,-1,0,-1,0|cc:au
+New Zealand|Market capitalism, parliamentary democracy and a comparatively extensive social welfare system.|-1,-1,-1,0,-1,1,-1,0,-1,0|cc:nz
+Brazil (Military dictatorship)|Authoritarian developmental capitalism, industrial expansion and military political control.|0,2,1,2,2,1,2,0,-1,2|cc:br
+South Africa (Apartheid era)|Capitalist industrial economy built around racial segregation, disenfranchisement and state repression.|-1,2,1,2,2,1,2,0,-2,2|cc:za
+Dutch Republic (17th century)|Early commercial capitalism, maritime trade, financial markets and powerful merchant institutions.|-2,0,-1,-1,1,0,0,1,0,-1|cc:nl
+British Empire (19th century)|Industrial capitalism, global free trade, colonial extraction and imperial administration.|-2,2,1,2,2,1,2,1,-2,2|cc:gb
+Soviet Union (Stalin era)|One-party state with central planning and forced industrialization.|2,2,2,2,1,1,1,-2,-1,2|wf:Flag of the Soviet Union.svg
 Soviet Russia (1917–1921)|Revolutionary soviets, civil war and war communism.|1,2,2,1,-2,1,-1,-1,0,1|wf:Red flag.svg
 East Germany|One-party socialist state with a planned economy.|2,1,2,2,0,1,1,-2,-1,2|wf:Flag of East Germany.svg
 Maoist China|Mass campaigns, communes and party-led revolution.|2,2,2,2,0,0,0,-2,-1,2|cc:cn
@@ -449,7 +503,85 @@ Franco Freda=>La disintegrazione del sistema
 #Italian Futurism=>Futurism and Politics|||Günter Berghaus
 Filippo Tommaso Marinetti=>Critical Writings
 Gabriele D'Annunzio=>The Child of Pleasure
-#National Communism=>Poland under Communism: A Cold War History|||Anita Prażmowska`;
+#National Communism=>Poland under Communism: A Cold War History|||Anita Prażmowska
+Adam Smith=>The Wealth of Nations~The Theory of Moral Sentiments
+David Ricardo=>On the Principles of Political Economy and Taxation
+John Locke=>Two Treatises of Government~A Letter Concerning Toleration
+John Stuart Mill=>On Liberty~Principles of Political Economy~Utilitarianism
+Frédéric Bastiat=>The Law~Economic Sophisms~Economic Harmonies
+Jean-Baptiste Say=>A Treatise on Political Economy
+Alexis de Tocqueville=>Democracy in America~The Old Regime and the Revolution
+Benjamin Constant=>The Liberty of Ancients Compared with that of Moderns
+Wilhelm von Humboldt=>The Limits of State Action
+Carl Menger=>Principles of Economics
+Eugen von Böhm-Bawerk=>Capital and Interest~The Positive Theory of Capital
+Ludwig von Mises=>Human Action~Liberalism~Socialism~The Anti-Capitalistic Mentality~Bureaucracy
+Friedrich Hayek=>The Road to Serfdom~The Constitution of Liberty~The Fatal Conceit~Law, Legislation and Liberty
+Murray Rothbard=>Man, Economy, and State~For a New Liberty~The Ethics of Liberty~America's Great Depression~Anatomy of the State
+Israel Kirzner=>Competition and Entrepreneurship~Perception, Opportunity and Profit
+Ludwig Lachmann=>Capital and Its Structure~The Market as an Economic Process
+Hans-Hermann Hoppe=>Democracy: The God That Failed~The Economics and Ethics of Private Property
+Walter Block=>Defending the Undefendable~The Privatization of Roads and Highways
+Samuel Edward Konkin III=>The New Libertarian Manifesto
+Stephan Kinsella=>Against Intellectual Property~Legal Foundations of a Free Society
+Milton Friedman=>Capitalism and Freedom~Free to Choose~A Monetary History of the United States (with Anna Schwartz)
+George Stigler=>The Theory of Price~The Citizen and the State
+Gary Becker=>The Economic Approach to Human Behavior
+Frank Knight=>Risk, Uncertainty and Profit
+Robert Lucas=>Studies in Business-Cycle Theory
+Thomas Sowell=>Basic Economics~Knowledge and Decisions~A Conflict of Visions
+Richard Posner=>Economic Analysis of Law~The Economics of Justice
+Robert Nozick=>Anarchy, State, and Utopia~Philosophical Explanations
+Ayn Rand=>Atlas Shrugged~The Fountainhead~Capitalism: The Unknown Ideal~The Virtue of Selfishness
+Nathaniel Branden=>The Psychology of Self-Esteem
+Leonard Peikoff=>Objectivism: The Philosophy of Ayn Rand
+Andrew Bernstein=>The Capitalist Manifesto
+Chris Matthew Sciabarra=>Ayn Rand: The Russian Radical
+David Friedman=>The Machinery of Freedom~Law's Order
+Robert LeFevre=>The Philosophy of Ownership
+Jan Narveson=>The Libertarian Idea
+Michael Huemer=>The Problem of Political Authority
+Jason Brennan=>Libertarianism: What Everyone Needs to Know
+James Buchanan=>The Calculus of Consent (with Gordon Tullock)~The Limits of Liberty~The Power to Tax
+Gordon Tullock=>The Politics of Bureaucracy~The Rent-Seeking Society
+Mancur Olson=>The Logic of Collective Action~The Rise and Decline of Nations
+William Niskanen=>Bureaucracy and Representative Government
+Anthony de Jasay=>The State~Against Politics
+Geoffrey Brennan=>The Power to Tax (with James Buchanan)
+Walter Eucken=>The Foundations of Economics~Principles of Economic Policy
+Wilhelm Röpke=>A Humane Economy~The Social Crisis of Our Time
+Alexander Rüstow=>Freedom and Domination
+Ludwig Erhard=>Prosperity Through Competition
+Alfred Müller-Armack=>The Social Market Economy
+Joseph Schumpeter=>Capitalism, Socialism and Democracy~The Theory of Economic Development~Business Cycles
+Peter Drucker=>Innovation and Entrepreneurship~The Practice of Management
+William Baumol=>The Free-Market Innovation Machine~Entrepreneurship, Management, and the Structure of Payoffs
+Henry George=>Progress and Poverty~Protection or Free Trade
+John Bates Clark=>The Distribution of Wealth
+Mason Gaffney=>The Corruption of Economics
+Joseph Stiglitz=>The Price of Inequality~Globalization and Its Discontents
+Alexander Hamilton=>Report on Manufactures~Federalist Papers (with James Madison and John Jay)
+Friedrich List=>The National System of Political Economy
+Henry Charles Carey=>The Harmony of Interests
+Ha-Joon Chang=>Kicking Away the Ladder~Bad Samaritans
+Walter Lippmann=>The Good Society~Public Opinion
+James Burnham=>The Managerial Revolution~The Machiavellians
+Thorstein Veblen=>The Theory of the Leisure Class~The Theory of Business Enterprise
+John Kenneth Galbraith=>The Affluent Society~The New Industrial State~American Capitalism
+Alvin Toffler=>Future Shock~The Third Wave
+Zbigniew Brzezinski=>Between Two Ages
+Edmund Burke=>Reflections on the Revolution in France
+Russell Kirk=>The Conservative Mind
+Michael Oakeshott=>Rationalism in Politics
+Barry Goldwater=>The Conscience of a Conservative
+Irving Kristol=>Neoconservatism: The Autobiography of an Idea
+Roger Scruton=>The Meaning of Conservatism
+Erik von Kuehnelt-Leddihn=>Liberty or Equality
+Joseph de Maistre=>Considerations on France
+Juan Donoso Cortés=>Essay on Catholicism, Liberalism and Socialism
+Curtis Yarvin=>Unqualified Reservations (essays)
+Peter Thiel=>Zero to One~The Straussian Moment (with Nathan Schmitt)
+Balaji Srinivasan=>The Network State`;
 
 // name|type|description|vector (same 10 axes)
 window.MOVEMENTS=`NSDAP|Party|German National Socialist Workers' Party, 1920–1945.|2,1,1,2,2,1,2,-2,-2,2
@@ -486,7 +618,28 @@ Shining Path|Militant group|Peruvian Maoist insurgent organization.|2,2,2,2,0,-1
 PKK|Militant group|Kurdish political and armed movement founded in 1978.|0,2,-1,-1,-1,0,-1,-1,0,-1
 YPG|Military unit|Kurdish-led armed forces of the Rojava administration.|-1,1,-1,-2,-1,0,-2,-1,0,-1
 ISIS|Militant group|Jihadist group that declared a caliphate in 2014.|2,2,0,2,-1,0,2,-2,-2,2
-al-Qaeda|Militant group|Transnational Sunni jihadist network founded around 1988.|2,2,0,1,-1,0,2,-2,-2,1`.split("\n").map(l=>{const p=l.split("|");return{name:p[0],type:p[1],desc:p[2],vec:p[3].split(",").map(Number)}});
+al-Qaeda|Militant group|Transnational Sunni jihadist network founded around 1988.|2,2,0,1,-1,0,2,-2,-2,1
+Liberal Party (UK)|Party|British political party historically associated with classical liberalism. |-2,-1,-1,-1,0,1,-1,1,0,-1
+Republican Party (USA)|Party|Major American political party with a coalition of fiscal conservatives. |-1,1,-1,1,2,1,1,1,-1,1
+Libertarian Party (USA)|Party|American political party advocating for limited government.|-2,-2,-2,-2,-1,0,-2,2,1,-2
+FDP (Germany)|Party|German liberal party advocating economic liberalism, civil liberties and market competition.|-2,-1,-1,0,0,1,-1,1,0,-1
+Liberal Democrats (UK)|Party|British liberal party advocating civil liberties, social liberalism and a market economy.|-1,-1,-1,-1,-1,1,-1,1,-1,-1
+ACT New Zealand|Party|New Zealand political party advocating classical liberalism, deregulation and individual freedom.|-2,-2,-2,-1,0,1,-1,2,0,-1
+Liberal Party of Australia|Party|Australian political party traditionally associated with economic liberalism and private enterprise.|-2,-1,-1,0,1,1,-1,1,-1,0
+National Rally (France)|Party|French nationalist party with protectionist economic tendencies and right-wing populist politics.|0,1,0,1,2,1,2,0,-2,2
+Forza Italia|Party|Italian centre-right party associated with business interests, liberal economic policies and conservatism.|-1,0,-1,0,1,1,1,1,-1,0
+People's Party for Freedom and Democracy (VVD)|Party|Dutch liberal-conservative party supporting private enterprise and market-oriented policies.|-2,-1,-1,0,1,1,0,1,-1,0
+Sweden Democrats|Party|Swedish national-conservative party combining restrictive immigration policies with welfare-state support.|0,-1,0,1,2,1,2,0,-2,1
+Liberal Democratic Party (Japan)|Party|Japanese conservative party associated with developmental capitalism, business interests and long-term political dominance.|-1,1,1,1,1,1,1,0,-1,1
+Kuomintang|Party|Chinese nationalist party historically associated with authoritarian rule in Taiwan and later electoral conservatism.|0,1,0,1,2,1,1,0,-1,1
+National Liberal Party (Germany)|Party|Historical German political movement associated with national liberalism and support for industrial capitalism.|-1,1,0,1,1,1,1,1,-1,1
+New Democracy (Greece)|Party|Greek centre-right party supporting European integration, market economics and conservative politics.|-1,0,-1,0,1,1,0,1,-1,0
+Fine Gael|Party|Irish centre-right party associated with Christian democracy, European integration and market economics.|-1,0,-1,0,0,1,-1,1,-1,0
+Anti-Corn Law League|Political movement|British organization campaigning for free trade and the abolition of agricultural protectionist tariffs, 1838–1846.|-2,0,-1,-1,0,1,-1,2,-1,-1
+Manchester School|Political movement|British political movement advocating free trade, laissez-faire economics and non-interventionism.|-2,0,-2,0,0,1,-1,2,-1,-1
+National Liberal Party (UK)|Party|Historical British liberal faction associated with David Lloyd George and the Liberal Party split.|-1,-1,0,0,-1,1,-1,1,-1,0
+Young Americans for Freedom|Organization|American conservative youth organization founded in 1960, associated with libertarian and traditionalist currents.|-1,1,-1,1,1,1,1,1,-1,1
+Students for Liberty|Organization|International student organization promoting libertarianism and classical liberalism.|-2,-2,-2,-2,-1,0,-2,2,1,-2`.split("\n").map(l=>{const p=l.split("|");return{name:p[0],type:p[1],desc:p[2],vec:p[3].split(",").map(Number)}});
 
 </script>
 <script>
@@ -837,7 +990,87 @@ André Gorz|5,-5,-2,-5,-7,9,4,6
 Bob Black|-2,-10,-4,-7,-6,2,2,10
 Alfredo Bonanno|3,-10,0,-5,-6,0,0,10
 Élisée Reclus|5,-9,2,-5,-8,6,4,7
-Lysander Spooner|-7,-9,2,0,-3,0,0,5`.split("\n").forEach(l=>{const[p,v]=l.split("|");PEOPLE[p]=v.split(",").map(x=>x*10)});
+Lysander Spooner|-7,-9,2,0,-3,0,0,5
+Adam Smith|-7,-2,2,-1,-3,-1,1,-2
+David Ricardo|-8,-1,1,0,-2,-2,0,-2
+John Locke|-7,-3,0,-1,-2,0,1,-3
+John Stuart Mill|-6,-7,3,-7,-4,1,5,-4
+Frédéric Bastiat|-9,-4,1,-2,-3,-2,2,-5
+Jean-Baptiste Say|-8,-2,2,0,-2,-2,1,-3
+Alexis de Tocqueville|-5,-2,-1,1,-3,0,2,-4
+Benjamin Constant|-6,-5,0,-2,-3,0,2,-4
+Wilhelm von Humboldt|-6,-7,1,-2,-4,0,3,-4
+Carl Menger|-9,-2,1,0,-2,-2,0,-4
+Eugen von Böhm-Bawerk|-9,-2,1,0,-2,-2,0,-4
+Ludwig von Mises|-10,-5,1,0,-3,-3,0,-5
+Friedrich Hayek|-9,-4,2,-1,-4,-1,2,-4
+Israel Kirzner|-9,-3,2,0,-3,-1,1,-4
+Ludwig Lachmann|-8,-3,2,0,-3,0,1,-3
+Murray Rothbard|-10,-9,0,1,-3,-3,-2,8
+Hans-Hermann Hoppe|-10,8,-1,8,7,-2,-6,5
+Walter Block|-10,-8,1,0,-3,-2,0,-5
+Samuel Edward Konkin III|-9,-10,2,-5,-5,0,3,9
+Bryan Caplan|-9,-4,4,-3,-4,-1,3,-4
+Stephan Kinsella|-10,-7,1,-2,-3,-1,2,-5
+Milton Friedman|-9,-3,3,-1,-3,-2,1,-5
+George Stigler|-9,-2,2,0,-3,-2,0,-4
+Gary Becker|-8,-2,3,0,-3,-2,1,-4
+Frank Knight|-6,-2,-1,0,-3,0,2,-3
+Robert Lucas|-8,-2,5,0,-3,-2,0,-4
+Thomas Sowell|-8,1,2,2,1,-2,-2,-5
+Richard Posner|-7,-2,3,-2,-3,-1,1,-3
+Robert Nozick|-9,-8,1,-2,-4,-1,2,-5
+Ayn Rand|-10,-2,5,-2,2,-5,-4,7
+Nathaniel Branden|-8,-6,2,-5,-4,0,3,-4
+Leonard Peikoff|-9,1,3,5,2,-3,-5,-3
+Alan Greenspan|-8,-3,3,-1,-3,-3,0,-4
+Andrew Bernstein|-9,-2,2,-2,-3,-2,1,-5
+Chris Matthew Sciabarra|-7,-5,3,-4,-4,0,3,-3
+Robert LeFevre|-9,-10,0,-2,-4,0,2,6
+David Friedman|-10,-9,3,-3,-5,-1,3,-5
+Jan Narveson|-9,-7,1,-3,-4,0,2,-5
+Michael Huemer|-8,-8,1,-3,-4,0,4,-4
+Jason Brennan|-7,-4,3,-3,-4,-1,2,-4
+James Buchanan|-8,-3,2,0,-3,-2,0,-5
+Gordon Tullock|-8,-2,2,0,-3,-2,0,-4
+Mancur Olson|-6,-2,2,0,-3,0,1,-4
+William Niskanen|-8,-2,3,0,-3,-2,0,-4
+Anthony de Jasay|-9,-8,0,-2,-4,-2,1,-6
+Geoffrey Brennan|-7,-3,2,-2,-3,-1,2,-4
+Walter Eucken|-6,0,2,0,-2,0,1,-5
+Wilhelm Röpke|-5,1,-2,3,-2,2,2,-5
+Alexander Rüstow|-5,1,0,1,-2,1,2,-4
+Ludwig Erhard|-7,0,3,-1,-2,-1,1,-5
+Alfred Müller-Armack|-6,0,2,0,-2,0,1,-5
+Joseph Schumpeter|-5,-1,8,-2,-3,-4,1,2
+Peter Drucker|-5,-1,6,-1,-3,0,2,-3
+William Baumol|-6,-2,5,-1,-3,-1,2,-3
+Henry George|-4,-3,1,-2,-3,3,5,1
+John Bates Clark|-7,-2,2,0,-3,-2,1,-4
+Mason Gaffney|-2,-3,1,-2,-3,7,5,1
+Joseph Stiglitz|-3,-2,3,-4,-4,2,5,1
+Alexander Hamilton|-5,4,2,1,8,-2,-3,4
+Friedrich List|-3,3,3,1,9,-2,-2,5
+Henry Charles Carey|-3,2,1,0,6,0,1,2
+Ha-Joon Chang|-2,0,4,-3,-3,2,4,3
+Walter Lippmann|-6,0,3,-2,-4,-1,2,-4
+James Burnham|-4,7,5,2,5,-3,-6,4
+Thorstein Veblen|-2,-2,-2,-3,-3,2,3,4
+John Kenneth Galbraith|-2,-1,1,-3,-4,2,4,1
+Alvin Toffler|-3,-2,9,-2,-4,0,2,6
+Zbigniew Brzezinski|-3,4,6,0,2,-2,-3,2
+Edmund Burke|-3,4,-2,7,5,0,-3,-8
+Russell Kirk|-4,4,-3,9,7,1,-4,-7
+Michael Oakeshott|-3,-1,-3,3,2,0,1,-8
+Barry Goldwater|-9,-3,1,2,3,-2,-2,3
+Irving Kristol|-5,3,2,5,4,-2,-4,-5
+Roger Scruton|-4,2,-5,8,6,4,-3,-7
+Joseph de Maistre|-2,10,-5,10,8,-3,-9,8
+Juan Donoso Cortés|-2,9,-3,10,8,-3,-8,7
+Erik von Kuehnelt-Leddihn|-7,-4,-2,5,-3,0,3,-5
+Curtis Yarvin|-7,10,8,5,4,-5,-8,10
+Peter Thiel|-8,4,9,-1,2,-4,-4,7
+Balaji Srinivasan|-9,-3,10,-2,-5,-4,1,9`.split("\n").forEach(l=>{const[p,v]=l.split("|");PEOPLE[p]=v.split(",").map(x=>x*10)});
 
 // person profile (except Dollfuss)
 const bar=(a,x)=>`<div class="axis-row"><div class="labels"><span class="${x<-14?"on":""}">${a[1]}</span><span>${a[0]}</span><span class="${x>14?"on":""}">${a[2]}</span></div><div class="track"><div class="fill" style="left:${x<0?50+x/2:50}%;width:${Math.abs(x)/2}%"></div><div class="dot" style="left:${50+x/2}%"></div></div><div class="pct">${x>0?"+":""}${x} · ${Math.abs(x)<15?"Centrist":Math.abs(x)+"% "+(x<0?a[1]:a[2])}</div></div>`;
