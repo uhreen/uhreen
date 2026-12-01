@@ -226,46 +226,29 @@ Autonomist Marxism|Marxism centered on autonomous working-class activity and res
 Freudo-Marxism|Marxist critique combined with psychoanalytic theories of repression.|Marxist|H|-1,1,0,-1,-2,0,-2,0,0,-1|Wilhelm Reich;Herbert Marcuse
 National Bolshevism|Fuses communist economics with intense nationalism; marginal historic current.|Third position, Nationalist|T|2,2,2,2,2,1,1,-1,-1,2|Ernst Niekisch;Karl Otto Paetel
 Strasserism|Anti-capitalist, nationalist faction within early German National Socialism.|Third position, Nationalist|T|2,1,1,1,2,0,2,-1,-1,2|Gregor Strasser;Otto Strasser;Joseph Goebbels
-Nazi-Maoism|Third-position fusion of radical nationalism and Maoist ideas.|Third position, Syncretic|T|2,2,2,2,2,0,2,-1,-1,2|Franco Freda;Adolf Hitler;Joseph Goebbels
+Nazi-Maoism|Third-position fusion of radical nationalism and Maoist ideas.|Third position, Syncretic|T|2,2,2,2,2,0,2,-1,-1,2|Franco Freda; Adolf Hitler; Joseph Goebbels
 National-Syndicalism|Spanish fusion of nationalism, syndicalism and one-party state.|Third position, Nationalist|T|2,2,1,1,2,1,2,-1,-1,2|Ramiro Ledesma Ramos
 Khmer Rouge Maoism|Radical agrarian Maoist variant that governed Cambodia, 1975 to 1979.|Revolutionary, Authoritarian|T|2,2,2,2,1,-1,1,-2,0,2|Pol Pot;Nuon Chea
 Ego-Communism|Communism grounded in fullest individual desire, rejecting sacrifice and self-denial.|Libertarian, Egoist, Revolutionary|H|-2,2,0,-2,-2,1,-2,2,2,-2|For Ourselves
 National Socialism|Ideology developed by Adolf Hitler.|Third position, Authoritarian|T|2,1,1,2,2,1,2,-2,-2,2|Adolf Hitler;Joseph Goebbels
 Italian Futurism|Avant-garde movement glorifying speed, technology, war and rupture with tradition.|Modernist, Nationalistst, Revolutionary|T|1,2,0,0,2,2,-2,0,-1,1|Filippo Tommaso Marinetti;Gabriele D'Annunzio
 National Communism|Communist rule fused with nationalism and national particularity.|Authoritarian, Nationalist, Communist|M|2,1,2,2,2,1,1,-2,-1,2|Mieczysław Moczar
-Fockewulfism|Alternative modernist, mildly progressive national syndicalism.|Alternative Modernist, National Syndicalist|T|2,2,1,1,2,2,-1,-1,-1,2|Fockewulf;Georges Sorel|hidden
-Posadism|Trotskyist current associated with J. Posadas, combining revolutionary socialism with the belief that advanced extraterrestrial civilisations would be socialist.|Revolutionary, Trotskyist, Futurist|M|1,2,2,2,-2,2,-1,-2,0,1|J. Posadas
-`.trim().split("\n").map(line=>{
-  const p=line.split("|");
-  return {
-    name:p[0],
-    desc:p[1],
-    labels:p[2].split(",").map(x=>x.trim()),
-    cat:p[3],
-    vec:p[4].split(",").map(Number),
-    thinkers:p[5].split(";").map(x=>x.trim()),
-    hidden:p[6]==="hidden"
-  };
-});
+Fockewulfism|Alternativ Modernist, mildly progressive national syndicalism.|Alternativ Modernist, National syndicalist|T|2,2,1,1,2,2,-1,-1,-1,2|Fockewulf;Georges Sorel|hidden`.split("\n").map(l=>{const p=l.split("|");return{name:p[0],desc:p[1],labels:p[2].split(", "),cat:p[3],vec:p[4].split(",").map(Number),thinkers:p[5].split(";"),hidden:p[6]==="hidden"}});
 window.THINKERS=[
-  ["Anti-colonial & Regional Socialism","Abdullah Öcalan,Frantz Fanon,Hugo Chávez,Julius Nyerere,Kwame Nkrumah,Michel Aflaq,Muammar Gaddafi,Patrice Lumumba,Thomas Sankara"],
-  ["Anarchism and Egoism","Emma Goldman,Errico Malatesta,For Ourselves,John Zerzan,Max Stirner,Mikhail Bakunin,Murray Bookchin,Nestor Makhno,Peter Kropotkin,Pierre-Joseph Proudhon,Renzo Novatore,Rudolf Rocker,Voltairine de Cleyre,Louise Michel"],
-  ["Classical Marxism","Antonio Gramsci,Clara Zetkin,Friedrich Engels,Georges Sorel,György Lukács,Karl Kautsky,Karl Marx,Karl Polanyi,Karl Liebknecht,Nikolai Bukharin,Otto Bauer,Rosa Luxemburg"],
-  ["Communization Theory","Bruno Astarian,Gilles Dauvé,Théorie Communiste"],
-  ["Democratic Socialism","Bernie Sanders,Eduard Bernstein,Enrico Berlinguer,Ferdinand Lassalle,Jeremy Corbyn,Jean Jaurès,Michael Harrington,Santiago Carrillo,Thomas Piketty,Yanis Varoufakis"],
-  ["Early & Reformist Socialism","Charles Fourier,G. D. H. Cole,Robert Owen,Sidney Webb,William Morris"],
-  ["Leaders","Adolf Hitler,Benito Mussolini,Bolesław Bierut,Che Guevara,Enver Hoxha,Gabriele D'Annunzio,Ho Chi Minh,Josip Broz Tito,Joseph Stalin,Kim Il Sung,Mao Zedong,Mieczysław Moczar,Muammar Gaddafi,Nestor Makhno,Pol Pot,Vladimir Lenin"],
-  ["Left Communism","Amadeo Bordiga,Anton Pannekoek,Herman Gorter,Otto Rühle,Paul Mattick"],
-  ["Marxism-Leninism & Others","Che Guevara,Deng Xiaoping,Edvard Kardelj,Enver Hoxha,Ernest Mandel,Fidel Castro,Georgi Dimitrov,Ho Chi Minh,J. Posadas,Josip Broz Tito,Joseph Stalin,Karl Liebknecht,Kim Il Sung,Lenin,Mao Zedong,Nikolai Bukharin,Patrice Lumumba,Thomas Sankara,Vladimir Lenin,Leon Trotsky"],
-  ["Philosophers","Félix Guattari,Georg Wilhelm Friedrich Hegel,Gilles Deleuze,Karl Marx,Max Stirner,Nick Land,Julius Evola"],
-  ["Polish People's Republic","Bolesław Bierut,Mieczysław Moczar"],
-  ["Post-structuralist Currents","Félix Guattari,Gilles Deleuze,Michel Foucault,Nick Land"],
-  ["Third Position","Adolf Hitler,Benito Mussolini,Charles Maurras,Engelbert Dollfuss,Ernst Niekisch,Filippo Tommaso Marinetti,Franco Freda,Gabriele D'Annunzio,Gregor Strasser,Heinrich Himmler,Joseph Goebbels,Karl Otto Paetel,Muammar Gaddafi,Otto Strasser,Ramiro Ledesma Ramos"],
-  ["Western & Critical Marxism","Angela Davis,Antonio Negri,David Graeber,Guy Debord,Herbert Marcuse,Jean-Paul Sartre,Louis Althusser,Mario Tronti,Michael Heinrich,Noam Chomsky,Simone Weil,Slavoj Žižek,Silvia Federici,Theodor Adorno,Wilhelm Reich"]
-].map(([group,names])=>({
-  group,
-  names:names.split(",")
-}));
+["Classical Marxism","Karl Marx,Georges Sorel,Friedrich Engels,Rosa Luxemburg,Karl Kautsky,György Lukács,Antonio Gramsci,Otto Bauer"],
+["Marxism-Leninism & Revolution","Vladimir Lenin,Leon Trotsky,Joseph Stalin,Georgi Dimitrov,Mao Zedong,Enver Hoxha,Che Guevara,Josip Broz Tito,Ho Chi Minh,Ernest Mandel,Edvard Kardelj"],
+["Left Communism","Amadeo Bordiga,Anton Pannekoek,Herman Gorter,Otto Rühle,Paul Mattick"],
+["Western & Critical Marxism","Herbert Marcuse,Theodor Adorno,Wilhelm Reich,Guy Debord,Louis Althusser,Michael Heinrich,Antonio Negri,Mario Tronti"],
+["Post-structuralist Currents","Gilles Deleuze,Félix Guattari,Michel Foucault, Nick Land"],
+["Anarchism and Egoism","Max Stirner,Peter Kropotkin,Errico Malatesta,Emma Goldman,Renzo Novatore,Mikhail Bakunin,Pierre-Joseph Proudhon,Murray Bookchin,Nestor Makhno,John Zerzan,Rudolf Rocker,For Ourselves"],
+["Communization Theory","Gilles Dauvé,Bruno Astarian,Théorie Communiste"],
+["Democratic Socialism","Eduard Bernstein,Ferdinand Lassalle,Jean Jaurès,Michael Harrington,Enrico Berlinguer,Santiago Carrillo"],
+["Early & Reformist Socialism","Robert Owen,Charles Fourier,Sidney Webb,G. D. H. Cole"],
+["Anti-colonial & Regional Socialism","Frantz Fanon,Kwame Nkrumah,Julius Nyerere,Michel Aflaq,Muammar Gaddafi,Abdullah Öcalan"],
+["Third Position","Benito Mussolini,Ernst Niekisch,Gregor Strasser,Otto Strasser,Muammar Gaddafi,Charles Maurras,Gabriele D'Annunzio,Filippo Tommaso Marinetti,Franco Freda,Karl Otto Paetel,Ramiro Ledesma Ramos,Engelbert Dollfuss,Adolf Hitler,Joseph Goebbels,Heinrich Himmler"],
+["Polish People's Republic","Bolesław Bierut,Mieczysław Moczar"],
+["Philosophers","Julius Evola,Georg Wilhelm Friedrich Hegel,Max Stirner,Karl Marx,Gilles Deleuze,Félix Guattari,Nick Land"],
+["Leaders","Adolf Hitler,Benito Mussolini,Joseph Stalin,Vladimir Lenin,Mao Zedong,Enver Hoxha,Che Guevara,Josip Broz Tito,Ho Chi Minh,Nestor Makhno,Gabriele D'Annunzio,Bolesław Bierut,Mieczysław Moczar,Muammar Gaddafi,Pol Pot"]
 ].map(g=>({group:g[0],names:g[1].split(",")}));
 window.QUESTIONS=[
 {a:"authority",d:1,t:"A revolutionary state needs strong central power to defend itself from counter-revolution."},
@@ -726,6 +709,11 @@ tb.id="theme";tb.className="ghost";document.querySelector(".nav").appendChild(tb
 const setTheme=t=>{root.dataset.theme=t;LS.set("theme",t);tb.textContent=t==="dark"?"☀ Light":"☾ Dark"};
 tb.onclick=()=>setTheme(root.dataset.theme==="dark"?"light":"dark");
 setTheme(LS.get("theme",matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+
+// posad
+const POS={name:"Posadism",desc:"Trotskyist current of J. Posadas holding that nuclear war would spark world revolution and that advanced extraterrestrial civilisations are socialist.",labels:["Revolutionary","Trotskyist","Futurist"],cat:"M",vec:[1,2,2,2,-2,2,-1,-2,0,1],thinkers:["J. Posadas"],hidden:false};
+IDS.push(POS);PUBLIC.push(POS);
+THINKERS.push({group:"More figures",names:["J. Posadas","Fidel Castro","Salvador Allende","Thomas Sankara","Hugo Chávez","Patrice Lumumba","Kim Il Sung","Deng Xiaoping","Karl Liebknecht","Clara Zetkin","Nikolai Bukharin","Voltairine de Cleyre","Louise Michel","Paul Lafargue","William Morris","Karl Polanyi","Jean-Paul Sartre","Simone Weil","Nelson Mandela","Bernie Sanders","Jeremy Corbyn","Slavoj Žižek","David Graeber","Yanis Varoufakis","Thomas Piketty","Noam Chomsky","Angela Davis","Silvia Federici"]});
 
 // people profiles: -10..10 (x10 = -100..100), my estimates 
 // order: economy, authority, technology, morality, nation, ecology, justice, change
