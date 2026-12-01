@@ -715,11 +715,6 @@ const setTheme=t=>{root.dataset.theme=t;LS.set("theme",t);tb.textContent=t==="da
 tb.onclick=()=>setTheme(root.dataset.theme==="dark"?"light":"dark");
 setTheme(LS.get("theme",matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
 
-// posad
-const POS={name:"Posadism",desc:"Trotskyist current of J. Posadas holding that nuclear war would spark world revolution and that advanced extraterrestrial civilisations are socialist.",labels:["Revolutionary","Trotskyist","Futurist"],cat:"M",vec:[1,2,2,2,-2,2,-1,-2,0,1],thinkers:["J. Posadas"],hidden:false};
-IDS.push(POS);PUBLIC.push(POS);
-THINKERS.push({group:"More figures",names:["J. Posadas","Fidel Castro","Salvador Allende","Thomas Sankara","Hugo Chávez","Patrice Lumumba","Kim Il Sung","Deng Xiaoping","Karl Liebknecht","Clara Zetkin","Nikolai Bukharin","Voltairine de Cleyre","Louise Michel","Paul Lafargue","William Morris","Karl Polanyi","Jean-Paul Sartre","Simone Weil","Nelson Mandela","Bernie Sanders","Jeremy Corbyn","Slavoj Žižek","David Graeber","Yanis Varoufakis","Thomas Piketty","Noam Chomsky","Angela Davis","Silvia Federici"]});
-
 // people profiles: -10..10 (x10 = -100..100), my estimates 
 // order: economy, authority, technology, morality, nation, ecology, justice, change
 const PAX=[["Economy","Free market","Planned / gift economy"],["Authority","Libertarian","Authoritarian"],["Technology","Tech-skeptic","Accelerationist"],["Morality","Progressive","Traditionalist"],["Nation","Globalist","Nationalist"],["Ecology","Growth first","Ecology first"],["Justice","Punitive","Restorative"],["Change","Gradual reform","Radical overhaul"]];
