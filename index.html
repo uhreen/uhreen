@@ -89,6 +89,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .av img{width:100%;height:100%;object-fit:cover;filter:grayscale(.85) sepia(.15) contrast(1.05)}
 .av.big{width:130px;height:162px;font-size:2.4rem;margin:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.econ{font-style:italic;color:var(--muted);margin:14px 0 0}
 
 </style></head><body>
 <main class="wrap">
@@ -96,13 +97,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 <nav class="nav"><a href="#ideologies" data-r="ideologies">Ideologies</a><a href="#thinkers" data-r="thinkers">Thinkers</a><a class="cta" href="#test">Take the test</a></nav></header>
 <section id="screen-home" class="screen">
 <p class="eyebrow">A political self-assessment</p><h1>Where do you stand on <em>the left?</em></h1>
-<p class="lead">A test along eight axes that places you among more than sixty ideologies, from council communism to egoist anarchism, and introduces the thinkers behind them.</p>
+<p class="lead">A test along ten axes that places you among more than sixty ideologies, from council communism to egoist anarchism, and introduces the thinkers behind them.</p>
 <div class="actions"><button data-go="test">Start the test</button></div>
 <div class="duo"><div class="panel" data-go="ideologies"><h3>Ideologies</h3><p>An encyclopedia of left-wing currents and their labels.</p></div><div class="panel" data-go="thinkers"><h3>Thinkers</h3><p>Theorists and revolutionaries, grouped by tradition.</p></div></div>
 </section>
 <section id="screen-test" class="screen"><p class="eyebrow">Select a length</p><h1>Choose your test</h1><p class="lead">More questions give a more accurate placement.</p><div class="modes" id="modes"></div></section>
 <section id="screen-quiz" class="screen"><div class="topbar"><button class="ghost" id="back">← Back</button><span id="counter"></span></div><div class="progress"><div id="bar"></div></div><p class="axis-tag" id="axis-tag"></p><h2 id="question"></h2><div class="answers" id="answers"></div><p class="hint">You can also press 1 to 5 on the keyboard.</p></section>
-<section id="screen-result" class="screen"><p class="eyebrow">Your closest match</p><div class="match" id="match"></div><h1 id="headline"></h1><p class="lead" id="summary"></p><div class="chips" id="rchips"></div><div class="hero" id="hero"></div>
+<section id="screen-result" class="screen"><p class="eyebrow">Your closest match</p><div class="match" id="match"></div><h1 id="headline"></h1><p class="lead" id="summary"></p><div class="chips" id="rchips"></div><p class="econ" id="econ"></p><div class="hero" id="hero"></div>
 <div class="result-grid"><div class="panel"><svg id="radar" viewBox="0 0 320 320"></svg></div><div id="bars" class="panel"></div></div>
 <div class="runners" id="runners"></div>
 <div class="actions"><button id="copy">Copy result</button><button class="ghost" id="restart">Take another test</button></div>
@@ -120,73 +121,75 @@ window.AXES=[
 {id:"orientation",name:"Orientation",left:"Internationalist",right:"Nationalist"},
 {id:"technology",name:"Technology",left:"Primitivist",right:"Accelerationist"},
 {id:"morality",name:"Morality",left:"Progressive",right:"Traditionalist"},
-{id:"individual",name:"Individual",left:"Collectivist",right:"Egoist"}];
+{id:"individual",name:"Individual",left:"Collectivist",right:"Egoist"},
+{id:"gift",name:"Gift economy",left:"Money & trade",right:"Gift economy"},
+{id:"state",name:"State",left:"Withers away",right:"Lasting state"}];
 window.CATS={M:"Marxist & communist",A:"Anarchist",S:"Socialist",H:"Heterodox & post-left",T:"Third position"};
 // name|description|labels|category|vector(auth,strat,econ,org,orient,tech,moral,indiv: -2..2)|thinkers
-window.IDEOLOGIES=`Trotskyism|Permanent revolution and international proletarian revolution.|Revolutionary, Marxist|M|1,2,1,2,-2,1,-1,-1|Leon Trotsky;Ernest Mandel
-Luxemburgism|Mass strikes, workers' democracy and internationalist socialism.|Libertarian, Revolutionary|M|-1,2,1,-1,-2,0,-1,-1|Rosa Luxemburg
-Maoism|Marxism-Leninism emphasizing peasant revolution and protracted people's war.|Revolutionary, Authoritarian|M|2,2,2,2,0,0,0,-2|Mao Zedong
-Guevarism|Revolutionary foco theory and internationalist armed struggle.|Revolutionary|M|1,2,1,1,-2,0,0,-1|Che Guevara
-Titoism|Yugoslav socialism emphasizing workers' self-management and non-alignment.|Authoritarian, Decentralist|M|1,0,-1,-2,0,1,0,-1|Josip Broz Tito
-Eurocommunism|Parliamentary democracy combined with independent communist politics.|Democratic, Reformist|M|-1,-2,0,0,-1,1,-1,-1|Enrico Berlinguer
-Orthodox Marxism|Classical Marxist theory emphasizing historical materialism and class struggle.|Marxist|M|0,1,1,1,-2,1,-1,-2|Karl Kautsky;Friedrich Engels
-Western Marxism|Philosophical Marxism emphasizing culture, ideology and social consciousness.|Marxist|M|-1,0,0,0,-1,0,-1,-1|György Lukács;Antonio Gramsci
-Austromarxism|Democratic socialist theory combining Marxism and national autonomy.|Democratic|M|-1,-1,0,0,0,1,-1,-1|Otto Bauer
-De Leonism|Revolutionary socialism emphasizing industrial unions and workers' political organization.|Revolutionary|M|0,1,1,1,-1,1,0,-1|Daniel De Leon
-Bordigism|Anti-democratic, anti-parliamentary Marxism emphasizing revolutionary party continuity.|Authoritarian, Left communist|M|2,2,2,2,-2,1,0,-2|Amadeo Bordiga
-Operaismo|Italian workerism emphasizing workers' struggles against capitalist organization.|Libertarian, Marxist|M|-2,1,-1,-2,-1,1,-1,-1|Mario Tronti;Raniero Panzieri
-Autonomism|Autonomous social movements and resistance beyond traditional party structures.|Libertarian, Post-left|M|-2,1,-1,-2,-1,1,-2,0|Antonio Negri
-Third-Worldism|Anti-imperialist revolutionary politics centered on the Global South.|Revolutionary, Anti-imperialist|M|1,2,1,1,0,0,0,-2|Frantz Fanon
-Marxism-Leninism|Vanguard party leads revolution and builds a planned economy.|Revolutionary, Party-based|M|2,2,2,2,-1,1,0,-2|Vladimir Lenin;Georgi Dimitrov
-Stalinism|Centralized one-party rule, socialism in one country, forced industrialization.|Authoritarian, Central planning|M|2,1,2,2,1,1,1,-2|Joseph Stalin
-Hoxhaism|Anti-revisionist Marxism-Leninism rejecting both Soviet and Chinese lines.|Authoritarian, Revolutionary|M|2,2,2,2,0,0,1,-2|Enver Hoxha
-Council Communism|Workers' councils, not parties or states, run society.|Libertarian, Left communist|M|-2,2,0,-2,-2,0,-1,-1|Anton Pannekoek;Herman Gorter
-Communization Theory|Communism as immediate abolition of value, money and wage labor.|Post-left, Revolutionary|M|-1,2,-1,-2,-2,0,-2,-1|Gilles Dauvé;Bruno Astarian
-Democratic Socialism|Socialist transformation achieved through democratic politics.|Democratic, Reformist|S|-1,-2,0,0,-1,1,-1,-1|Eduard Bernstein
-Social Democracy|Regulated capitalism with strong welfare state and unions.|Reformist, Democratic|S|-1,-2,-1,0,-1,1,-1,0|Jean Jaurès;Michael Harrington
-Anarcho-Syndicalism|Workers' unions, direct action and stateless economic organization.|Libertarian|A|-2,2,-1,-2,-2,1,-1,-1|Rudolf Rocker
-Mutualism|Voluntary exchange, mutual credit and cooperative property relations.|Libertarian|A|-2,-1,-2,-2,-1,0,0,0|Pierre-Joseph Proudhon
-Collectivist Anarchism|Collective ownership of production with decentralized worker control.|Libertarian|A|-2,2,-1,-2,-2,1,-1,-2|Mikhail Bakunin
-Anarcho-Communism|Stateless, moneyless society based on free distribution and mutual aid.|Libertarian, Revolutionary|A|-2,2,-1,-2,-2,1,-1,-1|Peter Kropotkin;Errico Malatesta
-Individualist Anarchism|Individual sovereignty and opposition to coercive institutional authority.|Libertarian|A|-2,0,-2,-2,-1,0,0,2|Lysander Spooner
-Egoist Anarchism|Radical individual uniqueness against all fixed ideals and authorities.|Libertarian, Egoist|A|-2,1,-2,-2,-2,0,-2,2|Max Stirner;Renzo Novatore
-Platformism|Anarchist organization emphasizing theoretical and tactical unity.|Libertarian|A|-2,2,-1,-1,-2,1,-1,-1|Nestor Makhno
-Insurrectionary Anarchism|Informal organization, insurrection and rejection of institutional politics.|Libertarian, Post-left|A|-2,2,-2,-2,-2,0,-1,1|Alfredo Bonanno
-Anarchist Communalism|Communal ownership and decentralized voluntary social organization.|Libertarian|A|-2,1,-1,-2,-1,-1,-1,-1|Élisée Reclus
-Social Ecology|Ecological liberation through decentralized, democratic communities.|Libertarian|A|-2,0,-1,-2,-2,-1,-1,-1|Murray Bookchin
-Communalism (Bookchin)|Direct democracy through confederated municipal assemblies.|Libertarian|A|-1,0,-1,-2,-2,-1,-2,-1|Murray Bookchin
-Anarcho-Primitivism|Critique of civilization, industrialization and technological domination.|Post-left|A|-2,2,-2,-2,-1,-2,0,0|John Zerzan
-Post-Anarchism|Anarchist politics reinterpreted through post-structuralist philosophy.|Post-left|A|-2,1,-2,-2,-1,0,-2,1|Saul Newman;Gilles Deleuze
-Anarcha-Feminism|Anarchism opposing patriarchy and institutional gender domination.|Libertarian|A|-2,2,-1,-2,-2,0,-2,-1|Emma Goldman
-Utopian Socialism|Cooperative societies envisioned through alternative social arrangements.|Reformist|S|-1,-2,0,-1,-1,0,0,-1|Robert Owen;Charles Fourier
-Fabian Socialism|Gradual socialist transformation through democratic institutional reform.|Reformist|S|0,-2,1,0,0,1,0,-1|Sidney Webb
-Guild Socialism|Industrial self-government through democratic workers' guilds.|Libertarian|S|-1,-1,0,-2,-1,0,1,-1|G. D. H. Cole
-Market Socialism|Social ownership combined with market-based economic coordination.|Democratic|S|-1,-1,-2,-1,-1,1,-1,0|Oskar Lange
-Eco-Socialism|Socialist transformation addressing ecological and environmental crises.|Revolutionary, Ecological|S|-1,1,0,-1,-2,-1,-1,-1|André Gorz
-Revolutionary Syndicalism|Revolutionary transformation through autonomous labor unions.|Libertarian|S|-1,2,-1,-2,-1,1,0,-1|Georges Sorel
-Religious Socialism|Socialist economic principles grounded in religious ethical traditions.|Varied|S|-1,-1,0,0,0,0,1,-1|Paul Tillich
-Christian Socialism|Christian ethics combined with socialist economic and social principles.|Reformist|S|0,-2,0,0,0,0,2,-1|F. D. Maurice
-African Socialism|African political traditions adapted to communal socialist development.|Varied|S|0,0,1,0,1,0,1,-1|Julius Nyerere;Kwame Nkrumah
-Arab Socialism|Arab nationalism combined with socialist economic policies.|Nationalist, Varied|S|1,1,1,1,2,1,1,-1|Michel Aflaq
-Feminist Socialism|Analysis of capitalism and patriarchy as interconnected systems.|Revolutionary|S|-1,1,0,-1,-2,0,-2,-1|Alexandra Kollontai
-Libertarian Socialism|Social ownership without centralized authoritarian state structures.|Libertarian|S|-2,1,-1,-2,-2,0,-1,-1|Noam Chomsky
-Democratic Confederalism|Decentralized democracy, ecology and communal self-administration.|Libertarian|S|-2,0,-1,-2,-2,-1,-2,-1|Abdullah Öcalan
-Degrowth Communism|Communism emphasizing ecological limits and reduced material production.|Libertarian|S|-1,1,0,-1,-2,-2,-1,-1|Kohei Saito
-Situationism|Revolutionary critique of spectacle, consumerism and everyday alienation.|Post-left|H|-2,2,-2,-2,-2,0,-2,1|Guy Debord
-Post-Left Anarchy|Critique of traditional leftist organization and ideological rigidity.|Post-left|H|-2,1,-2,-2,-2,-1,-2,2|Bob Black
-Nihilist Communism|Radical rejection of capitalist social relations and political institutions.|Post-left|H|-1,2,-1,-2,-2,0,-2,0|Théorie Communiste
-Abolitionist Communism|Abolition of prisons, policing, class and capitalist institutions.|Libertarian|H|-2,2,-1,-2,-2,0,-2,-1|Angela Davis
-Insurrectionary Communism|Communism pursued through autonomous revolutionary insurrection.|Post-left|H|-2,2,-1,-2,-2,0,-2,0|Gilles Dauvé
-Left Accelerationism|Radical transformation through technological and economic development.|Revolutionary|H|0,1,1,0,-2,2,-2,0|Nick Srnicek
-Feminist Communization|Communization theory examining gender and capitalist social reproduction.|Post-left|H|-1,2,-1,-2,-2,0,-2,-1|Silvia Federici
-Open Marxism|Marxist analysis emphasizing social struggle and historically contingent relations.|Marxist|H|-2,1,-1,-2,-2,0,-2,-1|John Holloway
-Autonomist Marxism|Marxism centered on autonomous working-class activity and resistance.|Libertarian|H|-2,1,-1,-2,-2,1,-2,-1|Antonio Negri
-Freudo-Marxism|Marxist critique combined with psychoanalytic theories of repression.|Marxist|H|-1,1,0,-1,-2,0,-2,0|Wilhelm Reich;Herbert Marcuse
-National Bolshevism|Fuses communist economics with intense nationalism; marginal historic current.|Third position, Nationalist|T|2,2,2,2,2,1,1,-1|Ernst Niekisch;Karl Otto Paetel
-Strasserism|Anti-capitalist, nationalist faction within early German National Socialism.|Third position, Nationalist|T|2,1,1,1,2,0,2,-1|Gregor Strasser;Otto Strasser
-Nazi-Maoism|Third-position fusion of radical nationalism and Maoist ideas.|Third position, Syncretic|T|2,2,2,2,2,0,2,-1|Franco Freda
-National-Syndicalism|Spanish fusion of nationalism, syndicalism and one-party state.|Third position, Nationalist|T|2,2,1,1,2,1,2,-1|Ramiro Ledesma Ramos
-Khmer Rouge Maoism|Radical agrarian Maoist variant that governed Cambodia, 1975 to 1979.|Revolutionary, Authoritarian|T|2,2,2,2,1,-1,1,-2|Pol Pot;Nuon Chea`.split("\n").map(l=>{const p=l.split("|");return{name:p[0],desc:p[1],labels:p[2].split(", "),cat:p[3],vec:p[4].split(",").map(Number),thinkers:p[5].split(";")}});
+window.IDEOLOGIES=`Trotskyism|Permanent revolution and international proletarian revolution.|Revolutionary, Marxist|M|1,2,1,2,-2,1,-1,-1,-1,1|Leon Trotsky;Ernest Mandel
+Luxemburgism|Mass strikes, workers' democracy and internationalist socialism.|Libertarian, Revolutionary|M|-1,2,1,-1,-2,0,-1,-1,0,0|Rosa Luxemburg
+Maoism|Marxism-Leninism emphasizing peasant revolution and protracted people's war.|Revolutionary, Authoritarian|M|2,2,2,2,0,0,0,-2,-1,2|Mao Zedong
+Guevarism|Revolutionary foco theory and internationalist armed struggle.|Revolutionary|M|1,2,1,1,-2,0,0,-1,-1,1|Che Guevara
+Titoism|Yugoslav socialism emphasizing workers' self-management and non-alignment.|Authoritarian, Decentralist|M|1,0,-1,-2,0,1,0,-1,-1,1|Josip Broz Tito
+Eurocommunism|Parliamentary democracy combined with independent communist politics.|Democratic, Reformist|M|-1,-2,0,0,-1,1,-1,-1,-1,1|Enrico Berlinguer
+Orthodox Marxism|Classical Marxist theory emphasizing historical materialism and class struggle.|Marxist|M|0,1,1,1,-2,1,-1,-2,0,1|Karl Kautsky;Friedrich Engels
+Western Marxism|Philosophical Marxism emphasizing culture, ideology and social consciousness.|Marxist|M|-1,0,0,0,-1,0,-1,-1,0,0|György Lukács;Antonio Gramsci
+Austromarxism|Democratic socialist theory combining Marxism and national autonomy.|Democratic|M|-1,-1,0,0,0,1,-1,-1,-1,1|Otto Bauer
+De Leonism|Revolutionary socialism emphasizing industrial unions and workers' political organization.|Revolutionary|M|0,1,1,1,-1,1,0,-1,0,0|Daniel De Leon
+Bordigism|Anti-democratic, anti-parliamentary Marxism emphasizing revolutionary party continuity.|Authoritarian, Left communist|M|2,2,2,2,-2,1,0,-2,-1,2|Amadeo Bordiga
+Operaismo|Italian workerism emphasizing workers' struggles against capitalist organization.|Libertarian, Marxist|M|-2,1,-1,-2,-1,1,-1,-1,0,-1|Mario Tronti;Raniero Panzieri
+Autonomism|Autonomous social movements and resistance beyond traditional party structures.|Libertarian, Post-left|M|-2,1,-1,-2,-1,1,-2,0,0,-2|Antonio Negri
+Third-Worldism|Anti-imperialist revolutionary politics centered on the Global South.|Revolutionary, Anti-imperialist|M|1,2,1,1,0,0,0,-2,0,1|Frantz Fanon
+Marxism-Leninism|Vanguard party leads revolution and builds a planned economy.|Revolutionary, Party-based|M|2,2,2,2,-1,1,0,-2,-1,2|Vladimir Lenin;Georgi Dimitrov
+Stalinism|Centralized one-party rule, socialism in one country, forced industrialization.|Authoritarian, Central planning|M|2,1,2,2,1,1,1,-2,-1,2|Joseph Stalin
+Hoxhaism|Anti-revisionist Marxism-Leninism rejecting both Soviet and Chinese lines.|Authoritarian, Revolutionary|M|2,2,2,2,0,0,1,-2,-1,2|Enver Hoxha
+Council Communism|Workers' councils, not parties or states, run society.|Libertarian, Left communist|M|-2,2,0,-2,-2,0,-1,-1,1,-1|Anton Pannekoek;Herman Gorter
+Communization Theory|Communism as immediate abolition of value, money and wage labor.|Post-left, Revolutionary|M|-1,2,-1,-2,-2,0,-2,-1,2,-1|Gilles Dauvé;Bruno Astarian
+Democratic Socialism|Socialist transformation achieved through democratic politics.|Democratic, Reformist|S|-1,-2,0,0,-1,1,-1,-1,-1,1|Eduard Bernstein
+Social Democracy|Regulated capitalism with strong welfare state and unions.|Reformist, Democratic|S|-1,-2,-1,0,-1,1,-1,0,-2,1|Jean Jaurès;Michael Harrington
+Anarcho-Syndicalism|Workers' unions, direct action and stateless economic organization.|Libertarian|A|-2,2,-1,-2,-2,1,-1,-1,0,-2|Rudolf Rocker
+Mutualism|Voluntary exchange, mutual credit and cooperative property relations.|Libertarian|A|-2,-1,-2,-2,-1,0,0,0,-2,-2|Pierre-Joseph Proudhon
+Collectivist Anarchism|Collective ownership of production with decentralized worker control.|Libertarian|A|-2,2,-1,-2,-2,1,-1,-2,0,-2|Mikhail Bakunin
+Anarcho-Communism|Stateless, moneyless society based on free distribution and mutual aid.|Libertarian, Revolutionary|A|-2,2,-1,-2,-2,1,-1,-1,2,-2|Peter Kropotkin;Errico Malatesta
+Individualist Anarchism|Individual sovereignty and opposition to coercive institutional authority.|Libertarian|A|-2,0,-2,-2,-1,0,0,2,-2,-2|Lysander Spooner
+Egoist Anarchism|Radical individual uniqueness against all fixed ideals and authorities.|Libertarian, Egoist|A|-2,1,-2,-2,-2,0,-2,2,0,-2|Max Stirner;Renzo Novatore
+Platformism|Anarchist organization emphasizing theoretical and tactical unity.|Libertarian|A|-2,2,-1,-1,-2,1,-1,-1,0,-2|Nestor Makhno
+Insurrectionary Anarchism|Informal organization, insurrection and rejection of institutional politics.|Libertarian, Post-left|A|-2,2,-2,-2,-2,0,-1,1,1,-2|Alfredo Bonanno
+Anarchist Communalism|Communal ownership and decentralized voluntary social organization.|Libertarian|A|-2,1,-1,-2,-1,-1,-1,-1,2,-2|Élisée Reclus
+Social Ecology|Ecological liberation through decentralized, democratic communities.|Libertarian|A|-2,0,-1,-2,-2,-1,-1,-1,1,-2|Murray Bookchin
+Communalism (Bookchin)|Direct democracy through confederated municipal assemblies.|Libertarian|A|-1,0,-1,-2,-2,-1,-2,-1,1,-1|Murray Bookchin
+Anarcho-Primitivism|Critique of civilization, industrialization and technological domination.|Post-left|A|-2,2,-2,-2,-1,-2,0,0,2,-2|John Zerzan
+Post-Anarchism|Anarchist politics reinterpreted through post-structuralist philosophy.|Post-left|A|-2,1,-2,-2,-1,0,-2,1,0,-2|Saul Newman;Gilles Deleuze
+Anarcha-Feminism|Anarchism opposing patriarchy and institutional gender domination.|Libertarian|A|-2,2,-1,-2,-2,0,-2,-1,0,-2|Emma Goldman
+Utopian Socialism|Cooperative societies envisioned through alternative social arrangements.|Reformist|S|-1,-2,0,-1,-1,0,0,-1,1,-1|Robert Owen;Charles Fourier
+Fabian Socialism|Gradual socialist transformation through democratic institutional reform.|Reformist|S|0,-2,1,0,0,1,0,-1,-1,1|Sidney Webb
+Guild Socialism|Industrial self-government through democratic workers' guilds.|Libertarian|S|-1,-1,0,-2,-1,0,1,-1,0,0|G. D. H. Cole
+Market Socialism|Social ownership combined with market-based economic coordination.|Democratic|S|-1,-1,-2,-1,-1,1,-1,0,-2,1|Oskar Lange
+Eco-Socialism|Socialist transformation addressing ecological and environmental crises.|Revolutionary, Ecological|S|-1,1,0,-1,-2,-1,-1,-1,0,0|André Gorz
+Revolutionary Syndicalism|Revolutionary transformation through autonomous labor unions.|Libertarian|S|-1,2,-1,-2,-1,1,0,-1,0,-1|Georges Sorel
+Religious Socialism|Socialist economic principles grounded in religious ethical traditions.|Varied|S|-1,-1,0,0,0,0,1,-1,0,0|Paul Tillich
+Christian Socialism|Christian ethics combined with socialist economic and social principles.|Reformist|S|0,-2,0,0,0,0,2,-1,-1,1|F. D. Maurice
+African Socialism|African political traditions adapted to communal socialist development.|Varied|S|0,0,1,0,1,0,1,-1,-1,0|Julius Nyerere;Kwame Nkrumah
+Arab Socialism|Arab nationalism combined with socialist economic policies.|Nationalist, Varied|S|1,1,1,1,2,1,1,-1,-1,1|Michel Aflaq
+Feminist Socialism|Analysis of capitalism and patriarchy as interconnected systems.|Revolutionary|S|-1,1,0,-1,-2,0,-2,-1,0,0|Alexandra Kollontai
+Libertarian Socialism|Social ownership without centralized authoritarian state structures.|Libertarian|S|-2,1,-1,-2,-2,0,-1,-1,0,-1|Noam Chomsky
+Democratic Confederalism|Decentralized democracy, ecology and communal self-administration.|Libertarian|S|-2,0,-1,-2,-2,-1,-2,-1,0,-1|Abdullah Öcalan
+Degrowth Communism|Communism emphasizing ecological limits and reduced material production.|Libertarian|S|-1,1,0,-1,-2,-2,-1,-1,1,0|Kohei Saito
+Situationism|Revolutionary critique of spectacle, consumerism and everyday alienation.|Post-left|H|-2,2,-2,-2,-2,0,-2,1,1,-2|Guy Debord
+Post-Left Anarchy|Critique of traditional leftist organization and ideological rigidity.|Post-left|H|-2,1,-2,-2,-2,-1,-2,2,1,-2|Bob Black
+Nihilist Communism|Radical rejection of capitalist social relations and political institutions.|Post-left|H|-1,2,-1,-2,-2,0,-2,0,2,-1|Théorie Communiste
+Abolitionist Communism|Abolition of prisons, policing, class and capitalist institutions.|Libertarian|H|-2,2,-1,-2,-2,0,-2,-1,1,-2|Angela Davis
+Insurrectionary Communism|Communism pursued through autonomous revolutionary insurrection.|Post-left|H|-2,2,-1,-2,-2,0,-2,0,2,-2|Gilles Dauvé
+Left Accelerationism|Radical transformation through technological and economic development.|Revolutionary|H|0,1,1,0,-2,2,-2,0,1,0|Nick Srnicek
+Feminist Communization|Communization theory examining gender and capitalist social reproduction.|Post-left|H|-1,2,-1,-2,-2,0,-2,-1,2,-1|Silvia Federici
+Open Marxism|Marxist analysis emphasizing social struggle and historically contingent relations.|Marxist|H|-2,1,-1,-2,-2,0,-2,-1,0,-2|John Holloway
+Autonomist Marxism|Marxism centered on autonomous working-class activity and resistance.|Libertarian|H|-2,1,-1,-2,-2,1,-2,-1,0,-2|Antonio Negri
+Freudo-Marxism|Marxist critique combined with psychoanalytic theories of repression.|Marxist|H|-1,1,0,-1,-2,0,-2,0,0,-1|Wilhelm Reich;Herbert Marcuse
+National Bolshevism|Fuses communist economics with intense nationalism; marginal historic current.|Third position, Nationalist|T|2,2,2,2,2,1,1,-1,-1,2|Ernst Niekisch;Karl Otto Paetel
+Strasserism|Anti-capitalist, nationalist faction within early German National Socialism.|Third position, Nationalist|T|2,1,1,1,2,0,2,-1,-1,2|Gregor Strasser;Otto Strasser
+Nazi-Maoism|Third-position fusion of radical nationalism and Maoist ideas.|Third position, Syncretic|T|2,2,2,2,2,0,2,-1,-1,2|Franco Freda
+National-Syndicalism|Spanish fusion of nationalism, syndicalism and one-party state.|Third position, Nationalist|T|2,2,1,1,2,1,2,-1,-1,2|Ramiro Ledesma Ramos
+Khmer Rouge Maoism|Radical agrarian Maoist variant that governed Cambodia, 1975 to 1979.|Revolutionary, Authoritarian|T|2,2,2,2,1,-1,1,-2,0,2|Pol Pot;Nuon Chea`.split("\n").map(l=>{const p=l.split("|");return{name:p[0],desc:p[1],labels:p[2].split(", "),cat:p[3],vec:p[4].split(",").map(Number),thinkers:p[5].split(";")}});
 window.THINKERS=[
 ["Classical Marxism","Karl Marx,Friedrich Engels,Rosa Luxemburg,Karl Kautsky,György Lukács,Antonio Gramsci,Otto Bauer"],
 ["Marxism-Leninism & Revolution","Vladimir Lenin,Leon Trotsky,Joseph Stalin,Georgi Dimitrov,Mao Zedong,Enver Hoxha,Che Guevara,Josip Broz Tito,Ho Chi Minh,Ernest Mandel"],
@@ -264,7 +267,13 @@ window.QUESTIONS=[
 {a:"individual",d:-1,t:"Real freedom is only possible through collective struggle."},
 {a:"individual",d:-1,t:"People's interests are shaped mostly by the class they belong to."},
 {a:"individual",d:1,t:"Personal autonomy matters more than solidarity with any group."},
-{a:"individual",d:-1,t:"Sacrificing for the collective is a moral duty."}];
+{a:"individual",d:-1,t:"Sacrificing for the collective is a moral duty."},
+{a:"state",fin:1,d:1,tag:"Closing · State",t:"The state is a necessary institution that should be kept, not minimized."},
+{a:"state",fin:1,d:-1,tag:"Closing · State",t:"The state should wither away over time rather than remain permanently."},
+{a:"economy3",fin:1,tag:"Closing · Economy",t:"Which economic arrangement would you rather live under?",opts:[
+{k:"Market economy",e:-2,g:-2,t:"Market economy: prices, competition and exchange coordinate production."},
+{k:"Planned economy",e:2,g:-1,t:"Planned economy: production is organised in advance by society or the state."},
+{k:"Gift economy",e:0,g:2,t:"Gift economy: goods and labour are shared freely, without money, barter or accounting."}]}];
 
 </script>
 <script>
@@ -300,21 +309,22 @@ function buildThinkers(){built.t=1;const io=new IntersectionObserver(es=>es.forE
 
 // ---- test ----
 const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
-function pick(n){const p=AXES.map(a=>shuffle(BANK.filter(q=>q.a===a.id))),o=[];let k=0;while(o.length<n&&p.some(x=>x.length)){const x=p[k++%p.length];if(x.length)o.push(x.pop())}return shuffle(o)}
-$("modes").innerHTML=MODES.map((n,k)=>{const ok=BANK.length>=n;return `<button class="mode" data-n="${n}" ${ok?"":"disabled"}><div class="tag">No. ${k+1}</div><b>${n}</b><span>questions</span><small>${ok?"About "+Math.ceil(n*.12)+" minutes":"Add "+(n-BANK.length)+" more questions"}</small></button>`}).join("");
+const CORE=BANK.filter(q=>!q.fin),FIN=BANK.filter(q=>q.fin);
+function pick(n){const p=shuffle(AXES.map(a=>shuffle(CORE.filter(q=>q.a===a.id))).filter(x=>x.length)),o=[],t=n-FIN.length;let k=0;while(o.length<t&&p.some(x=>x.length)){const x=p[k++%p.length];if(x.length)o.push(x.pop())}return shuffle(o).concat(FIN)}
+$("modes").innerHTML=MODES.map((n,k)=>{const ok=CORE.length>=n-FIN.length;return `<button class="mode" data-n="${n}" ${ok?"":"disabled"}><div class="tag">No. ${k+1}</div><b>${n}</b><span>questions</span><small>${ok?"About "+Math.ceil(n*.12)+" minutes":"Add "+(n-BANK.length)+" more questions"}</small></button>`}).join("");
 $("modes").onclick=e=>{const b=e.target.closest(".mode");if(!b||b.disabled)return;quiz=pick(+b.dataset.n);ans=[];i=0;render();show("quiz")};
-$("answers").innerHTML=CH.map((c,k)=>`<button class="answer" data-v="${c[1]}"><kbd>${k+1}</kbd>${c[0]}</button>`).join("");
-function render(){const q=quiz[i];$("question").textContent=q.t;$("axis-tag").textContent=AXES.find(a=>a.id===q.a).name;$("counter").textContent=`${i+1} / ${quiz.length}`;$("bar").style.width=i/quiz.length*100+"%"}
+function render(){const q=quiz[i],ax=AXES.find(a=>a.id===q.a);$("question").textContent=q.t;$("axis-tag").textContent=q.tag||(ax&&ax.name)||"";$("counter").textContent=`${i+1} / ${quiz.length}`;$("bar").style.width=i/quiz.length*100+"%";
+ $("answers").innerHTML=(q.opts?q.opts.map((o,k)=>[o.t,k]):CH).map((c,k)=>`<button class="answer" data-v="${c[1]}"><kbd>${k+1}</kbd>${c[0]}</button>`).join("")}
 function answer(v){ans[i]=v;i++;i>=quiz.length?finish():render()}
 $("answers").onclick=e=>{const b=e.target.closest(".answer");if(b)answer(+b.dataset.v)};
 $("back").onclick=()=>{if(i>0){i--;ans.pop();render()}else location.hash="test",show("test")};
-document.addEventListener("keydown",e=>{if(!$("screen-quiz").classList.contains("active"))return;const k=parseInt(e.key,10);if(k>=1&&k<=5)answer(CH[k-1][1])});
-
-function score(){const s={},m={};AXES.forEach(a=>{s[a.id]=0;m[a.id]=0});quiz.forEach((q,k)=>{s[q.a]+=q.d*ans[k];m[q.a]+=2});return AXES.map(a=>({...a,v:m[a.id]?Math.round(s[a.id]/m[a.id]*100):0}))}
-function match(r){const u=r.map(a=>a.v/50);return IDS.map(x=>{const d=Math.sqrt(x.vec.reduce((t,v,k)=>t+(u[k]-v)**2,0));return{x,pct:Math.max(0,Math.round(100*(1-d/9)))}}).sort((a,b)=>b.pct-a.pct)}
+document.addEventListener("keydown",e=>{if(!$("screen-quiz").classList.contains("active"))return;const k=parseInt(e.key,10),q=quiz[i];if(q.opts){if(k>=1&&k<=q.opts.length)answer(k-1)}else if(k>=1&&k<=5)answer(CH[k-1][1])});
+function score(){const s={},m={};AXES.forEach(a=>{s[a.id]=0;m[a.id]=0});quiz.forEach((q,k)=>{if(q.opts){const o=q.opts[ans[k]];s.economy+=o.e;m.economy+=2;s.gift+=o.g;m.gift+=2}else{s[q.a]+=q.d*ans[k];m[q.a]+=2}});return AXES.map(a=>({...a,v:m[a.id]?Math.round(s[a.id]/m[a.id]*100):0}))}
+function match(r){const u=r.map(a=>a.v/50);return IDS.map(x=>{const d=Math.sqrt(x.vec.reduce((t,v,k)=>t+(u[k]-v)**2,0));return{x,pct:Math.max(0,Math.round(100*(1-d/10)))}}).sort((a,b)=>b.pct-a.pct)}
 function finish(){const r=score(),m=match(r),top=m[0];window._r=r;window._top=top;
  $("match").textContent=`${top.pct}% match`;$("headline").textContent=top.x.name;$("summary").textContent=top.x.desc;
  $("rchips").innerHTML=top.x.labels.map(l=>`<span class="chip">${l}</span>`).join("");
+ const ec=quiz.map((q,k)=>q.opts&&q.opts[ans[k]]).find(Boolean);$("econ").textContent=ec?"Your economic preference: "+ec.k:"";
  const h=$("hero");h.innerHTML="";top.x.thinkers.slice(0,3).forEach(n=>{const f=document.createElement("figure");f.appendChild(avatar(n,true));f.insertAdjacentHTML("beforeend",`<b>${n}</b>Associated thinker`);h.appendChild(f)});
  $("bars").innerHTML=r.map(a=>`<div class="axis-row"><div class="labels"><span class="${a.v<-14?"on":""}">${a.left}</span><span>${a.name}</span><span class="${a.v>14?"on":""}">${a.right}</span></div><div class="track"><div class="fill" data-v="${a.v}"></div><div class="dot" data-v="${a.v}"></div></div><div class="pct">${Math.abs(a.v)<15?"Centrist":Math.abs(a.v)+"% "+(a.v<0?a.left:a.right)}</div></div>`).join("");
  $("runners").innerHTML="<p class='eyebrow'>Also close to</p>"+m.slice(1,6).map(o=>`<div><span>${o.x.name}</span><span>${o.pct}%</span></div>`).join("");
