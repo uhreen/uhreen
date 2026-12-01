@@ -223,6 +223,7 @@ Left Accelerationism|Radical transformation through technological and economic d
 Feminist Communization|Communization theory examining gender and capitalist social reproduction.|Post-left|H|-1,2,-1,-2,-2,0,-2,-1,2,-1|Silvia Federici
 Open Marxism|Marxist analysis emphasizing social struggle and historically contingent relations.|Marxist|H|-2,1,-1,-2,-2,0,-2,-1,0,-2|John Holloway
 Autonomist Marxism|Marxism centered on autonomous working-class activity and resistance.|Libertarian|H|-2,1,-1,-2,-2,1,-2,-1,0,-2|Antonio Negri
+Socialism with Chinese characteristics|De facto capitalism with chinese material conditions.|Authoritarian, Market-oriented, State capitalist|M|2,1,-1,2,1,2,0,-1,-1,2|Deng Xiaoping;Xi Jinping
 Freudo-Marxism|Marxist critique combined with psychoanalytic theories of repression.|Marxist|H|-1,1,0,-1,-2,0,-2,0,0,-1|Wilhelm Reich;Herbert Marcuse
 National Bolshevism|Fuses communist economics with intense nationalism; marginal historic current.|Third position, Nationalist|T|2,2,2,2,2,1,1,-1,-1,2|Ernst Niekisch;Karl Otto Paetel
 Strasserism|Anti-capitalist, nationalist faction within early German National Socialism.|Third position, Nationalist|T|2,1,1,1,2,0,2,-1,-1,2|Gregor Strasser;Otto Strasser;Joseph Goebbels
@@ -292,7 +293,7 @@ window.THINKERS=[
 ["Corporate Liberalism & Technocracy","James Burnham,Thorstein Veblen,John Kenneth Galbraith,Alvin Toffler,Zbigniew Brzezinski,Daniel Bell"],
 ["Classical Conservatism & Traditionalism","Edmund Burke,Joseph de Maistre,Louis de Bonald,Juan Donoso Cortés,Joseph Schumpeter,Erik von Kuehnelt-Leddihn"],
 ["Philosophers","Julius Evola,Georg Wilhelm Friedrich Hegel,Max Stirner,Karl Marx,Gilles Deleuze,Félix Guattari,Nick Land,Jean-Paul Sartre,Simone Weil,Slavoj Žižek,Noam Chomsky,David Graeber,Karl Polanyi"],
-["Leaders","Adolf Hitler,Benito Mussolini,Joseph Stalin,Vladimir Lenin,Mao Zedong,Enver Hoxha,Che Guevara,Josip Broz Tito,Ho Chi Minh,Nestor Makhno,Gabriele D'Annunzio,Bolesław Bierut,Mieczysław Moczar,Muammar Gaddafi,Pol Pot,Fidel Castro,Salvador Allende,Thomas Sankara,Hugo Chávez,Patrice Lumumba,Kim Il Sung,Deng Xiaoping,Nelson Mandela"]
+["Leaders","Adolf Hitler,Benito Mussolini,Joseph Stalin,Vladimir Lenin,Mao Zedong,Enver Hoxha,Che Guevara,Josip Broz Tito,Ho Chi Minh,Nestor Makhno,Gabriele D'Annunzio,Bolesław Bierut,Mieczysław Moczar,Muammar Gaddafi,Pol Pot,Fidel Castro,Salvador Allende,Thomas Sankara,Hugo Chávez,Patrice Lumumba,Kim Il Sung,Deng Xiaoping,Xi Jinping,Nelson Mandela"]
 ].map(g=>({group:g[0],names:g[1].split(",")}));
 window.QUESTIONS=[
 {a:"authority",d:1,t:"A revolutionary state needs strong central power to defend itself from counter-revolution."},
@@ -893,8 +894,6 @@ setTheme(LS.get("theme",matchMedia("(prefers-color-scheme:dark)").matches?"dark"
 
 // posad
 const POS={name:"Posadism",desc:"Trotskyist current of J. Posadas holding that nuclear war would spark world revolution and that advanced extraterrestrial civilisations are socialist.",labels:["Revolutionary","Trotskyist","Futurist"],cat:"M",vec:[1,2,2,2,-2,2,-1,-2,0,1],thinkers:["J. Posadas"],hidden:false};
-IDS.push(POS);PUBLIC.push(POS);
-THINKERS.push({group:"More figures",names:["J. Posadas","Fidel Castro","Salvador Allende","Thomas Sankara","Hugo Chávez","Patrice Lumumba","Kim Il Sung","Deng Xiaoping","Karl Liebknecht","Clara Zetkin","Nikolai Bukharin","Voltairine de Cleyre","Louise Michel","Paul Lafargue","William Morris","Karl Polanyi","Jean-Paul Sartre","Simone Weil","Nelson Mandela","Bernie Sanders","Jeremy Corbyn","Slavoj Žižek","David Graeber","Yanis Varoufakis","Thomas Piketty","Noam Chomsky","Angela Davis","Silvia Federici"]});
 
 // people profiles: -10..10 (x10 = -100..100), my estimates 
 // order: economy, authority, technology, morality, nation, ecology, justice, change
@@ -923,6 +922,7 @@ Amadeo Bordiga|9,6,6,0,-8,0,-4,8
 Anton Pannekoek|7,-8,5,-5,-9,0,3,9
 Herman Gorter|7,-7,4,-4,-9,0,3,9
 Otto Rühle|7,-7,4,-5,-9,0,3,8
+Xi Jinping||7,8,7,9,8,3,7,-8
 Paul Mattick|7,-7,4,-5,-9,0,3,8
 Herbert Marcuse|6,-4,1,-8,-6,5,5,7
 Theodor Adorno|4,-3,-4,-3,-5,2,3,3
