@@ -118,33 +118,40 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .mclose{float:right;cursor:pointer;padding:5px 12px;font-size:.95rem}
 .mt{min-height:0;margin:6px 0 10px}
 .mpanel .tgroup:first-of-type{margin-top:26px}
+.soc{display:flex;gap:16px;align-items:flex-start}
+.flagbox{flex:none;width:58px}.flag{width:58px;height:40px;object-fit:cover;border:1px solid var(--rule);display:block;background:var(--paper)}
+.flag.ph{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:1.3rem}
+.tnote{display:block;font-size:.78rem;font-style:italic;color:var(--muted);line-height:1.2;margin-top:2px}
 
 </style></head><body>
 <main class="wrap">
 <header class="mast"><a class="brand" href="#home">Uhreen <span class="ver">(early version)</span></a>
-<nav class="nav"><a href="#ideologies" data-r="ideologies">Ideologies</a><a href="#thinkers" data-r="thinkers">Thinkers</a><a href="#custom" data-r="custom">Custom result</a><a class="cta" href="#test">Take the test</a></nav></header>
+<nav class="nav"><a href="#ideologies" data-r="ideologies">Ideologies</a><a href="#thinkers" data-r="thinkers">Thinkers</a><a href="#societies" data-r="societies">Societies</a><a href="#movements" data-r="movements">Movements</a><a href="#custom" data-r="custom">Custom result</a><a class="cta" href="#test">Take the test</a></nav></header>
 <section id="screen-home" class="screen">
 <p class="eyebrow">A political self-assessment</p><h1>Where do you stand on <em>the left?</em></h1>
 <p class="lead">A test along ten axes that places you among more than sixty ideologies, from council communism to egoist anarchism, and introduces the thinkers behind them.</p>
 <div class="actions"><button data-go="test">Start the test</button><button class="ghost" disabled title="Coming soon">Philosophy test · coming soon</button><a class="btnlink" href="https://github.com/uhreen/uhreen" target="_blank" rel="noopener">View on GitHub</a></div>
-<div class="duo"><div class="panel" data-go="ideologies"><h3>Ideologies</h3><p>An encyclopedia of left-wing currents and their labels.</p></div><div class="panel" data-go="thinkers"><h3>Thinkers</h3><p>Theorists and revolutionaries, grouped by tradition.</p></div></div>
+<div class="duo"><div class="panel" data-go="ideologies"><h3>Ideologies</h3><p>An encyclopedia of left-wing currents and their labels.</p></div><div class="panel" data-go="thinkers"><h3>Thinkers</h3><p>Theorists and revolutionaries, grouped by tradition.</p></div><div class="panel" data-go="societies"><h3>Societies</h3><p>Countries and communities, with flags.</p></div><div class="panel" data-go="movements"><h3>Movements</h3><p>Parties, unions, paramilitary and militant groups.</p></div></div>
 </section>
 <section id="screen-test" class="screen"><p class="eyebrow">Select a length</p><h1>Choose your test</h1><p class="lead">More questions give a more accurate placement.</p><div class="modes" id="modes"></div></section>
 <section id="screen-quiz" class="screen"><div class="topbar"><button class="ghost" id="back">← Back</button><span id="counter"></span></div><div class="progress"><div id="bar"></div></div><p class="axis-tag" id="axis-tag"></p><h2 id="question"></h2><div class="answers" id="answers"></div><p class="hint">You can also answer with the number keys.</p></section>
 <section id="screen-result" class="screen"><p class="eyebrow">Your closest match</p><div class="match" id="match"></div><h1 id="headline"></h1><p class="lead" id="summary"></p><div class="chips" id="rchips"></div><p class="econ" id="econ"></p><div class="hero" id="hero"></div>
 <div class="result-grid"><div class="panel"><svg id="radar" viewBox="0 0 320 320"></svg></div><div id="bars" class="panel"></div></div>
 <div class="panel society" id="society"></div>
+<div class="panel society" id="movement"></div>
 <div class="panel society" id="reading"></div>
 <div class="runners" id="runners"></div>
 <div class="actions"><button id="dl">Download result</button><button id="share" class="ghost">Share link</button><button id="copy" class="ghost">Copy text</button><button class="ghost" id="restart">Take another test</button></div>
-<p class="disc">Profiles are approximate and for educational purposes. Society profiles are rough historical simplifications. Inclusion of a figure, movement or country is not endorsement. Photos are loaded from Wikipedia.</p><p class="hint" id="note"></p></section>
+<p class="disc">Profiles are approximate and for educational purposes. Society and movement profiles are rough simplifications. Inclusion of a figure, movement or country is not endorsement. Photos are loaded from Wikipedia.</p><p class="hint" id="note"></p></section>
 <section id="screen-custom" class="screen"><p class="eyebrow">Set it yourself</p><h1>Custom result</h1><p class="lead">Place yourself on each axis, then confirm to see which ideology fits.</p><div class="panel" id="sliders"></div><div class="actions"><button id="confirm">Confirm</button><button class="ghost" id="reset">Reset</button></div></section>
 <section id="screen-ideologies" class="screen"><p class="eyebrow">Encyclopedia</p><h1>Ideologies</h1><input class="search" id="q" placeholder="Search ideologies or labels"><div class="filters" id="filters"></div><div class="cardgrid" id="igrid"></div></section>
+<section id="screen-societies" class="screen"><p class="eyebrow">Countries and communities</p><h1>Societies</h1><input class="search" id="sq" placeholder="Search societies"><div class="cardgrid" id="sgrid"></div><p class="disc">Flags load from flagcdn.com and Wikimedia Commons. Some historical states are shown without a flag.</p></section>
+<section id="screen-movements" class="screen"><p class="eyebrow">Parties, unions and armed groups</p><h1>Movements</h1><input class="search" id="mq" placeholder="Search movements"><div class="filters" id="mfilters"></div><div class="cardgrid" id="mgrid"></div><p class="disc">Entries describe organizations factually, with approximate ideological profiles. Inclusion is not endorsement.</p></section>
 <section id="screen-thinkers" class="screen"><p class="eyebrow">Directory</p><h1>Thinkers</h1><div id="tlist"></div></section>
 <footer class="foot"><span>uhreen (early version)</span><a href="https://github.com/uhreen/uhreen" target="_blank" rel="noopener">GitHub</a></footer>
 </main>
 <div class="modal" id="modal" hidden><div class="mpanel panel"><button class="ghost mclose" id="mclose">Close ✕</button><div id="mbody"></div></div></div>
-// ideologies 
+
 <script>
 window.AXES=[
 {id:"authority",name:"Authority",left:"Libertarian",right:"Authoritarian"},
@@ -174,7 +181,7 @@ Operaismo|Italian workerism emphasizing workers' struggles against capitalist or
 Autonomism|Autonomous social movements and resistance beyond traditional party structures.|Libertarian, Post-left|M|-2,1,-1,-2,-1,1,-2,0,0,-2|Antonio Negri
 Third-Worldism|Anti-imperialist revolutionary politics centered on the Global South.|Revolutionary, Anti-imperialist|M|1,2,1,1,0,0,0,-2,0,1|Frantz Fanon
 Marxism-Leninism|Vanguard party leads revolution and builds a planned economy.|Revolutionary, Party-based|M|2,2,2,2,-1,1,0,-2,-1,2|Vladimir Lenin;Georgi Dimitrov
-Stalinism|Centralized one-party rule, socialism in one country, forced industrialization.|Authoritarian, Central planning|M|2,1,2,2,1,1,1,-2,-1,2|Joseph Stalin
+Stalinism|Centralized one-party rule, socialism in one country, forced industrialization.|Authoritarian, Central planning|M|2,1,2,2,1,1,1,-2,-1,2|Joseph Stalin;Bolesław Bierut
 Hoxhaism|Anti-revisionist Marxism-Leninism rejecting both Soviet and Chinese lines.|Authoritarian, Revolutionary|M|2,2,2,2,0,0,1,-2,-1,2|Enver Hoxha
 Council Communism|Workers' councils, not parties or states, run society.|Libertarian, Left communist|M|-2,2,0,-2,-2,0,-1,-1,1,-1|Anton Pannekoek;Herman Gorter
 Communization Theory|Communism as immediate abolition of value, money and wage labor.|Post-left, Revolutionary|M|-1,2,-1,-2,-2,0,-2,-1,2,-1|Gilles Dauvé;Bruno Astarian
@@ -219,11 +226,14 @@ Open Marxism|Marxist analysis emphasizing social struggle and historically conti
 Autonomist Marxism|Marxism centered on autonomous working-class activity and resistance.|Libertarian|H|-2,1,-1,-2,-2,1,-2,-1,0,-2|Antonio Negri
 Freudo-Marxism|Marxist critique combined with psychoanalytic theories of repression.|Marxist|H|-1,1,0,-1,-2,0,-2,0,0,-1|Wilhelm Reich;Herbert Marcuse
 National Bolshevism|Fuses communist economics with intense nationalism; marginal historic current.|Third position, Nationalist|T|2,2,2,2,2,1,1,-1,-1,2|Ernst Niekisch;Karl Otto Paetel
-Strasserism|Anti-capitalist, nationalist faction within early German National Socialism.|Third position, Nationalist|T|2,1,1,1,2,0,2,-1,-1,2|Gregor Strasser;Otto Strasser
+Strasserism|Anti-capitalist, nationalist faction within early German National Socialism.|Third position, Nationalist|T|2,1,1,1,2,0,2,-1,-1,2|Gregor Strasser;Otto Strasser;Joseph Goebbels
 Nazi-Maoism|Third-position fusion of radical nationalism and Maoist ideas.|Third position, Syncretic|T|2,2,2,2,2,0,2,-1,-1,2|Franco Freda
 National-Syndicalism|Spanish fusion of nationalism, syndicalism and one-party state.|Third position, Nationalist|T|2,2,1,1,2,1,2,-1,-1,2|Ramiro Ledesma Ramos
 Khmer Rouge Maoism|Radical agrarian Maoist variant that governed Cambodia, 1975 to 1979.|Revolutionary, Authoritarian|T|2,2,2,2,1,-1,1,-2,0,2|Pol Pot;Nuon Chea
 Ego-Communism|Communism grounded in fullest individual desire, rejecting sacrifice and self-denial.|Libertarian, Egoist, Revolutionary|H|-2,2,0,-2,-2,1,-2,2,2,-2|For Ourselves
+National Socialism|Ideology developed by Adolf Hitler.|Third position, Authoritarian|T|2,1,1,2,2,1,2,-2,-2,2|Adolf Hitler;Joseph Goebbels
+Italian Futurism|Avant-garde movement glorifying speed, technology, war and rupture with tradition.|Modernist, Nationalist, Revolutionary|T|1,2,0,0,2,2,-2,0,-1,1|Filippo Tommaso Marinetti;Gabriele D'Annunzio
+National Communism|Communist rule fused with nationalism and national particularity.|Authoritarian, Nationalist, Communist|M|2,1,2,2,2,1,1,-2,-1,2|Mieczysław Moczar
 Fockewulfism|Modernist, mildly progressive national syndicalism.|Modernist, National syndicalist|T|2,2,1,1,2,2,-1,-1,-1,2|Fockewulf|hidden`.split("\n").map(l=>{const p=l.split("|");return{name:p[0],desc:p[1],labels:p[2].split(", "),cat:p[3],vec:p[4].split(",").map(Number),thinkers:p[5].split(";"),hidden:p[6]==="hidden"}});
 window.THINKERS=[
 ["Classical Marxism","Karl Marx,Friedrich Engels,Rosa Luxemburg,Karl Kautsky,György Lukács,Antonio Gramsci,Otto Bauer"],
@@ -237,6 +247,9 @@ window.THINKERS=[
 ["Early & Reformist Socialism","Robert Owen,Charles Fourier,Sidney Webb,G. D. H. Cole"],
 ["Anti-colonial & Regional Socialism","Frantz Fanon,Kwame Nkrumah,Julius Nyerere,Michel Aflaq,Abdullah Öcalan"],
 ["National Revolutionary Currents","Georges Sorel,Benito Mussolini,Ernst Niekisch,Gregor Strasser,Otto Strasser,Franco Freda,Karl Otto Paetel,Ramiro Ledesma Ramos"],
+["Polish People's Republic","Bolesław Bierut,Mieczysław Moczar"],
+["National Socialism","Adolf Hitler,Joseph Goebbels"],
+["Italian Modernism & Fiume","Gabriele D'Annunzio,Filippo Tommaso Marinetti"],
 ["Khmer Rouge","Pol Pot,Nuon Chea,Khieu Samphan"]].map(g=>({group:g[0],names:g[1].split(",")}));
 window.QUESTIONS=[
 {a:"authority",d:1,t:"A revolutionary state needs strong central power to defend itself from counter-revolution."},
@@ -320,34 +333,39 @@ window.QUESTIONS=[
 {k:"Gift economy",v:{economy:0,gift:2},t:"<b>Gift economy.</b> Goods and labour are shared freely, without money or barter."}]}];
 
 // name|description|vector (same 10 axes)
-window.SOCIETIES=`Soviet Union (Stalin era)|One-party state with central planning and forced industrialization.|2,2,2,2,1,1,1,-2,-1,2
-Soviet Russia (1917–1921)|Revolutionary soviets, civil war and war communism.|1,2,2,1,-2,1,-1,-1,0,1
-East Germany|One-party socialist state with a planned economy.|2,1,2,2,0,1,1,-2,-1,2
-Maoist China|Mass campaigns, communes and party-led revolution.|2,2,2,2,0,0,0,-2,-1,2
-Cuba since 1959|One-party socialist state with universal public services.|2,2,2,1,0,0,0,-1,-1,2
-Yugoslavia under Tito|Workers' self-management inside a one-party federation.|1,1,-1,-1,0,1,0,-1,-1,1
-Albania under Hoxha|Isolated, tightly controlled planned economy.|2,2,2,2,1,0,1,-2,-1,2
-Vietnam since Đổi Mới|One-party state combined with market reforms.|2,0,-1,2,1,1,1,-1,-2,2
-North Korea|Hereditary one-party state built on juche self-reliance.|2,2,2,2,2,0,2,-2,-1,2
-Nordic social democracies|Markets, strong unions, high taxes and a generous welfare state.|-1,-2,-1,0,-1,1,-1,0,-2,1
-Red Vienna (1919–1934)|Austromarxist municipal socialism with public housing and social programmes.|-1,-2,0,0,-1,1,-2,0,-2,1
-Allende's Chile (1970–1973)|Elected socialist government pursuing nationalization.|-1,-1,1,0,-1,1,-1,-1,-2,1
-Tanzania under Nyerere|Ujamaa: African socialism built around village collectivization.|1,0,1,0,1,0,1,-1,0,1
-Nasser's Egypt|Arab socialism combined with nationalism and a strong state.|2,1,1,2,2,1,1,-1,-1,2
-Burkina Faso under Sankara|Short-lived revolutionary state focused on self-reliance.|1,2,1,1,1,0,-1,-1,-1,1
-Peronist Argentina|Nationalist, labour-based "third way" between capitalism and communism.|1,0,1,1,2,1,1,-1,-2,2
-Libya under Gaddafi|Personalist state built on the "Third Universal Theory."|2,1,1,-1,2,0,2,-1,-1,1
-Bolivarian Venezuela|Populist socialism funded by oil and communal councils.|1,1,1,1,1,0,0,-1,-2,1
-Paris Commune (1871)|Brief insurgent city government of delegates and workers' councils.|-1,2,0,-2,-1,0,-1,-1,0,-1
-Makhnovist Ukraine (1918–1921)|Peasant anarchist territory defended by a volunteer army.|-2,2,-1,-2,-1,0,0,-1,0,-2
-Revolutionary Catalonia (1936–1937)|Collectivized industry and farms run by unions and committees.|-2,2,-1,-2,-2,1,-1,-1,0,-2
-Rojava|Democratic confederalism: communes, ecology and women's liberation.|-1,1,-1,-2,-1,0,-2,-1,0,-1
-Zapatista communities|Autonomous indigenous municipalities governed by assemblies.|-2,1,-1,-2,-1,-1,0,-1,1,-2
-Israeli kibbutzim|Voluntary agricultural communes with shared property and meals.|-1,0,0,-2,1,0,-1,-2,1,0
-Freetown Christiania|Self-declared autonomous commune inside Copenhagen.|-2,1,-2,-2,-2,0,-2,1,1,-2
-Egalitarian hunter-gatherer bands|Small mobile groups practising sharing and leveling norms.|-2,0,-2,-2,0,-2,1,-1,2,-2`.split("\n").map(l=>{const p=l.split("|");return{name:p[0],desc:p[1],vec:p[2].split(",").map(Number)}});
+window.SOCIETIES=`Soviet Union (Stalin era)|One-party state with central planning and forced industrialization.|2,2,2,2,1,1,1,-2,-1,2|wf:Flag of the Soviet Union.svg
+Soviet Russia (1917–1921)|Revolutionary soviets, civil war and war communism.|1,2,2,1,-2,1,-1,-1,0,1|wf:Red flag.svg
+East Germany|One-party socialist state with a planned economy.|2,1,2,2,0,1,1,-2,-1,2|wf:Flag of East Germany.svg
+Maoist China|Mass campaigns, communes and party-led revolution.|2,2,2,2,0,0,0,-2,-1,2|cc:cn
+Cuba since 1959|One-party socialist state with universal public services.|2,2,2,1,0,0,0,-1,-1,2|cc:cu
+Yugoslavia under Tito|Workers' self-management inside a one-party federation.|1,1,-1,-1,0,1,0,-1,-1,1|wf:Flag of Yugoslavia (1946-1992).svg
+Albania under Hoxha|Isolated, tightly controlled planned economy.|2,2,2,2,1,0,1,-2,-1,2|wf:Flag of the People's Socialist Republic of Albania.svg
+Vietnam since Đổi Mới|One-party state combined with market reforms.|2,0,-1,2,1,1,1,-1,-2,2|cc:vn
+North Korea|Hereditary one-party state built on juche self-reliance.|2,2,2,2,2,0,2,-2,-1,2|cc:kp
+Nordic social democracies|Markets, strong unions, high taxes and a generous welfare state.|-1,-2,-1,0,-1,1,-1,0,-2,1|cc:se
+Red Vienna (1919–1934)|Austromarxist municipal socialism with public housing and social programmes.|-1,-2,0,0,-1,1,-2,0,-2,1|wf:Flag of Vienna.svg
+Allende's Chile (1970–1973)|Elected socialist government pursuing nationalization.|-1,-1,1,0,-1,1,-1,-1,-2,1|cc:cl
+Tanzania under Nyerere|Ujamaa: African socialism built around village collectivization.|1,0,1,0,1,0,1,-1,0,1|cc:tz
+Nasser's Egypt|Arab socialism combined with nationalism and a strong state.|2,1,1,2,2,1,1,-1,-1,2|wf:Flag of Egypt (1958–1971).svg
+Burkina Faso under Sankara|Short-lived revolutionary state focused on self-reliance.|1,2,1,1,1,0,-1,-1,-1,1|cc:bf
+Peronist Argentina|Nationalist, labour-based "third way" between capitalism and communism.|1,0,1,1,2,1,1,-1,-2,2|cc:ar
+Libya under Gaddafi|Personalist state built on the "Third Universal Theory."|2,1,1,-1,2,0,2,-1,-1,1|wf:Flag of Libya (1977–2011).svg
+Bolivarian Venezuela|Populist socialism funded by oil and communal councils.|1,1,1,1,1,0,0,-1,-2,1|cc:ve
+Paris Commune (1871)|Brief insurgent city government of delegates and workers' councils.|-1,2,0,-2,-1,0,-1,-1,0,-1|wf:Red flag.svg
+Makhnovist Ukraine (1918–1921)|Peasant anarchist territory defended by a volunteer army.|-2,2,-1,-2,-1,0,0,-1,0,-2|wf:Black flag.svg
+Revolutionary Catalonia (1936–1937)|Collectivized industry and farms run by unions and committees.|-2,2,-1,-2,-2,1,-1,-1,0,-2|wf:Flag of the CNT-FAI.svg
+Rojava|Democratic confederalism: communes, ecology and women's liberation.|-1,1,-1,-2,-1,0,-2,-1,0,-1|wf:Flag of Rojava.svg
+Zapatista communities|Autonomous indigenous municipalities governed by assemblies.|-2,1,-1,-2,-1,-1,0,-1,1,-2|wf:Flag of the EZLN.svg
+Israeli kibbutzim|Voluntary agricultural communes with shared property and meals.|-1,0,0,-2,1,0,-1,-2,1,0|cc:il
+Freetown Christiania|Self-declared autonomous commune inside Copenhagen.|-2,1,-2,-2,-2,0,-2,1,1,-2|wf:Flag of Christiania.svg
+Egalitarian hunter-gatherer bands|Small mobile groups practising sharing and leveling norms.|-2,0,-2,-2,0,-2,1,-1,2,-2|
+Polish People's Republic|One-party socialist state led by the PZPR, 1947–1989.|2,1,2,2,0,1,1,-2,-1,2|cc:pl
+Fascist Italy|One-party corporatist state under Mussolini, 1922–1943.|2,1,1,2,2,1,2,-2,-2,2|wf:Flag of Italy (1861–1946).svg
+Nazi Germany|One-party dictatorship of the NSDAP, 1933–1945.|2,1,1,2,2,1,2,-2,-2,2|
+Independent State of Croatia|Ustaše-led Axis-aligned state, 1941–1945.|2,1,0,2,2,0,2,-2,-2,2|
+Italian Regency of Carnaro|Short-lived city-state at Fiume led by D'Annunzio, 1919–1920.|1,2,0,-1,2,1,-1,0,-1,1|wf:Flag of the Italian Regency of Carnaro.svg`.split("\n").map(l=>{const p=l.split("|");return{name:p[0],desc:p[1],vec:p[2].split(",").map(Number),flag:p[3]||""}});
 
-// thinker=>title|source marxists.org, anarchist library)| ; "#Ideology" keys hold extra books
+// thinker=>title|source(m=marxists.org, a=anarchist library)|direct url|author  ; "#Ideology" keys hold extra books
 window.BOOKS=`Karl Marx=>Capital, Volume I|m|https://www.marxists.org/archive/marx/works/1867-c1/~The Communist Manifesto|m|https://www.marxists.org/archive/marx/works/1848/communist-manifesto/~Economic and Philosophic Manuscripts of 1844|m
 Friedrich Engels=>The Condition of the Working Class in England|m~The Origin of the Family, Private Property and the State|m|https://www.marxists.org/archive/marx/works/1884/origin-family/~Socialism: Utopian and Scientific|m|https://www.marxists.org/archive/marx/works/1880/soc-utop/
 Michael Heinrich=>An Introduction to the Three Volumes of Karl Marx's Capital~Karl Marx and the Birth of Modern Society
@@ -423,21 +441,63 @@ Franco Freda=>La disintegrazione del sistema
 #Strasserism=>Gregor Strasser and the Rise of Nazism|||Peter D. Stachura
 #National Bolshevism=>Reactionary Modernism|||Jeffrey Herf
 #National-Syndicalism=>Falange: A History of Spanish Fascism|||Stanley G. Payne~The Birth of Fascist Ideology|||Zeev Sternhell
-#Khmer Rouge Maoism=>A History of Cambodia|||David Chandler~How Pol Pot Came to Power|||Ben Kiernan`;
+#Khmer Rouge Maoism=>A History of Cambodia|||David Chandler~How Pol Pot Came to Power|||Ben Kiernan
+#National Socialism=>The Coming of the Third Reich|||Richard J. Evans~Hitler: A Biography|||Ian Kershaw~The Origins of Totalitarianism|||Hannah Arendt
+#Italian Futurism=>Futurism and Politics|||Günter Berghaus
+Filippo Tommaso Marinetti=>Critical Writings
+Gabriele D'Annunzio=>The Child of Pleasure
+#National Communism=>Poland under Communism: A Cold War History|||Anita Prażmowska`;
+
+// name|type|description|vector (same 10 axes)
+window.MOVEMENTS=`NSDAP|Party|German National Socialist Workers' Party, 1920–1945.|2,1,1,2,2,1,2,-2,-2,2
+SS|Paramilitary|Nazi Party paramilitary organization led by Heinrich Himmler.|2,2,1,2,2,1,2,-2,-2,2
+SA (Sturmabteilung)|Paramilitary|Early street paramilitary wing of the Nazi Party.|2,2,1,2,2,0,2,-2,-2,2
+Black Front|Party|Strasserist splinter group formed by Otto Strasser in 1930.|2,1,1,1,2,0,2,-1,-1,2
+National Fascist Party|Party|Mussolini's ruling party in Fascist Italy.|2,1,1,2,2,1,2,-2,-2,2
+Ordine Nuovo|Militant group|Italian neo-fascist movement founded by Pino Rauti in 1956.|2,2,0,1,2,-1,2,-1,-2,2
+Iron Guard|Party|Romanian nationalist and religious movement, 1927–1941.|2,2,0,1,2,-1,2,-2,-2,2
+Falange|Party|Spanish national-syndicalist party founded in 1933.|2,2,1,1,2,1,2,-2,-2,2
+Ustaše|Party|Croatian nationalist movement that ruled the Independent State of Croatia.|2,1,0,2,2,0,2,-2,-2,2
+Azov|Military unit|Ukrainian unit that began as a volunteer battalion in 2014.|1,1,-1,1,2,1,1,-1,-2,1
+AfD|Party|German nationalist party founded in 2013.|1,-2,-1,1,2,0,2,0,-2,1
+PiS|Party|Polish national-conservative party founded in 2001.|1,-2,0,1,2,0,2,-1,-2,2
+Konfederacja|Party|Polish alliance combining libertarian and nationalist currents.|0,-2,-2,0,2,1,2,1,-2,0
+Razem|Party|Polish democratic socialist party founded in 2015.|-1,-2,0,0,-1,1,-2,-1,-2,1
+PZPR|Party|Polish United Workers' Party, ruling party of the PRL, 1948–1990.|2,1,2,2,0,1,1,-2,-1,2
+Solidarność|Union|Polish independent trade union founded in 1980.|-1,-1,-1,-1,1,0,1,-1,-2,-1
+KPD|Party|Communist Party of Germany, founded in 1918.|1,2,2,2,-2,1,-1,-2,-1,1
+SPD|Party|Social Democratic Party of Germany, founded in 1863.|-1,-2,-1,0,-1,1,-1,0,-2,1
+Die Linke|Party|German left party founded in 2007.|-1,-2,1,0,-2,1,-2,-1,-2,1
+CCP|Party|Chinese Communist Party, ruling party of China since 1949.|2,0,0,2,1,2,1,-2,-2,2
+CCP under Mao|Party|Chinese Communist Party during Mao Zedong's leadership.|2,2,2,2,0,0,0,-2,-1,2
+CPSU|Party|Communist Party of the Soviet Union, 1912–1991.|2,2,2,2,-1,1,1,-2,-1,2
+Bolsheviks|Party|Lenin's faction of the Russian Social Democrats, 1903–1918.|1,2,2,2,-2,1,-1,-2,0,1
+Mensheviks|Party|Russian Social Democratic faction favoring a broad party and gradual change.|-1,-1,1,0,-2,1,-1,-1,-1,1
+CNT-FAI|Union|Spanish anarcho-syndicalist union and anarchist federation.|-2,2,-1,-2,-2,1,-1,-1,0,-2
+Black Panther Party|Party|African American revolutionary party founded in 1966.|-1,2,1,0,0,0,-1,-1,-1,0
+Red Army Faction|Militant group|West German left-wing armed group, 1970–1998.|0,2,1,0,-2,0,-2,-1,-1,-1
+Red Brigades|Militant group|Italian Marxist-Leninist armed group, 1970–1988.|1,2,2,2,-1,0,0,-2,-1,2
+Provisional IRA|Militant group|Irish republican paramilitary organization, 1969–2005.|0,2,1,1,2,0,1,-1,-2,0
+FARC|Militant group|Colombian Marxist-Leninist guerrilla movement, 1964–2017.|1,2,2,2,0,0,0,-2,-1,1
+Shining Path|Militant group|Peruvian Maoist insurgent organization.|2,2,2,2,0,-1,0,-2,-1,2
+PKK|Militant group|Kurdish political and armed movement founded in 1978.|0,2,-1,-1,-1,0,-1,-1,0,-1
+YPG|Military unit|Kurdish-led armed forces of the Rojava administration.|-1,1,-1,-2,-1,0,-2,-1,0,-1
+ISIS|Militant group|Jihadist group that declared a caliphate in 2014.|2,2,0,2,-1,0,2,-2,-2,2
+al-Qaeda|Militant group|Transnational Sunni jihadist network founded around 1988.|2,2,0,1,-1,0,2,-2,-2,1`.split("\n").map(l=>{const p=l.split("|");return{name:p[0],type:p[1],desc:p[2],vec:p[3].split(",").map(Number)}});
 
 </script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id),AXES=AXES_=window.AXES,BANK=window.QUESTIONS,IDS=window.IDEOLOGIES;
 const MODES=[24,64,240,1000],CH=[["Strongly agree",2],["Agree",1],["Neutral",0],["Disagree",-1],["Strongly disagree",-2]];
-const names=["home","test","quiz","result","ideologies","thinkers","custom"],PUBLIC=IDS.filter(x=>!x.hidden),SOCS=window.SOCIETIES;
+const names=["home","test","quiz","result","ideologies","thinkers","custom","societies","movements"],PUBLIC=IDS.filter(x=>!x.hidden),SOCS=window.SOCIETIES,MOVS=window.MOVEMENTS;
 const show=n=>{names.forEach(k=>$("screen-"+k).classList.toggle("active",k===n));document.querySelectorAll(".nav a[data-r]").forEach(a=>a.classList.toggle("on",a.dataset.r===n));scrollTo(0,0)};
 let quiz=[],ans=[],i=0,built={};
-function route(){const r=location.hash.slice(1)||"home";const sm=new RegExp("^r=([ct]):(-?\\d+(?:,-?\\d+){"+(AXES.length-1)+"})$").exec(r);if(sm){showResult(sm[2].split(",").map((v,k)=>({...AXES[k],v:Math.max(-100,Math.min(100,+v))})),sm[1]==="c",true);return}const n=["home","test","ideologies","thinkers","custom"].includes(r)?r:"home";show(n);if(n==="ideologies"&&!built.i)buildIdeo();if(n==="thinkers"&&!built.t)buildThinkers();if(n==="custom"&&!built.c)buildCustom()}
+function route(){const r=location.hash.slice(1)||"home";const sm=new RegExp("^r=([ct]):(-?\\d+(?:,-?\\d+){"+(AXES.length-1)+"})$").exec(r);if(sm){showResult(sm[2].split(",").map((v,k)=>({...AXES[k],v:Math.max(-100,Math.min(100,+v))})),sm[1]==="c",true);return}const n=["home","test","ideologies","thinkers","custom","societies","movements"].includes(r)?r:"home";show(n);if(n==="ideologies"&&!built.i)buildIdeo();if(n==="thinkers"&&!built.t)buildThinkers();if(n==="custom"&&!built.c)buildCustom();if(n==="societies"&&!built.s)buildSoc();if(n==="movements"&&!built.m)buildMov()}
 addEventListener("hashchange",route);
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){location.hash=g.dataset.go;route()}const l=e.target.closest('a[href^="#"]');if(l)setTimeout(route,0)});
 
-// photos wikipedia
+// ---- photos via Wikipedia (fallback: initials) ----
 const cache={};
 const PIC={"Pol Pot":"https://upload.wikimedia.org/wikipedia/commons/c/c1/Pol_Pot_%28cropped%29.jpg"},NOPIC=new Set(["Fockewulf","For Ourselves"]);
 const photo=n=>PIC[n]?Promise.resolve(PIC[n]):NOPIC.has(n)?Promise.resolve(null):cache[n]!==undefined?Promise.resolve(cache[n]):fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(n.replace(/ /g,"_"))).then(r=>r.json()).then(j=>cache[n]=(j.thumbnail&&j.thumbnail.source)||null).catch(()=>cache[n]=null);
@@ -446,19 +506,19 @@ function avatar(n,big){const d=document.createElement("div");d.className="av"+(b
  photo(n).then(s=>{if(!s)return;const im=new Image();im.alt=n;im.onload=()=>{d.textContent="";d.appendChild(im)};im.src=s});return d}
 const LINK={"For Ourselves":"https://theanarchistlibrary.org/library/for-ourselves-the-right-to-be-greedy-theses-on-the-practical-necessity-of-demanding-everything"},wiki=n=>LINK[n]||"https://en.wikipedia.org/wiki/"+encodeURIComponent(n.replace(/ /g,"_"));
 
-// ideologies page
+// ---- ideologies page ----
 function buildIdeo(){built.i=1;let cat="all",q="";
  const f=$("filters");f.innerHTML=`<button data-c="all" class="on">All</button>`+Object.entries(CATS).map(([k,v])=>`<button data-c="${k}">${v}</button>`).join("");
  const draw=()=>{$("igrid").innerHTML=PUBLIC.filter(x=>(cat==="all"||x.cat===cat)&&(x.name+x.desc+x.labels.join(" ")).toLowerCase().includes(q)).map(x=>`<article class="panel card" data-i="${IDS.indexOf(x)}"><h3>${x.name}</h3><p>${x.desc}</p><div class="chips">${x.labels.map(l=>`<span class="chip">${l}</span>`).join("")}</div><small>${CATS[x.cat]} · Reading list →</small></article>`).join("")};
  f.onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;f.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));draw()};
  $("q").oninput=e=>{q=e.target.value.toLowerCase();draw()};draw()}
 
-// thinkers page
+// ---- thinkers page ----
 function buildThinkers(){built.t=1;const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){io.unobserve(en.target);const n=en.target.dataset.n;en.target.replaceWith(avatar(n))}}),{rootMargin:"200px"});
  $("tlist").innerHTML=THINKERS.map(g=>`<h3 class="tgroup">${g.group}</h3><div class="tgrid">${g.names.map(n=>`<a href="${wiki(n)}" target="_blank" rel="noopener"><div class="av ph" data-n="${n}">${initials(n)}</div>${n}</a>`).join("")}</div>`).join("");
  document.querySelectorAll(".av.ph").forEach(el=>io.observe(el))}
 
-// custom result 
+// ---- custom result ----
 function buildCustom(){built.c=1;const R=()=>document.querySelectorAll(".rng");
  $("sliders").innerHTML=AXES.map((a,k)=>`<div class="axis-row"><div class="labels"><span>${a.left}</span><span>${a.name}</span><span>${a.right}</span></div><input type="range" class="rng" min="-100" max="100" step="5" value="0" data-k="${k}"><div class="pct"><output>Centrist</output></div></div>`).join("");
  const lab=x=>{const v=+x.value,a=AXES[+x.dataset.k];x.parentNode.querySelector("output").textContent=Math.abs(v)<15?"Centrist":Math.abs(v)+"% "+(v<0?a.left:a.right)};
@@ -466,7 +526,7 @@ function buildCustom(){built.c=1;const R=()=>document.querySelectorAll(".rng");
  $("reset").onclick=()=>R().forEach(x=>{x.value=0;lab(x)});
  $("confirm").onclick=()=>showResult(AXES.map((a,k)=>({...a,v:+R()[k].value})),true)}
 
-// test 
+// ---- test ----
 const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
 const CORE=BANK.filter(q=>!q.fin),FIN=BANK.filter(q=>q.fin);
 function pick(n){const p=shuffle(AXES.map(a=>shuffle(CORE.filter(q=>q.a===a.id))).filter(x=>x.length)),o=[],t=n-FIN.length;let k=0;while(o.length<t&&p.some(x=>x.length)){const x=p[k++%p.length];if(x.length)o.push(x.pop())}return shuffle(o).concat(FIN)}
@@ -481,13 +541,14 @@ $("back").onclick=()=>{if(i>0){i--;ans.pop();render()}else location.hash="test",
 document.addEventListener("keydown",e=>{if(!$("screen-quiz").classList.contains("active"))return;const k=parseInt(e.key,10),q=quiz[i];if(q.opts){if(k>=1&&k<=q.opts.length)answer(k-1)}else if(k>=1&&k<=5)answer(CH[k-1][1])});
 function score(){const s={},m={};AXES.forEach(a=>{s[a.id]=0;m[a.id]=0});quiz.forEach((q,k)=>{if(q.opts){const o=q.opts[ans[k]];for(const z in o.v){s[z]+=o.v[z];m[z]+=2}}else{s[q.a]+=q.d*ans[k];m[q.a]+=2}});return AXES.map(a=>({...a,v:m[a.id]?Math.round(s[a.id]/m[a.id]*100):0}))}
 function match(r,custom){const u=r.map(a=>a.v/50);return (custom?IDS:PUBLIC).map(x=>{const d=Math.sqrt(x.vec.reduce((t,v,k)=>t+(u[k]-v)**2,0));return{x,pct:Math.max(0,Math.round(100*(1-d/10)))}}).sort((a,b)=>b.pct-a.pct)}
-function matchSoc(r){const u=r.map(a=>a.v/50);return SOCS.map(s=>({s,pct:Math.max(0,Math.round(100*(1-Math.sqrt(s.vec.reduce((t,v,k)=>t+(u[k]-v)**2,0))/10)))})).sort((a,b)=>b.pct-a.pct)}
+function matchBy(L,r){const u=r.map(a=>a.v/50);return L.map(s=>({s,pct:Math.max(0,Math.round(100*(1-Math.sqrt(s.vec.reduce((t,v,k)=>t+(u[k]-v)**2,0))/10)))})).sort((a,b)=>b.pct-a.pct)}
+const matchSoc=r=>matchBy(SOCS,r),matchMov=r=>matchBy(MOVS,r);
 function finish(){showResult(score(),false)}
-function showResult(r,custom,shared){const m=match(r,custom),top=m[0];window._r=r;window._top=top;const ms=matchSoc(r);window._soc=ms[0];fillReading(top.x);$("society").innerHTML=`<p class="eyebrow">Closest society</p><h3>${ms[0].s.name}</h3><p>${ms[0].s.desc}</p><p class="match">${ms[0].pct}% match · also close: ${ms.slice(1,3).map(o=>o.s.name).join("; ")}</p>`;window._custom=!!custom;
+function showResult(r,custom,shared){const m=match(r,custom),top=m[0];window._r=r;window._top=top;const ms=matchSoc(r);window._soc=ms[0];fillReading(top.x);const mv=matchMov(r);window._mov=mv[0];$("movement").innerHTML=`<p class="eyebrow">Closest movement</p><h3>${mv[0].s.name}</h3><p class="match">${mv[0].s.type} · ${mv[0].pct}% match</p><p>${mv[0].s.desc}</p><p class="hint">Also close: ${mv.slice(1,3).map(o=>o.s.name).join("; ")}</p>`;$("society").innerHTML=`<p class="eyebrow">Closest society</p><h3>${ms[0].s.name}</h3><p>${ms[0].s.desc}</p><p class="match">${ms[0].pct}% match · also close: ${ms.slice(1,3).map(o=>o.s.name).join("; ")}</p>`;window._custom=!!custom;
  $("match").textContent=`${top.pct}% match`;$("headline").textContent=top.x.name;$("summary").textContent=top.x.desc;
  $("rchips").innerHTML=top.x.labels.map(l=>`<span class="chip">${l}</span>`).join("");
  $("econ").textContent=custom||shared?"":quiz.map((q,k)=>q.opts?q.label+": "+q.opts[ans[k]].k:"").filter(Boolean).join(" · ");
- const h=$("hero");h.innerHTML="";top.x.thinkers.slice(0,3).forEach(n=>{const f=document.createElement("figure");f.appendChild(avatar(n,true));f.insertAdjacentHTML("beforeend",`<b>${n}</b>Associated thinker`);h.appendChild(f)});
+ const h=$("hero");h.innerHTML="";top.x.thinkers.slice(0,3).forEach(n=>{const f=document.createElement("figure");f.appendChild(avatar(n,true));f.insertAdjacentHTML("beforeend",`<b>${n}</b>${NOTE[n+"|"+top.x.name]||"Associated thinker"}`);h.appendChild(f)});
  $("bars").innerHTML=r.map(a=>`<div class="axis-row"><div class="labels"><span class="${a.v<-14?"on":""}">${a.left}</span><span>${a.name}</span><span class="${a.v>14?"on":""}">${a.right}</span></div><div class="track"><div class="fill" data-v="${a.v}"></div><div class="dot" data-v="${a.v}"></div></div><div class="pct">${Math.abs(a.v)<15?"Centrist":Math.abs(a.v)+"% "+(a.v<0?a.left:a.right)}</div></div>`).join("");
  $("runners").innerHTML="<p class='eyebrow'>Also close to</p>"+m.slice(1,6).map(o=>`<div class="rrow" data-i="${IDS.indexOf(o.x)}"><span>${o.x.name}</span><span>${o.pct}%</span></div>`).join("");
  radar(r);$("note").textContent=shared?"Opened from a shared link.":custom?"Custom values: this result is based on your sliders, not test answers.":(quiz.length<64?"Short tests are rough. Try a longer one for more accurate results.":"");
@@ -504,7 +565,20 @@ $("copy").onclick=async e=>{const t=`My uhreen result: ${_top.x.name} (${_top.pc
 $("restart").onclick=()=>{location.hash="test";show("test")};
 
 
-// reading lists
+
+// ---- societies & movements pages ----
+const NOTE={"Joseph Goebbels|Strasserism":"Originally in the Strasserist circle."};
+function flagHTML(s){const f=s.flag||"",src=f.startsWith("cc:")?"https://flagcdn.com/w80/"+f.slice(3)+".png":f.startsWith("wf:")?"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f.slice(3))+"?width=120":"";
+ return src?`<img class="flag" src="${src}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'flag ph',textContent:'⚑'}))">`:`<span class="flag ph">⚑</span>`}
+function buildSoc(){built.s=1;let q="";const draw=()=>{$("sgrid").innerHTML=SOCS.filter(s=>(s.name+s.desc).toLowerCase().includes(q)).map(s=>`<article class="panel card soc"><div class="flagbox">${flagHTML(s)}</div><div><h3>${s.name}</h3><p>${s.desc}</p></div></article>`).join("")};
+ $("sq").oninput=e=>{q=e.target.value.toLowerCase();draw()};draw()}
+function buildMov(){built.m=1;let t="all",q="";const types=[...new Set(MOVS.map(m=>m.type))],f=$("mfilters");
+ f.innerHTML=`<button data-c="all" class="on">All</button>`+types.map(x=>`<button data-c="${x}">${x}</button>`).join("");
+ const draw=()=>{$("mgrid").innerHTML=MOVS.filter(m=>(t==="all"||m.type===t)&&(m.name+m.desc+m.type).toLowerCase().includes(q)).map(m=>`<article class="panel card"><h3>${m.name}</h3><p>${m.desc}</p><div class="chips"><span class="chip">${m.type}</span></div></article>`).join("")};
+ f.onclick=e=>{const b=e.target.closest("button");if(!b)return;t=b.dataset.c;f.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));draw()};
+ $("mq").oninput=e=>{q=e.target.value.toLowerCase();draw()};draw()}
+
+// ---- reading lists ----
 const enc=encodeURIComponent,BK={};
 BOOKS.split("\n").forEach(l=>{const q=l.split("=>");if(q.length<2)return;BK[q[0]]=q[1].split("~").map(b=>{const p=b.split("|");return{t:p[0],s:p[1]||"",u:p[2]||"",a:p[3]||""}})});
 function reading(x){const o=[];(BK["#"+x.name]||[]).forEach(b=>o.push(b));x.thinkers.forEach(n=>(BK[n]||[]).forEach(b=>o.push({...b,a:b.a||n})));return o.slice(0,8)}
@@ -518,7 +592,7 @@ function loadCovers(el){el.querySelectorAll(".cover").forEach(c=>cover(c.dataset
 function fillReading(x){const bs=reading(x),el=$("reading");el.style.display=bs.length?"":"none";el.innerHTML=bs.length?'<p class="eyebrow">Reading list</p>'+booksHTML(bs)+'<p class="hint">Covers come from Open Library and may occasionally show another edition.</p>':"";if(bs.length)loadCovers(el)}
 function closeModal(){$("modal").hidden=true;document.body.style.overflow=""}
 function openModal(x){$("mbody").innerHTML=`<p class="eyebrow">${CATS[x.cat]}</p><h2 class="mt">${x.name}</h2><p class="lead">${x.desc}</p><div class="chips">${x.labels.map(l=>`<span class="chip">${l}</span>`).join("")}</div><h3 class="tgroup">Key thinkers</h3><div class="tgrid" id="mth"></div><h3 class="tgroup">Reading list</h3><div id="mbk"></div>`;
- x.thinkers.forEach(n=>{const a=document.createElement("a");a.href=wiki(n);a.target="_blank";a.rel="noopener";a.appendChild(avatar(n));a.appendChild(document.createTextNode(n));$("mth").appendChild(a)});
+ x.thinkers.forEach(n=>{const a=document.createElement("a");a.href=wiki(n);a.target="_blank";a.rel="noopener";a.appendChild(avatar(n));a.appendChild(document.createTextNode(n));{const nt=NOTE[n+"|"+x.name];if(nt){const s=document.createElement("small");s.className="tnote";s.textContent=nt;a.appendChild(s)}}$("mth").appendChild(a)});
  const bs=reading(x);$("mbk").innerHTML=bs.length?booksHTML(bs):"<p class='hint'>No reading list yet.</p>";if(bs.length)loadCovers($("mbk"));
  $("modal").hidden=false;document.body.style.overflow="hidden"}
 const openFrom=e=>{const t=e.target.closest("[data-i]");if(t)openModal(IDS[+t.dataset.i])};
@@ -526,7 +600,7 @@ $("igrid").addEventListener("click",openFrom);$("runners").addEventListener("cli
 $("mclose").onclick=closeModal;$("modal").onclick=e=>{if(e.target===$("modal"))closeModal()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 
-// share: link + image card 
+// ---- share: link + image card ----
 const flash=(b,t)=>{const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1500)};
 const shareURL=()=>location.href.split("#")[0]+"#r="+(_custom?"c":"t")+":"+_r.map(a=>a.v).join(",");
 $("share").onclick=async e=>{const u=shareURL(),b=e.target;
@@ -554,15 +628,15 @@ async function card(withPhotos){
   else{x.fillStyle=muted;x.font="italic 600 56px "+head;x.fillText(initials(n),fx+fw/2,fy+fh/2+18)}
   x.strokeStyle=rule;x.lineWidth=2;x.strokeRect(fx,fy,fw,fh);
   x.fillStyle=ink;x.font="600 22px "+body;x.fillText(n,fx+fw/2,fy+fh+30)}
- const L=100,R=W-100;_r.forEach((a,k)=>{const y=800+k*44;
+ const L=100,R=W-100;_r.forEach((a,k)=>{const y=790+k*42;
   x.font="italic 22px "+body;x.fillStyle=a.v<-14?red:muted;x.textAlign="left";x.fillText(a.left,L,y);
   x.fillStyle=a.v>14?red:muted;x.textAlign="right";x.fillText(a.right,R,y);
   x.fillStyle=ink;x.textAlign="center";x.font="600 22px "+body;x.fillText(a.name.toUpperCase(),W/2,y);
   const ty=y+16;x.strokeStyle=ink;x.lineWidth=1.5;x.beginPath();x.moveTo(L,ty);x.lineTo(R,ty);x.stroke();
   x.beginPath();x.moveTo(W/2,ty-6);x.lineTo(W/2,ty+6);x.stroke();
   const px=L+(a.v+100)/200*(R-L);x.fillStyle=red;x.beginPath();x.arc(px,ty,8,0,7);x.fill()});
- if(_soc){x.fillStyle=red;x.font="italic 30px "+body;x.textAlign="center";x.fillText("Closest society: "+_soc.s.name,W/2,1256)}
- x.fillStyle=muted;x.font="italic 24px "+body;x.textAlign="center";x.fillText(location.host?location.host+location.pathname.replace(/index\.html$/,""):"uhreen",W/2,H-62);
+ if(_soc){x.fillStyle=red;x.font="italic 28px "+body;x.textAlign="center";x.fillText("Closest society: "+_soc.s.name,W/2,1230);if(_mov)x.fillText("Closest movement: "+_mov.s.name,W/2,1262)}
+ x.fillStyle=muted;x.font="italic 24px "+body;x.textAlign="center";x.fillText(location.host?location.host+location.pathname.replace(/index\.html$/,""):"uhreen",W/2,H-56);
  return c}
 $("dl").onclick=async e=>{const b=e.target,o=b.textContent;b.textContent="Preparing…";
  const save=c=>new Promise((res,rej)=>{try{c.toBlob(bl=>bl?res(bl):rej(),"image/png")}catch(err){rej(err)}});
