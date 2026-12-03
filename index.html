@@ -1270,7 +1270,7 @@ showResult=function(r,custom,shared){_sr(r,custom,shared);
  drawAddons();
  if(!shared){LS.del("prog");const h=LS.get("hist",[]);h.unshift({t:Date.now(),n:m[0].x.name,p:m[0].pct,c:!!custom,v:r.map(a=>a.v)});LS.set("hist",h.slice(0,10));renderHome()}};
 addEventListener("hashchange",renderHome);renderHome();
-// ===== extra features =====
+// =extra features
 const $q=x=>document.querySelector(x);
 document.head.insertAdjacentHTML("beforeend",`<style>#totop{position:fixed;right:18px;bottom:18px;z-index:40;cursor:pointer;padding:8px 14px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);font:600 .9rem var(--serif);display:none}#totop:hover{border-color:var(--red);color:var(--red)}.stat b{display:block;font:600 2.2rem/1 var(--head);color:var(--red)}.stat span{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}#toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--paper);padding:14px 22px;max-width:90vw;text-align:center;font-style:italic}@media print{.nav,.actions,.topbar,.foot,.modal,#totop,#theme,#fsz{display:none!important}body{background:#fff}.wrap{padding:0}}</style>`);
 // 1 stats strip, 2 ideology of the day
@@ -1355,10 +1355,56 @@ const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+
 const intro=()=>{$("ph-intro").hidden=false;$("ph-quiz").hidden=true;$("ph-res").hidden=true};
 function draw(){const q=qs[k];$("ph-q").textContent=q.t;$("ph-tag").textContent=AX[q.a][0];$("ph-ct").textContent=(k+1)+" / "+qs.length;$("ph-bar").style.width=k/qs.length*100+"%";
  $("ph-ans").innerHTML=CH.map((c,i)=>`<button class="answer" data-v="${c[1]}"><kbd>${i+1}</kbd>${c[0]}</button>`).join("")}
-function pick(v){an[k]=v;k++;k>=qs.length?done():draw()}
+async function loadThinkerPhotos(thinkers) {
+  const gallery = $("ph-thinker-gallery");
+  const names = thinkers.split(",").map(n => n.trim());
+
+  gallery.innerHTML = names.map((name, i) => `
+    <div class="thinker-card" id="thinker-${i}">
+      <div class="thinker-photo"></div>
+      <span>${name}</span>
+    </div>
+  `).join("");
+
+  await Promise.all(names.map(async (name, i) => {
+    try {
+      const url = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(name)}&prop=pageimages&format=json&pithumbsize=400&origin=*`;
+      const response = await fetch(url);
+      const data = await response.json();
+      const page = Object.values(data.query.pages)[0];
+
+      if (page.thumbnail) {
+        const img = document.createElement("img");
+        img.src = page.thumbnail.source;
+        img.alt = name;
+        img.loading = "lazy";
+        $("thinker-" + i).querySelector(".thinker-photo").appendChild(img);
+      }
+    } catch (e) {
+      console.error("Portrait loading failed:", name, e);
+    }
+  }));
+}
+      function pick(v){an[k]=v;k++;k>=qs.length?done():draw()}
 function done(){const s=AX.map(()=>0),n=qs.length/AX.length;qs.forEach((q,i)=>s[q.a]+=q.d*an[i]);const r=s.map(x=>Math.round(x/(2*n)*100));
- const m=S.map(x=>({x,p:Math.max(0,Math.round(100*(1-Math.sqrt(x.v.reduce((t,c,i)=>t+(r[i]/50-c)**2,0))/8)))})).sort((a,b)=>b.p-a.p),t=m[0];
- $("ph-res").innerHTML=`<p class="eyebrow">Your closest school</p><div class="match">${t.p}% match</div><h1>${t.x.n}</h1><p class="lead">${t.x.d}</p><p class="hint">Associated thinkers: ${t.x.t}</p><div class="panel" style="margin-top:22px">${AX.map((a,i)=>`<div class="axis-row"><div class="labels"><span class="${r[i]<-14?"on":""}">${a[1]}</span><span>${a[0]}</span><span class="${r[i]>14?"on":""}">${a[2]}</span></div><div class="track"><div class="fill" style="left:${r[i]<0?50+r[i]/2:50}%;width:${Math.abs(r[i])/2}%"></div><div class="dot" style="left:${50+r[i]/2}%"></div></div><div class="pct">${Math.abs(r[i])<15?"Centrist":Math.abs(r[i])+"% "+(r[i]<0?a[1]:a[2])}</div></div>`).join("")}</div><div class="runners"><p class="eyebrow">Also close to</p>${m.slice(1,5).map(o=>`<div><span>${o.x.n}</span><span>${o.p}%</span></div>`).join("")}</div><div class="actions"><button id="ph-again">Take it again</button><button class="ghost" id="ph-copy">Copy text</button></div><p class="disc">Scores are a rough guide to where your views sit, not a verdict.</p>`;
+const m=S.map(x=>({
+
+  p:Math.max(0,Math.round(
+    100*(1-Math.sqrt(
+      x.v.reduce((t,c,i)=>t+(r[i]/50-c)**2,0)
+    )/Math.sqrt(96))
+  ))
+})).sort((a,b)=>b.p-a.p),t=m[0];
+$("ph-res").innerHTML=`<p class="eyebrow">Your closest school</p>
+<div class="match">${t.p}% match</div>
+<h1>${t.x.n}</h1>
+<p class="lead">${t.x.d}</p>
+<p class="hint">Associated thinkers: ${t.x.t}</p>
+
+<div class="thinker-gallery">
+  <p class="eyebrow">Philosophers & thinkers</p>
+  <div id="ph-thinker-gallery" class="thinker-grid"></div>
+</div>
  $("ph-again").onclick=intro;$("ph-copy").onclick=async e=>{try{await navigator.clipboard.writeText("My philosophy result: "+t.x.n+" ("+t.p+"% match)\n"+AX.map((a,i)=>a[0]+": "+(r[i]<0?a[1]:a[2])+" ("+Math.abs(r[i])+"%)").join("\n"));e.target.textContent="Copied ✓";setTimeout(()=>e.target.textContent="Copy text",1500)}catch{}};$("ph-quiz").hidden=true;$("ph-res").hidden=false;scrollTo(0,0)}
 $("ph-start").onclick=()=>{qs=sh(Q);an=[];k=0;$("ph-intro").hidden=true;$("ph-res").hidden=true;$("ph-quiz").hidden=false;draw();scrollTo(0,0)};
 $("ph-ans").onclick=e=>{const b=e.target.closest(".answer");if(b)pick(+b.dataset.v)};
@@ -1538,57 +1584,4 @@ addEventListener("hashchange",()=>{if(location.hash==="#phil")intro()});
     </p>
 </div>
 })();
-        // Information panel
-const infoButton = document.getElementById("infoButton");
-const infoPanel = document.getElementById("infoPanel");
-
-infoButton.addEventListener("click", () => {
-    infoPanel.classList.toggle("active");
-
-    infoButton.textContent = infoPanel.classList.contains("active")
-        ? "CLOSE"
-        : "WHAT YOU NEED TO KNOW";
-});
-
-// Live clock
-function updateClock() {
-    const now = new Date();
-
-    document.getElementById("liveClock").textContent =
-        now.toLocaleTimeString("en-GB", {
-            hour12: false
-        });
-}
-        .tiktok-button {
-  display: block;
-  width: fit-content;
-  margin: 24px auto 0;
-  padding: 10px 24px;
-  background: #000;
-  color: #fff;
-  border: 1px solid #444;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: 600;
-  text-align: center;
-  transition: 0.2s ease;
-}
-
-.tiktok-button:hover {
-  background: #222;
-  border-color: #fe2c55;
-  color: #25f4ee;
-}
-        <a
-  class="tiktok-button"
-  href="https://www.tiktok.com/@morjennnnnnn"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  TikTok
-</a>
-
-updateClock();
-setInterval(updateClock, 1000);
-</script>
-</body></html>
+  
